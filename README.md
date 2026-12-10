@@ -2,7 +2,7 @@
 
 <img src="assets/banner.gif" alt="Germano Staruck, o Mago do Código: um mago de manto roxo conjura um orbe de magia sobre uma vila medieval à noite" width="100%"/>
 
-<img src="https://readme-typing-svg.demolab.com?font=Pirata+One&size=30&duration=3200&pause=900&color=C084FC&center=true&vCenter=true&width=720&lines=Do+desktop+%C3%A0+nuvem%2C+de+ponta+a+ponta;Engenheiro+de+prompt+%C2%B7+no+mercado+de+IA+desde+2024;Vencedor+de+hackathons+de+IA+%F0%9F%8F%86;Rust+%E2%9C%A6+C%23+%E2%9C%A6+TypeScript+%E2%9C%A6+Next.js+%E2%9C%A6+Supabase;Fundador+do+Columba+%C2%B7+criador+do+Kitsura+Guard" alt="Do desktop à nuvem · Engenheiro de prompt, no mercado de IA desde 2024 · Vencedor de hackathons de IA · Rust, C#, TypeScript, Next.js, Supabase · Fundador do Columba, criador do Kitsura Guard"/>
+<img src="https://readme-typing-svg.demolab.com?font=Pirata+One&size=30&duration=3200&pause=900&color=C084FC&center=true&vCenter=true&width=720&lines=Do+desktop+%C3%A0+nuvem%2C+de+ponta+a+ponta;Engenheiro+de+prompt+%C2%B7+no+mercado+de+IA+desde+2024;Vencedor+de+hackathons+de+IA+%F0%9F%8F%86;Rust+%E2%9C%A6+C%23+%E2%9C%A6+TypeScript+%E2%9C%A6+Next.js+%E2%9C%A6+Supabase;Automa%C3%A7%C3%B5es+n8n+%E2%9C%A6+Docker+%E2%9C%A6+AWS;Design+gr%C3%A1fico+%C2%B7+gest%C3%A3o+de+redes+sociais;Fundador+do+Columba+%C2%B7+criador+do+Kitsura+Guard" alt="Do desktop à nuvem · Engenheiro de prompt, no mercado de IA desde 2024 · Vencedor de hackathons de IA · Rust, C#, TypeScript, Next.js, Supabase · Fundador do Columba, criador do Kitsura Guard"/>
 
 <img src="https://komarev.com/ghpvc/?username=yStaruck&label=viajantes%20que%20passaram&color=8b5cf6&style=flat-square" alt="Visitantes"/>
 <img src="https://img.shields.io/badge/reino-Porto%20Alegre%2C%20RS-f5c46b?style=flat-square&labelColor=1a1030" alt="Porto Alegre, RS"/>
@@ -22,9 +22,11 @@
 
 Sou o **Germano Staruck**, desenvolvedor de **21 anos**, de **Porto Alegre (RS)**.
 
-Venho da **infraestrutura**: comecei no **NOC da SevenTi**, monitorando redes e sistemas, e participei do **CollaborAI**, uma das BUs da empresa. Estudei **arquitetura e redes**, e desde **2024** atuo no **mercado de IA** como **engenheiro de prompt sênior**.
+Venho da **infraestrutura**: comecei no **NOC da SevenTi**, monitorando redes e sistemas, e participei do **CollaborAI**, uma das BUs da empresa. Estudei **arquitetura e redes**, e desde **2024** atuo no **mercado de IA** como **engenheiro de prompt**.
 
 Hoje construo **de ponta a ponta**: de apps nativos em **Rust** e **C#** a **SaaS na nuvem** com **Next.js** e **Supabase**. Já **venci hackathons de IA com premiação em dinheiro** e fundei o **Columba**.
+
+Também trabalho com **automações no n8n**, **Docker** e **AWS**, e trago bagagem de **design gráfico** e **gestão de redes sociais**: entendo o produto do código à vitrine.
 
 > *"Toda tecnologia suficientemente avançada é indistinguível da magia."*
 > <sub>— Arthur C. Clarke</sub>
@@ -33,48 +35,9 @@ Hoje construo **de ponta a ponta**: de apps nativos em **Rust** e **C#** a **Saa
 </tr>
 </table>
 
-## <img src="assets/torch.gif" height="30" alt=""/> Ficha e jornada
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-```text
-╔══════════════════════════════════════╗
-║       ~ FICHA DO PERSONAGEM ~        ║
-╠══════════════════════════════════════╣
-║ Nome ..... Germano Staruck           ║
-║ Classe ... Mago do Código            ║
-║ Idade .... 21 invernos               ║
-║ Reino .... Porto Alegre, RS          ║
-║ Guilda ... Columba (fundador)        ║
-║ Origem ... NOC SevenTi, CollaborAI   ║
-║ Feitos ... hackathons de IA          ║
-║ Grimório . Rust, C#, TS, Next.js     ║
-║                                      ║
-║ VIGOR [################--]  90       ║
-║ MANA  [##################] 100       ║
-║ NÍVEL [#########---------]  21       ║
-╚══════════════════════════════════════╝
-```
-
-</td>
-<td width="50%" valign="top">
-
-⚔️ **NOC · SevenTi**: redes, servidores e incidentes 24/7<br/>
-🏰 **CollaborAI**: BU de inovação da SevenTi<br/>
-📚 **Formação**: cursos de arquitetura e redes<br/>
-🔮 **IA, desde 2024**: engenheiro de prompt sênior, com agentes, automações e produtos com LLMs<br/>
-🏆 **Hackathons de IA**: vencedor, com prêmio em dinheiro<br/>
-🕊️ **Agora**: fundador do Columba e construtor de produtos próprios
-
-</td>
-</tr>
-</table>
-
 ## <img src="assets/torch.gif" height="30" alt=""/> Missões em destaque
 
-<img src="assets/mist-red-wizard.png" width="190" align="right" alt="Mago de manto vermelho diante de um castelo à beira do lago, que se desfaz em névoa"/>
+<img src="assets/cloud-red-wizard.png" width="190" align="right" alt="Mago de manto vermelho diante de um castelo à beira do lago, que se ergue acima das nuvens"/>
 
 <table>
 <tr>
@@ -137,7 +100,7 @@ App leve em **Rust** que deixa o microfone com **som de estúdio**: volume sem e
 
 <div align="center">
 
-<img src="https://skillicons.dev/icons?i=rust,cs,dotnet,ts,js,react,nextjs,nodejs,tailwind,supabase,postgres,threejs,py,powershell,tauri,vercel,git,github,vscode&perline=7&theme=dark" alt="Rust, C#, .NET, TypeScript, JavaScript, React, Next.js, Node.js, Tailwind, Supabase, PostgreSQL, three.js, Python, PowerShell, Tauri, Vercel, Git, GitHub, VS Code"/>
+<img src="https://skillicons.dev/icons?i=rust,cs,dotnet,ts,js,react,nextjs,nodejs,tailwind,supabase,postgres,threejs,py,powershell,tauri,docker,aws,vercel,git,github,githubactions,linux,vscode&perline=8&theme=dark" alt="Rust, C#, .NET, TypeScript, JavaScript, React, Next.js, Node.js, Tailwind, Supabase, PostgreSQL, three.js, Python, PowerShell, Tauri, Docker, AWS, Vercel, Git, GitHub, GitHub Actions, Linux, VS Code"/>
 
 </div>
 
@@ -147,7 +110,9 @@ App leve em **Rust** que deixa o microfone com **som de estúdio**: volume sem e
 | 🛡️ **Desktop e sistemas** | Rust, C#/.NET, PowerShell, WASAPI, Tauri |
 | 🌐 **Web e SaaS** | TypeScript, React, Next.js, Tailwind, three.js |
 | 🗝️ **Dados e nuvem** | Supabase, PostgreSQL (RLS), Vercel |
+| ⚙️ **Automação e DevOps** | n8n, Docker, AWS, GitHub Actions, webhooks e integrações por API |
 | 🏰 **Infra e redes** | Monitoramento (NOC), redes, arquitetura de sistemas |
+| 🎨 **Design e marca** | Design gráfico, identidade visual, gestão de redes sociais e conteúdo |
 
 ## <img src="assets/torch.gif" height="30" alt=""/> Crônicas do reino
 
@@ -155,7 +120,7 @@ App leve em **Rust** que deixa o microfone com **som de estúdio**: volume sem e
 
 <table>
 <tr>
-<td width="34%" align="center"><img src="assets/mist-antler-witch.png" width="80%" alt="Feiticeira com coroa de chifres surgindo da névoa sobre as montanhas, em estética ASCII"/></td>
+<td width="34%" align="center"><img src="assets/cloud-antler-witch.png" width="80%" alt="Feiticeira com coroa de chifres surgindo da nuvens sobre as montanhas, em estética ASCII"/></td>
 <td width="66%" align="center"><img src="https://streak-stats.demolab.com?user=yStaruck&locale=pt_BR&background=0D0A1A&border=3B2A5C&ring=C084FC&fire=F5C46B&currStreakNum=E9E4FF&sideNums=E9E4FF&currStreakLabel=C084FC&sideLabels=C084FC&dates=9C8FC0&border_radius=12" alt="Sequência de contribuições" width="100%"/></td>
 </tr>
 </table>
@@ -181,7 +146,7 @@ Procuro **minha próxima missão** como desenvolvedor ou engenheiro de IA, além
 <a href="https://archibuilder.vercel.app"><img src="https://img.shields.io/badge/Archibuilder-ver%20o%20site-f5c46b?style=for-the-badge&logo=vercel&logoColor=white&labelColor=1a1030" alt="Archibuilder"/></a>
 
 </td>
-<td width="36%" align="center"><img src="assets/mist-lady.png" width="100%" alt="Dama de vestido renascentista com corpete, diante de um chalé na floresta envolto em névoa"/></td>
+<td width="36%" align="center"><img src="assets/cloud-lady.png" width="100%" alt="Dama de vestido renascentista com corpete, diante de um chalé na floresta envolto em nuvens"/></td>
 </tr>
 </table>
 
@@ -196,20 +161,9 @@ Procuro **minha próxima missão** como desenvolvedor ou engenheiro de IA, além
 
 I'm **Germano Staruck**, a **21-year-old developer** from **Porto Alegre, Brazil**.
 
-I come from **infrastructure**: I started at **SevenTi's NOC** (network operations center) and took part in **CollaborAI**, one of the company's business units. I studied **architecture and networking**, and since **2024** I have worked in the **AI market** as a **senior prompt engineer**. I have **won AI hackathons with cash prizes**.
+I come from **infrastructure**: I started at **SevenTi's NOC** (network operations center) and took part in **CollaborAI**, one of the company's business units. I studied **architecture and networking**, and since **2024** I have worked in the **AI market** as a **prompt engineer**. I have **won AI hackathons with cash prizes**.
 
-Today I build **end to end**: from native Windows apps in **Rust** and **C#** to **cloud SaaS** with **Next.js** and **Supabase**. I founded **Columba**.
-
-### The journey
-
-| Era | Chapter |
-|---|---|
-| ⚔️ Infrastructure | NOC at SevenTi: 24/7 network, server and incident monitoring |
-| 🏰 Innovation | Took part in CollaborAI, one of SevenTi's business units |
-| 📚 Training | Courses in architecture and networking |
-| 🔮 AI, since 2024 | Senior prompt engineer: agents, automation and LLM products |
-| 🏆 Wins | AI hackathons won, with cash prizes |
-| 🕊️ Now | Founder of Columba, building my own products |
+Today I build **end to end**: from native Windows apps in **Rust** and **C#** to **cloud SaaS** with **Next.js** and **Supabase**. I founded **Columba**. I also build **n8n automations**, ship with **Docker** and **AWS**, and bring a background in **graphic design** and **social media management**, so I understand a product from the code to the storefront.
 
 ### Featured quests
 
@@ -230,7 +184,7 @@ I'm looking for my **next role** as a developer or AI engineer, plus partners an
 
 <table>
 <tr>
-<td width="24%" align="center"><img src="assets/mist-forest-lady.png" width="100%" alt="Dama de branco com os braços erguidos diante de uma abadia em ruínas, em meio à névoa"/></td>
+<td width="24%" align="center"><img src="assets/cloud-forest-lady.png" width="100%" alt="Dama de branco com os braços erguidos diante de uma abadia em ruínas, em meio à nuvens"/></td>
 <td width="52%" align="center"><img src="assets/scene-cathedral.gif" width="100%" alt="Dois magos observam uma catedral gótica roxa ao entardecer, em estética ASCII"/></td>
 <td width="24%" align="center"><img src="assets/char-knight.png" width="100%" alt="Rei cavaleiro sentado com a espada, em estética ASCII"/></td>
 </tr>
