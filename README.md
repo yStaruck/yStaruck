@@ -11,8 +11,6 @@
 
 <sub>🇧🇷 Português &nbsp;·&nbsp; <a href="#-english">🇺🇸 English below</a></sub>
 
-<img src="assets/divider.png" width="70%" alt=""/>
-
 </div>
 
 ## <img src="assets/torch.gif" height="30" alt=""/> Sobre o mago
@@ -35,44 +33,40 @@ Hoje construo **de ponta a ponta**: de apps nativos em **Rust** e **C#** a **Saa
 </tr>
 </table>
 
-```text
-   __________________________________________________________
-  / \                                                         \
- |   |   ~ FICHA DO PERSONAGEM ~                               |
-  \_ |                                                         |
-     |   Nome ........ Germano Staruck                         |
-     |   Classe ...... Mago do Código (Dev + Eng. de Prompt)   |
-     |   Idade ....... 21 invernos                             |
-     |   Reino ....... Porto Alegre, RS - Brasil               |
-     |   Guilda ...... Columba (fundador)                      |
-     |   Origem ...... NOC da SevenTi, projeto CollaborAI      |
-     |   Grimório .... Rust, C#, TypeScript, Next.js, Supabase |
-     |   Feitos ...... hackathons de IA vencidos (com prêmio)  |
-     |   Missão ...... transformar ideias em produtos reais    |
-     |                                                         |
-     |   VIGOR  [##################--]  90                     |
-     |   MANA   [####################] 100  (movida a café)    |
-     |   NÍVEL  [##########----------]  21                     |
-     |   ______________________________________________________|___
-     |  /                                                         /
-     \_/_________________________________________________________/
-```
-
-## <img src="assets/torch.gif" height="30" alt=""/> A jornada
+## <img src="assets/torch.gif" height="30" alt=""/> Ficha e jornada
 
 <table>
 <tr>
-<td width="30%" align="center"><img src="assets/char-knight.png" width="100%" alt="Rei cavaleiro sentado com a espada, em estética ASCII"/></td>
-<td width="70%" valign="top">
+<td width="50%" valign="top">
 
-| Era | Capítulo |
-|---|---|
-| ⚔️ **Infraestrutura** | **NOC na SevenTi**: monitoramento de redes, servidores e incidentes 24/7 |
-| 🏰 **Inovação** | Participação no **CollaborAI**, uma das BUs (unidades de negócio) da SevenTi |
-| 📚 **Formação** | Cursos de **arquitetura** e **redes** |
-| 🔮 **IA, desde 2024** | **Engenheiro de prompt sênior**: agentes, automações e produtos com LLMs |
-| 🏆 **Conquistas** | **Hackathons de IA vencidos**, com **premiação em dinheiro** |
-| 🕊️ **Agora** | Fundador do **Columba** e construtor de produtos próprios |
+```text
+╔══════════════════════════════════════╗
+║       ~ FICHA DO PERSONAGEM ~        ║
+╠══════════════════════════════════════╣
+║ Nome ..... Germano Staruck           ║
+║ Classe ... Mago do Código            ║
+║ Idade .... 21 invernos               ║
+║ Reino .... Porto Alegre, RS          ║
+║ Guilda ... Columba (fundador)        ║
+║ Origem ... NOC SevenTi, CollaborAI   ║
+║ Feitos ... hackathons de IA          ║
+║ Grimório . Rust, C#, TS, Next.js     ║
+║                                      ║
+║ VIGOR [################--]  90       ║
+║ MANA  [##################] 100       ║
+║ NÍVEL [#########---------]  21       ║
+╚══════════════════════════════════════╝
+```
+
+</td>
+<td width="50%" valign="top">
+
+⚔️ **NOC · SevenTi**: redes, servidores e incidentes 24/7<br/>
+🏰 **CollaborAI**: BU de inovação da SevenTi<br/>
+📚 **Formação**: cursos de arquitetura e redes<br/>
+🔮 **IA, desde 2024**: engenheiro de prompt sênior, com agentes, automações e produtos com LLMs<br/>
+🏆 **Hackathons de IA**: vencedor, com prêmio em dinheiro<br/>
+🕊️ **Agora**: fundador do Columba e construtor de produtos próprios
 
 </td>
 </tr>
@@ -80,7 +74,7 @@ Hoje construo **de ponta a ponta**: de apps nativos em **Rust** e **C#** a **Saa
 
 ## <img src="assets/torch.gif" height="30" alt=""/> Missões em destaque
 
-<img src="assets/char-red-wizard.png" width="150" align="right" alt="Mago de manto vermelho com lanterna, em estética ASCII"/>
+<img src="assets/mist-red-wizard.png" width="190" align="right" alt="Mago de manto vermelho diante de um castelo à beira do lago, que se desfaz em névoa"/>
 
 <table>
 <tr>
@@ -161,12 +155,11 @@ App leve em **Rust** que deixa o microfone com **som de estúdio**: volume sem e
 
 <table>
 <tr>
-<td width="34%" align="center"><img src="assets/scene-campfire.gif" width="100%" alt="Mago programando num notebook ao lado de uma fogueira, em estética ASCII"/></td>
+<td width="34%" align="center"><img src="assets/mist-antler-witch.png" width="80%" alt="Feiticeira com coroa de chifres surgindo da névoa sobre as montanhas, em estética ASCII"/></td>
 <td width="66%" align="center"><img src="https://streak-stats.demolab.com?user=yStaruck&locale=pt_BR&background=0D0A1A&border=3B2A5C&ring=C084FC&fire=F5C46B&currStreakNum=E9E4FF&sideNums=E9E4FF&currStreakLabel=C084FC&sideLabels=C084FC&dates=9C8FC0&border_radius=12" alt="Sequência de contribuições" width="100%"/></td>
 </tr>
 </table>
 
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=yStaruck&bg_color=0d0a1a&color=c084fc&line=8b5cf6&point=f5c46b&area=true&area_color=6d3fd1&hide_border=true&radius=12&custom_title=Contribui%C3%A7%C3%B5es%20nos%20%C3%BAltimos%2031%20dias" alt="Gráfico de contribuições" width="100%"/>
 
 <img src="https://raw.githubusercontent.com/yStaruck/yStaruck/output/dragon.svg" alt="Uma serpente-dragão devorando os quadradinhos de contribuição" width="100%"/>
 
@@ -178,16 +171,17 @@ App leve em **Rust** que deixa o microfone com **som de estúdio**: volume sem e
 
 <table>
 <tr>
-<td width="62%" valign="top">
+<td width="64%" valign="top">
 
 Procuro **minha próxima missão** como desenvolvedor ou engenheiro de IA, além de parcerias e **investidores** para o Columba e o Archibuilder. Também aceito projetos sob medida: apps desktop, SaaS, automações e agentes de IA.
 
 <a href="https://www.linkedin.com/in/germano-staruck-0274a4333/"><img src="https://img.shields.io/badge/LinkedIn-Germano%20Staruck-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=1a1030" alt="LinkedIn"/></a>
-<a href="https://github.com/yStaruck"><img src="https://img.shields.io/badge/GitHub-yStaruck-8b5cf6?style=for-the-badge&logo=github&logoColor=white&labelColor=1a1030" alt="GitHub"/></a>
+<a href="https://www.instagram.com/_staruck/"><img src="https://img.shields.io/badge/Instagram-@__staruck-E4405F?style=for-the-badge&logo=instagram&logoColor=white&labelColor=1a1030" alt="Instagram: @_staruck"/></a>
+<img src="https://img.shields.io/badge/Discord-strxciess-5865F2?style=for-the-badge&logo=discord&logoColor=white&labelColor=1a1030" alt="Discord: strxciess"/>
 <a href="https://archibuilder.vercel.app"><img src="https://img.shields.io/badge/Archibuilder-ver%20o%20site-f5c46b?style=for-the-badge&logo=vercel&logoColor=white&labelColor=1a1030" alt="Archibuilder"/></a>
 
 </td>
-<td width="38%" align="center"><img src="assets/ascii-wizard.svg" width="100%" alt="Mago em arte ASCII segurando um cajado com um orbe que pulsa"/></td>
+<td width="36%" align="center"><img src="assets/mist-lady.png" width="100%" alt="Dama de vestido renascentista com corpete, diante de um chalé na floresta envolto em névoa"/></td>
 </tr>
 </table>
 
@@ -228,17 +222,19 @@ Today I build **end to end**: from native Windows apps in **Rust** and **C#** to
 
 ### Let's talk
 
-I'm looking for my **next role** as a developer or AI engineer, plus partners and **investors** for Columba and Archibuilder. Freelance work is welcome too (desktop apps, SaaS, automation and AI agents). Find me on [LinkedIn](https://www.linkedin.com/in/germano-staruck-0274a4333/).
+I'm looking for my **next role** as a developer or AI engineer, plus partners and **investors** for Columba and Archibuilder. Freelance work is welcome too (desktop apps, SaaS, automation and AI agents). Find me on [LinkedIn](https://www.linkedin.com/in/germano-staruck-0274a4333/), [Instagram](https://www.instagram.com/_staruck/) or Discord (**strxciess**).
 
 </details>
 
 <div align="center">
 
-<img src="assets/divider.png" width="70%" alt=""/>
-
-<img src="assets/scene-cathedral.gif" alt="Dois magos observam uma catedral gótica roxa ao entardecer, em estética ASCII" width="100%"/>
-
-<img src="assets/char-frog.png" width="90" alt="Sapo mago com chapéu estrelado, em estética ASCII"/>
+<table>
+<tr>
+<td width="24%" align="center"><img src="assets/mist-forest-lady.png" width="100%" alt="Dama de branco com os braços erguidos diante de uma abadia em ruínas, em meio à névoa"/></td>
+<td width="52%" align="center"><img src="assets/scene-cathedral.gif" width="100%" alt="Dois magos observam uma catedral gótica roxa ao entardecer, em estética ASCII"/></td>
+<td width="24%" align="center"><img src="assets/char-knight.png" width="100%" alt="Rei cavaleiro sentado com a espada, em estética ASCII"/></td>
+</tr>
+</table>
 
 <sub>✦ ilustrações de referência retrabalhadas em ASCII · pixel art feita sob medida para este perfil ✦</sub>
 
