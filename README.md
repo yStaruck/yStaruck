@@ -37,7 +37,12 @@ Também trabalho com **automações no n8n**, **Docker** e **AWS**, e trago baga
 
 ## <img src="assets/torch.gif" height="30" alt=""/> Missões em destaque
 
-<img src="assets/cloud-red-wizard.png" width="190" align="right" alt="Mago de manto vermelho diante de um castelo à beira do lago, que se ergue acima das nuvens"/>
+<table>
+<tr>
+<td width="66%" align="center"><img src="assets/quest-board.svg" width="100%" alt="Quadro de Missões: Columba em produção, Archibuilder no ar, Kitsura Guard lançado e mic-tuner na forja"/></td>
+<td width="34%" align="center"><img src="assets/cloud-red-wizard.png" width="100%" alt="Mago de manto vermelho diante de um castelo à beira do lago, acima das nuvens"/></td>
+</tr>
+</table>
 
 <table>
 <tr>
