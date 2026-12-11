@@ -120,7 +120,7 @@ App leve em **Rust** que deixa o microfone com **som de estúdio**: volume sem e
 
 <table>
 <tr>
-<td width="34%" align="center"><img src="assets/cloud-antler-witch.png" width="80%" alt="Feiticeira com coroa de chifres surgindo da nuvens sobre as montanhas, em estética ASCII"/></td>
+<td width="34%" align="center"><img src="assets/cloud-antler-witch.png" width="80%" alt="Feiticeira de corpo inteiro com coroa de chifres, diante das montanhas e das nuvens"/></td>
 <td width="66%" align="center"><img src="https://streak-stats.demolab.com?user=yStaruck&locale=pt_BR&background=0D0A1A&border=3B2A5C&ring=C084FC&fire=F5C46B&currStreakNum=E9E4FF&sideNums=E9E4FF&currStreakLabel=C084FC&sideLabels=C084FC&dates=9C8FC0&border_radius=12" alt="Sequência de contribuições" width="100%"/></td>
 </tr>
 </table>
