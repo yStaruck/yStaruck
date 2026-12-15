@@ -1,0 +1,12 @@
+<!doctype html>
+<!-- Prévia local do README: abre o README como o GitHub mostraria, na largura da janela. -->
+<html lang="pt-BR"><meta charset="utf-8"><title>Prévia do perfil</title>
+<style>body{margin:0;background:#0d1117}main{margin:0;padding:16px;box-sizing:content-box}img{max-width:100%;vertical-align:top;margin:2px 0}</style>
+<main id="r"></main>
+<!-- Largura da coluna: preview.html#358 imita um celular; sem número, 830 (desktop). -->
+<script>
+fetch('../README.md').then(r=>r.text()).then(t=>{
+  const html=t.split('<details>')[0].replace(/src="assets\//g,'src="../assets/');
+  const m=document.getElementById("r");m.style.width=(parseInt(location.hash.slice(1))||830)+"px";m.innerHTML=html;
+});
+</script></html>
