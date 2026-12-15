@@ -109,6 +109,8 @@ ICONS = {
     'wave': 'M3 12h1.5M7 8.5v7M11 4.5v15M15 7v10M19 10v4M21.5 12h-.5',
     'lock': 'M6.5 10.5V8a5.5 5.5 0 0 1 11 0v2.5M4.5 10.5h15v10h-15zM12 14.5v2.5',
     'plus': 'M12 5v14M5 12h14',
+    'score': 'M3 6h18M3 12h18M3 18h18M7.5 4.2v3.6M13 10.2v3.6M17.5 16.2v3.6M10 16.2v3.6',
+    'candle': 'M6 4v3M6 15v5M4 7h4v8H4zM12 3v4M12 13v3M10 7h4v6h-4zM18 6v3M18 17v4M16 9h4v8h-4z',
     'pin': 'M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
     'trophy': 'M8 4h8v5a4 4 0 0 1-8 0zM8 6H4.5v1.5A3 3 0 0 0 8 10.5M16 6h3.5v1.5a3 3 0 0 1-3.5 3M12 13v4M8.5 20.5h7M10 17h4',
     'spark': 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z',
@@ -323,17 +325,24 @@ def stack():
     s.save('stack.svg', ''.join(out))
 
 # ---------------------------------------------------------------- botões de contato
-def button(name, txt, sub, primary, idx):
-    H = 40
-    w = 32 + tw(txt, 'i6', 13.5) + (tw(sub, 'm4', 12) + 10 if sub else 0) + 12
-    s = Svg(int(w) + 1, H, f'{txt} {sub}'.strip())
+def button(name, txt, sub, primary, idx, linked=True):
+    W, H = 260, 52
+    s = Svg(W, H, f'{txt} {sub}'.strip())
     fill, stroke, col = ('#EDEDED', '#EDEDED', '#0A0A0A') if primary else ('#111', '#2A2A2A', FG)
-    inner = f'<rect x=".5" y=".5" width="{w - .5:.1f}" height="{H - 1}" rx="9" fill="{fill}" stroke="{stroke}"/>'
-    inner += s.t(16, 25, txt, 'i6', 13.5, col)
-    if sub:
-        inner += s.t(16 + tw(txt, 'i6', 13.5) + 10, 25, sub, 'm4', 12, '#555' if primary else MU)
-    inner += s.t(w - 14, 25, '↗', 'i5', 13, col, anchor='end')
-    s.save(name, f'<g class="in"{delay(s, .1 + idx * .1)}>{inner}</g>')
+    sc = '#555' if primary else MU
+    bg = f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="11" fill="{fill}" stroke="{stroke}"/>'
+    arrow = '↗' if linked else ''
+    # completo: nome + identificador + seta
+    tws = tw(txt, 'i6', 15)
+    sub_sz = min(13.0, 13.0 * (W - 52 - tws - 10) / max(tw(sub, 'm4', 13), 1))
+    f = s.t(18, 31, txt, 'i6', 15, col) + s.t(18 + tws + 10, 31, sub, 'm4', round(sub_sz, 1), sc)
+    if arrow:
+        f += s.t(W - 16, 31, arrow, 'i5', 15, col, anchor='end')
+    # mini (celular, botões lado a lado): só o nome, grande e centrado
+    ms = fit(txt, 'i6', 30, W - 40)
+    m = s.t(W / 2, 37, txt, 'i6', ms, col, anchor='middle')
+    s.mini(200)
+    s.save(name, f'<g class="in"{delay(s, .1 + idx * .1)}>{bg}<g class="full">{f}</g><g class="mini">{m}</g></g>')
 
 if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
@@ -356,13 +365,19 @@ if __name__ == '__main__':
     card('card-vozen.svg', 'Vozen', 'wave', ('em dev', DEV, True),
          'Áudio de estúdio para o microfone: supressão de ruído, EQ, monitor ao vivo e soundpad.',
          ['rust', 'dsp', 'wasapi', 'tauri'], 'repo ↗', 3)
+    card('card-orquestra.svg', 'Orquestra', 'score', ('em dev', DEV, True),
+         'Orquestrador de agentes de código: tarefas em paralelo, cada uma em seu worktree Git.',
+         ['rust', 'tauri', 'react', 'git'], '', 4)
+    card('card-crypto.svg', 'Crypto', 'candle', ('em dev', DEV, True),
+         'Laboratório local de pesquisa e paper trading, com uma equipe de agentes em Rust.',
+         ['rust', 'node', 'sqlite', 'agentes'], '', 5)
     card('card-kitsura-veil.svg', 'Kitsura Veil', 'lock', ('em breve', OFF, False),
          'Cliente VPN leve para Windows, construído sobre WireGuard. Da família Kitsura.',
-         ['rust', 'wireguard', 'windows'], '', 4)
+         ['rust', 'wireguard', 'windows'], '', 6)
     card('card-sob-medida.svg', 'Projetos sob medida', 'plus', ('', MU, False),
          'Apps desktop, SaaS, automações e agentes de IA, do protótipo à produção.',
-         ['desktop', 'saas', 'ia'], 'conversar ↗', 5, dashed=True)
+         ['desktop', 'saas', 'ia'], 'conversar ↗', 7, dashed=True)
     journey(); stack()
     button('btn-linkedin.svg', 'LinkedIn', 'Germano Staruck', True, 0)
     button('btn-instagram.svg', 'Instagram', '@_staruck', False, 1)
-    button('btn-discord.svg', 'Discord', 'strxciess', False, 2)
+    button('btn-discord.svg', 'Discord', 'strxciess', False, 2, linked=False)
