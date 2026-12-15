@@ -69,8 +69,15 @@ class Svg:
                         f'@media (max-width:{maxw}px){{.full{{display:none}}.mini{{display:inline}}}}')
 
     def save(self, name, inner):
-        (OUT / name).write_text(self.render(inner), encoding='utf-8')
-        print(f'{name:28s} {(OUT / name).stat().st_size / 1024:6.1f} KB')
+        p = DST / name
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(self.render(inner), encoding='utf-8')
+        kb = p.stat().st_size / 1024
+        print(f'{p.relative_to(OUT).as_posix():32s} {kb:6.1f} KB')
+        if kb > 150:
+            sys.exit(f'{name}: passou de 150 KB')
+
+DST = OUT   # pasta da passada atual (assets/, assets/en/); celular em m/
 
 def delay(s, d):
     return f' style="animation-delay:{d:.2f}s"'
@@ -117,9 +124,82 @@ ICONS = {
 }
 
 # ---------------------------------------------------------------- header
-def header():
+def typing_roles(s, out, roles, x0, y0, fs):
+    """Cargos em ciclo: digitam, seguram e somem para cima. Com reduced-motion fica o primeiro."""
+    SLOT, TYPE_CH, HOLD_END, FADE_END = 4.0, 0.045, 3.35, 3.85
+    T = SLOT * len(roles); k = fs / 20
+    out.append('<g class="anim">')
+    for i, r in enumerate(roles):
+        cum = [tw(r[:n], 'm4', fs) for n in range(len(r) + 1)]
+        kt = [n * TYPE_CH / T for n in range(len(r) + 1)] + [FADE_END / T]
+        vals_w = [f'{c:.1f}' for c in cum] + ['0']
+        vals_x = [f'{x0 + c + 3:.1f}' for c in cum] + [f'{x0 + 3}']
+        kts = ';'.join(f'{q:.4f}' for q in kt)
+        common = f'dur="{T}s" begin="{i * SLOT}s" repeatCount="indefinite"'
+        s.defs.append(f'<clipPath id="rc{i}"><rect x="{x0 - 2}" y="{y0 - 24 * k:.1f}" width="0" height="{34 * k:.1f}">'
+                      f'<animate attributeName="width" values="{";".join(vals_w)}" keyTimes="{kts}" calcMode="discrete" {common}/></rect></clipPath>')
+        ok = f'0;{HOLD_END / T:.4f};{FADE_END / T:.4f};1'
+        out.append(
+            f'<g opacity="0"><animate attributeName="opacity" values="1;1;0;0" keyTimes="{ok}" {common}/>'
+            f'<animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 -7;0 -7" keyTimes="{ok}" {common}/>'
+            f'<g clip-path="url(#rc{i})">' + s.t(x0, y0, r, 'm4', fs, 'url(#rg)') + '</g>'
+            f'<rect x="{x0 + 3}" y="{y0 - 17 * k:.1f}" width="{10 * k:.1f}" height="{21 * k:.1f}" rx="1" fill="{A2}" class="blink">'
+            f'<animate attributeName="x" values="{";".join(vals_x)}" keyTimes="{kts}" calcMode="discrete" {common}/></rect></g>')
+    # sem animação (reduced-motion): mostra o primeiro cargo inteiro, sem cursor
+    out.append('</g>')
+    out.append(f'<g class="still">' + s.t(x0, y0, roles[0], 'm4', fs, 'url(#rg)') + '</g>')
+    s.css.append('.still{display:none}@media (prefers-reduced-motion:reduce){.still{display:inline}.anim{display:none}}')
+
+def pills_row(s, out, pills, x0, y0, maxw, fs=12.5):
+    """Pílulas que quebram linha quando não cabem; devolve o y de baixo."""
+    x, y, ph = x0, y0, 30
+    for j, (ic, txt) in enumerate(pills):
+        w = 34 + tw(txt, 'i5', fs) + 14
+        if x > x0 and x + w > x0 + maxw:
+            x, y = x0, y + ph + 8
+        g = f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="{ph}" rx="15" fill="#111" stroke="#262626"/>'
+        if ic == 'dot':
+            g += pulse_dot(x + 17, y + 15, OK, 3.2)
+        else:
+            g += icon(ICONS[ic], x + 10, y + 8, '#CFCFCF', 0.58, 1.0 + j * .15, 1.6)
+        g += s.t(x + 30, y + 19.5, txt, 'i5', fs, '#D4D4D4')
+        out.append(f'<g class="in"{delay(s, .45 + j * .12)}>{g}</g>')
+        x += w + 8
+    return y + ph
+
+def header_m(L):
+    """Cabeçalho do celular: desenhado em 390 de largura, letras no tamanho real, brilho parado."""
+    W = 390
+    roles = L['roles']
+    fs = round(min(fit(r, 'm4', 16.5, W - 52) for r in roles), 1)
+    ns = round(fit('Germano Staruck', 'i7', 46, W - 40), 1)
+    s = Svg(W, 0, L['header_title'])
+    out = []
+    p = (s.t(22, 40, '→', 'm4', 12.5, OK) + s.t(39, 40, '~/germano-staruck', 'm4', 12.5, MU)
+         + s.t(39 + tw('~/germano-staruck ', 'm4', 12.5), 40, 'git:(main)', 'm4', 12.5, '#555'))
+    out.append(f'<g class="in">{p}</g>')
+    out.append(f'<g class="in"{delay(s, .15)}>' + s.t(20, 96, 'Germano Staruck', 'i7', ns, FG, ls=-1.6) + '</g>')
+    typing_roles(s, out, roles, 22, 134, fs)
+    bottom = pills_row(s, out, L.get('pills_m', L['pills']), 22, 160, W - 44, 13)
+    H = bottom + 22
+    s.h = H
+    s.defs += [
+        f'<clipPath id="cl"><rect width="{W}" height="{H}" rx="16"/></clipPath>',
+        '<pattern id="gr" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#fff" stroke-opacity=".05"/></pattern>',
+        '<linearGradient id="fd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/></linearGradient>',
+        f'<mask id="mk"><rect width="{W}" height="{H}" fill="url(#fd)"/></mask>',
+        f'<radialGradient id="gl" cx=".5" cy="0" r=".6"><stop offset="0" stop-color="{A1}" stop-opacity=".30"/><stop offset=".55" stop-color="{A2}" stop-opacity=".07"/><stop offset="1" stop-color="{A1}" stop-opacity="0"/></radialGradient>',
+        f'<linearGradient id="rg" gradientUnits="userSpaceOnUse" x1="22" y1="0" x2="{W - 30}" y2="0"><stop offset="0" stop-color="{A1}"/><stop offset="1" stop-color="{A2}"/></linearGradient>',
+    ]
+    bg = (f'<g clip-path="url(#cl)"><rect width="{W}" height="{H}" fill="{BG}"/>'
+          f'<rect width="{W}" height="{H}" fill="url(#gr)" mask="url(#mk)"/>'
+          f'<ellipse cx="{W * .66}" cy="-20" rx="300" ry="170" fill="url(#gl)" opacity=".85"/></g>'
+          f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="16" fill="none" stroke="#232323"/>')
+    s.save('m/header.svg', bg + ''.join(out))
+
+def header(L):
     W, H = 840, 268
-    s = Svg(W, H, 'Germano Staruck — Product Engineer · IA & Automação · Porto Alegre, RS')
+    s = Svg(W, H, L['header_title'])
     s.defs += [
         f'<clipPath id="cl"><rect width="{W}" height="{H}" rx="16"/></clipPath>',
         '<pattern id="gr" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#fff" stroke-opacity=".05"/></pattern>',
@@ -137,85 +217,48 @@ def header():
     # prompt
     p = (s.t(44, 54, '→', 'm4', 13, OK) + s.t(62, 54, '~/germano-staruck', 'm4', 13, MU)
          + s.t(62 + tw('~/germano-staruck ', 'm4', 13), 54, 'git:(main)', 'm4', 13, '#555'))
-    out.append(f'<g class="pills"><g class="in">{p}</g></g>')
-    out.append(f'<g class="nm"><g class="in"{delay(s, .15)}>' + s.t(41, 116, 'Germano Staruck', 'i7', 54, FG, ls=-2.4) + '</g></g>')
-    out.append('<g class="roles">')
-    # cargos em ciclo: digitam, seguram e somem para cima
-    roles = ['Product Engineer · IA & Automação', 'Desenvolvedor & operador do Columba',
-             'Rust · TypeScript · C# · Next.js', 'Agentes de IA, automações e SaaS',
-             'Vencedor de hackathons de IA']
-    SLOT, TYPE_CH, HOLD_END, FADE_END = 4.0, 0.045, 3.35, 3.85
-    T = SLOT * len(roles); x0, y0, fs = 44, 160, 20
-    for i, r in enumerate(roles):
-        cum = [tw(r[:n], 'm4', fs) for n in range(len(r) + 1)]
-        kt = [n * TYPE_CH / T for n in range(len(r) + 1)] + [FADE_END / T]
-        vals_w = [f'{c:.1f}' for c in cum] + ['0']
-        vals_x = [f'{x0 + c + 3:.1f}' for c in cum] + [f'{x0 + 3}']
-        kts = ';'.join(f'{k:.4f}' for k in kt)
-        common = f'dur="{T}s" begin="{i * SLOT}s" repeatCount="indefinite"'
-        s.defs.append(f'<clipPath id="rc{i}"><rect x="{x0 - 2}" y="{y0 - 24}" width="0" height="34">'
-                      f'<animate attributeName="width" values="{";".join(vals_w)}" keyTimes="{kts}" calcMode="discrete" {common}/></rect></clipPath>')
-        ok = f'0;{HOLD_END / T:.4f};{FADE_END / T:.4f};1'
-        out.append(
-            f'<g opacity="0"><animate attributeName="opacity" values="1;1;0;0" keyTimes="{ok}" {common}/>'
-            f'<animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 -7;0 -7" keyTimes="{ok}" {common}/>'
-            f'<g clip-path="url(#rc{i})">' + s.t(x0, y0, r, 'm4', fs, 'url(#rg)') + '</g>'
-            f'<rect x="{x0 + 3}" y="{y0 - 17}" width="10" height="21" rx="1" fill="{A2}" class="blink">'
-            f'<animate attributeName="x" values="{";".join(vals_x)}" keyTimes="{kts}" calcMode="discrete" {common}/></rect></g>')
-    out.append('</g><g class="pills">')
-    # pílulas
-    pills = [('dot', 'Disponível para projetos'), ('pin', 'Porto Alegre, RS'),
-             ('trophy', 'Hackathons de IA vencidos'), ('spark', 'IA desde 2024')]
-    x, y, ph = 44, 200, 30
-    for j, (ic, txt) in enumerate(pills):
-        w = 34 + tw(txt, 'i5', 12.5) + 14
-        g = f'<rect x="{x}" y="{y}" width="{w:.1f}" height="{ph}" rx="15" fill="#111" stroke="#262626"/>'
-        if ic == 'dot':
-            g += pulse_dot(x + 17, y + 15, OK, 3.2)
-        else:
-            g += icon(ICONS[ic], x + 10, y + 8, '#CFCFCF', 0.58, 1.0 + j * .15, 1.6)
-        g += s.t(x + 30, y + 19.5, txt, 'i5', 12.5, '#D4D4D4')
-        out.append(f'<g class="in"{delay(s, .45 + j * .12)}>{g}</g>')
-        x += w + 8
-    out.append('</g>')
-    # celular: some o prompt e as pílulas; nome e cargos crescem
-    s.css.append('@media (max-width:560px){.pills{display:none}'
-                 '.nm{transform:translate(0,-8px) scale(1.3);transform-origin:41px 116px}'
-                 '.roles{transform:translate(0,46px) scale(1.6);transform-origin:44px 160px}}')
+    out.append(f'<g class="in">{p}</g>')
+    out.append(f'<g class="in"{delay(s, .15)}>' + s.t(41, 116, 'Germano Staruck', 'i7', 54, FG, ls=-2.4) + '</g>')
+    typing_roles(s, out, L['roles'], 44, 160, 20)
+    pills_row(s, out, L['pills'], 44, 200, W - 88)
+    # o celular usa m/header.svg (via <picture> no README), sem escala dentro do SVG
     s.save('header.svg', ''.join(out))
 
 # ---------------------------------------------------------------- rótulo de seção
-def label(name, txt, W=840, H=40):
+def label(name, txt, mobile=False):
+    """Rótulo de seção. No celular (m/) é desenhado em 390 de largura, sem escala."""
+    W, H, fs = (390, 40, 13) if mobile else (840, 40, 12.5)
+    fs = round(fit(txt, 'm4', fs, W - 40), 1)
     s = Svg(W, H, txt.replace('// ', ''))
-    w = tw(txt, 'm4', 12.5)
+    w = tw(txt, 'm4', fs)
     s.defs.append(f'<linearGradient id="ll" x1="0" x2="1"><stop offset="0" stop-color="#2A2A2A"/><stop offset="1" stop-color="#2A2A2A" stop-opacity="0"/></linearGradient>')
-    inner = (s.t(2, 25, txt, 'm4', 12.5, MU) +
+    inner = (s.t(2, 25, txt, 'm4', fs, MU) +
              f'<rect x="{w + 14:.1f}" y="20.5" width="{W - w - 16:.1f}" height="1" fill="url(#ll)" transform-origin="{w + 14:.1f} 21" class="grow"/>')
     s.css.append('.grow{animation:gw 1.2s cubic-bezier(.2,.7,.2,1) both .2s}@keyframes gw{from{transform:scaleX(0)}to{transform:scaleX(1)}}')
-    s.css.append('@media (max-width:560px){.lb{transform:scale(2);transform-origin:2px 25px}}')
-    s.save(name, f'<g class="lb"><g class="in">{inner}</g></g>')
+    s.save(('m/' if mobile else '') + name, f'<g class="in">{inner}</g>')
 
 # ---------------------------------------------------------------- métricas
-def stats():
-    W, H, gap = 840, 104, 10
-    s = Svg(W, H, 'Impacto: 3 produtos em produção, mais de 1.200 testes automatizados, Lighthouse 99, no mercado de IA desde 2024')
-    items = [('3', 'produtos em produção', 'produtos'), ('1.2k+', 'testes automatizados', 'testes'),
-             ('99', 'Lighthouse performance', 'Lighthouse'), ('2024', 'no mercado de IA', 'IA desde')]
-    tw_ = (W - gap * 3) / 4
-    out, mini = [], []
-    for i, (n, l, short) in enumerate(items):
-        x = i * (tw_ + gap)
-        s.defs.append(f'<clipPath id="sc{i}"><rect x="{x + 18}" y="12" width="{tw_ - 30}" height="46"/></clipPath>')
-        out.append(f'<g transform="translate({x:.1f} 0)">{card_bg(s, int(tw_), H, 12, sweep=1.5 + i * .4)}</g>')
-        full = (f'<g clip-path="url(#sc{i})"><g class="rise" style="animation-delay:{.2 + i * .15:.2f}s">'
-                + s.t(x + 18, 50, n, 'i6', 34, FG, ls=-1.2) + '</g></g>'
-                + f'<g class="in"{delay(s, .35 + i * .15)}>' + s.t(x + 18, 82, l, 'i4', 14.5, MU) + '</g>')
-        out.append(f'<g class="full">{full}</g>')
-        mini.append(f'<g class="in"{delay(s, .2 + i * .12)}>' + s.t(x + 16, 54, n, 'i6', 46, FG, ls=-1.5)
-                    + s.t(x + 16, 90, short, 'i5', 25, SUB) + '</g>')
-    out.append(f'<g class="mini">{"".join(mini)}</g>')
-    s.mini(560)
-    s.save('stats.svg', ''.join(out))
+def stats(L, mobile=False):
+    gap = 10
+    if mobile:   # 2×2, desenhado em 390
+        W, cols, ch = 390, 2, 92
+    else:
+        W, cols, ch = 840, 4, 104
+    rows = -(-len(L['stats']) // cols)
+    H = rows * ch + (rows - 1) * gap
+    s = Svg(W, H, L['stats_title'])
+    cw = (W - gap * (cols - 1)) / cols
+    out = []
+    for i, (n, l, _short) in enumerate(L['stats']):
+        x, y = (i % cols) * (cw + gap), (i // cols) * (ch + gap)
+        ny, ly, ns = (y + 46, y + 74, 32) if mobile else (y + 50, y + 82, 34)
+        lsz = round(fit(l, 'i4', 14 if mobile else 14.5, cw - 34), 1)
+        s.defs.append(f'<clipPath id="sc{i}"><rect x="{x + 16}" y="{y + 10}" width="{cw - 28}" height="{ns + 12}"/></clipPath>')
+        out.append(f'<g transform="translate({x:.1f} {y})">{card_bg(s, int(cw), ch, 12, sweep=1.5 + i * .4)}</g>')
+        out.append(f'<g clip-path="url(#sc{i})"><g class="rise" style="animation-delay:{.2 + i * .15:.2f}s">'
+                   + s.t(x + 18, ny, n, 'i6', ns, FG, ls=-1.2) + '</g></g>'
+                   + f'<g class="in"{delay(s, .35 + i * .15)}>' + s.t(x + 18, ly, l, 'i4', lsz, MU) + '</g>')
+    s.save(('m/' if mobile else '') + 'stats.svg', ''.join(out))
 
 # ---------------------------------------------------------------- cartões de projeto
 def wrap(txt, k, size, maxw):
@@ -274,13 +317,10 @@ def card(name, title, ic, status, desc, chips, linked, idx, dashed=False):
     s.save(name, ''.join(out))
 
 # ---------------------------------------------------------------- trajetória e stack
-def journey():
+def journey(L):
     W, H = 390, 216
-    items = [('hoje', 'Desenvolvedor & operador', 'Columba · automação no WhatsApp', 'Dev & operador'),
-             ('2024 →', 'IA aplicada', 'engenharia de prompt · agentes', 'IA aplicada'),
-             ('antes', 'CollaborAI', 'BU da SevenTi', 'CollaborAI'),
-             ('início', 'NOC · SevenTi', 'redes e infraestrutura', 'NOC · SevenTi')]
-    s = Svg(W, H, 'Trajetória: ' + '; '.join(f'{a} — {b}, {c}' for a, b, c, _ in items))
+    items = L['journey']
+    s = Svg(W, H, L['journey_title'] + '; '.join(f'{a} — {b}, {c}' for a, b, c, _ in items))
     s.defs.append(f'<linearGradient id="jl" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="180"><stop offset="0" stop-color="{OK}"/><stop offset=".35" stop-color="{A1}"/><stop offset="1" stop-color="#2A2A2A"/></linearGradient>')
     out = [card_bg(s, W, H, 14, sweep=2.0)]
     f, m = [], []
@@ -303,14 +343,10 @@ def journey():
     s.mini(320)
     s.save('journey.svg', ''.join(out))
 
-def stack():
+def stack(L):
     W, H = 390, 216
-    rows = [('sistemas', 'Rust · C# / .NET · PowerShell · Tauri', 'Rust · C# · Tauri'),
-            ('web', 'TypeScript · Next.js · React · three.js', 'TS · Next · React'),
-            ('dados', 'Supabase · PostgreSQL (RLS) · Vercel', 'Supabase · Postgres'),
-            ('ia & ops', 'LLMs · agentes · n8n · Docker · AWS', 'LLMs · agentes · n8n'),
-            ('infra', 'Redes · monitoramento · Linux · CI', 'Redes · Linux · CI')]
-    s = Svg(W, H, 'Stack: ' + '; '.join(f'{a}: {b}' for a, b, _ in rows))
+    rows = L['stack']
+    s = Svg(W, H, L['stack_title'] + '; '.join(f'{a}: {b}' for a, b, _ in rows))
     out = [card_bg(s, W, H, 14, sweep=3.0)]
     f, m = [], []
     for i, (k, v, short) in enumerate(rows):
@@ -338,46 +374,183 @@ def button(name, txt, sub, primary, idx, linked=True):
     f = s.t(18, 31, txt, 'i6', 15, col) + s.t(18 + tws + 10, 31, sub, 'm4', round(sub_sz, 1), sc)
     if arrow:
         f += s.t(W - 16, 31, arrow, 'i5', 15, col, anchor='end')
-    # mini (celular, botões lado a lado): só o nome, grande e centrado
-    ms = fit(txt, 'i6', 30, W - 40)
-    m = s.t(W / 2, 37, txt, 'i6', ms, col, anchor='middle')
-    s.mini(200)
-    s.save(name, f'<g class="in"{delay(s, .1 + idx * .1)}>{bg}<g class="full">{f}</g><g class="mini">{m}</g></g>')
+    s.save(name, f'<g class="in"{delay(s, .1 + idx * .1)}>{bg}{f}</g>')
+    # celular (m/, botões lado a lado a ~115 px): só o nome, centrado, no tamanho real
+    Wm, Hm = 120, 44
+    sm = Svg(Wm, Hm, f'{txt} {sub}'.strip())
+    bgm = f'<rect x=".5" y=".5" width="{Wm - 1}" height="{Hm - 1}" rx="10" fill="{fill}" stroke="{stroke}"/>'
+    ms = round(fit(txt, 'i6', 15, Wm - 22), 1)
+    sm.save('m/' + name, f'<g class="in"{delay(sm, .1 + idx * .1)}>{bgm}'
+            + sm.t(Wm / 2, Hm / 2 + ms * .36, txt, 'i6', ms, col, anchor='middle') + '</g>')
+
+# ---------------------------------------------------------------- textos (pt / en)
+LI = 'https://www.linkedin.com/in/germano-staruck-0274a4333/'
+IG = 'https://www.instagram.com/_staruck/'
+P, E, B = ('produção', OK, True), ('em dev', DEV, True), ('em breve', OFF, False)
+
+# cada cartão: arquivo, título, ícone, cor/pulso, link (url ou ''), chips, e por língua: status, descrição, rótulo do link, alt
+CARDS = [
+    ('card-columba.svg', 'Columba', 'chat', (OK, True), '', ['node.js', 'supabase', 'llm', 'whatsapp']),
+    ('card-archibuilder.svg', 'Archibuilder', 'cube', (OK, True), 'https://archibuilder.vercel.app', ['next.js', 'three.js', 'supabase', 'rls']),
+    ('card-kitsura-guard.svg', 'Kitsura Guard', 'shield', (OK, True), 'https://github.com/yStaruck/kitsura-guard', ['c#', '.net', 'powershell']),
+    ('card-vozen.svg', 'Vozen', 'wave', (DEV, True), 'https://github.com/yStaruck/vozen', ['rust', 'dsp', 'wasapi', 'tauri']),
+    ('card-orquestra.svg', 'Orquestra', 'score', (DEV, True), '', ['rust', 'tauri', 'react', 'git']),
+    ('card-crypto.svg', 'Crypto', 'candle', (DEV, True), '', ['rust', 'node', 'sqlite', '*agents']),
+    ('card-kitsura-veil.svg', 'Kitsura Veil', 'lock', (OFF, False), '', ['rust', 'wireguard', 'windows']),
+    ('card-sob-medida.svg', '*custom', 'plus', (MU, False), LI, ['desktop', 'saas', '*ai']),
+]
+
+T = {
+'pt': dict(
+    header_title='Germano Staruck — Product Engineer · IA & Automação · Porto Alegre, RS',
+    header_alt='Germano Staruck — Product Engineer · IA & Automação · Desenvolvedor e operador do Columba · Porto Alegre, RS · Disponível para projetos',
+    roles=['Product Engineer · IA & Automação', 'Desenvolvedor & operador do Columba',
+           'Rust · TypeScript · C# · Next.js', 'Agentes de IA, automações e SaaS', 'Vencedor de hackathons de IA'],
+    pills=[('dot', 'Disponível para projetos'), ('pin', 'Porto Alegre, RS'),
+           ('trophy', 'Hackathons de IA vencidos'), ('spark', 'IA desde 2024')],
+    pills_m=[('dot', 'Disponível'), ('pin', 'Porto Alegre, RS'), ('trophy', 'Hackathons de IA'), ('spark', 'IA desde 2024')],
+    labels=[('label-impacto.svg', '// impacto', '// impacto', 'Impacto'),
+            ('label-projetos.svg', '// projetos', '// projetos', 'Projetos'),
+            ('label-trajetoria.svg', '// trajetória & stack', '// trajetória & stack', 'Trajetória e stack'),
+            ('label-contato.svg', '// contato · aberto a vagas, parcerias e investimento', '// contato', 'Contato: aberto a vagas, parcerias e investimento')],
+    stats_title='Impacto: 3 produtos em produção, mais de 1.200 testes automatizados, Lighthouse 99, no mercado de IA desde 2024',
+    stats_alt='3 produtos em produção · 1.200+ testes automatizados · Lighthouse 99 · no mercado de IA desde 2024',
+    stats=[('3', 'produtos em produção', ''), ('1.2k+', 'testes automatizados', ''),
+           ('99', 'Lighthouse performance', ''), ('2024', 'no mercado de IA', '')],
+    words={'*agents': 'agentes', '*ai': 'ia', '*custom': 'Projetos sob medida'},
+    cards=[
+        ('produção', 'Atendimento no WhatsApp com fluxos visuais e IA. Desenvolvo e opero a plataforma.', '',
+         'Columba — em produção: automação de atendimento no WhatsApp com fluxos visuais e IA. Desenvolvo e opero a plataforma.'),
+        ('no ar', 'Micro-SaaS 3D white-label: modelagem no navegador e proposta com a marca do cliente.', 'site ↗',
+         'Archibuilder — no ar: micro-SaaS 3D white-label. Abrir o site.'),
+        ('lançado', 'Segurança, limpeza e otimização do Windows. Mostra tudo antes de agir e é gratuito.', 'repo ↗',
+         'Kitsura Guard — lançado: segurança, limpeza e otimização do Windows. Abrir o repositório.'),
+        ('em dev', 'Áudio de estúdio para o microfone: supressão de ruído, EQ, monitor ao vivo e soundpad.', 'repo ↗',
+         'Vozen — em desenvolvimento: áudio de estúdio para o microfone, em Rust. Abrir o repositório.'),
+        ('em dev', 'Orquestrador de agentes de código: tarefas em paralelo, cada uma em seu worktree Git.', '',
+         'Orquestra — em desenvolvimento: orquestrador de agentes de código que roda tarefas em paralelo, cada uma em seu worktree Git. Rust, Tauri e React.'),
+        ('em dev', 'Laboratório local de pesquisa e paper trading, com uma equipe de agentes em Rust.', '',
+         'Crypto — em desenvolvimento: laboratório local de pesquisa e paper trading, com uma equipe de agentes em Rust.'),
+        ('em breve', 'Cliente VPN leve para Windows, construído sobre WireGuard. Da família Kitsura.', '',
+         'Kitsura Veil — em breve: cliente VPN leve para Windows sobre WireGuard.'),
+        ('', 'Apps desktop, SaaS, automações e agentes de IA, do protótipo à produção.', 'conversar ↗',
+         'Projetos sob medida: apps desktop, SaaS, automações e agentes de IA. Conversar no LinkedIn.'),
+    ],
+    journey_title='Trajetória: ',
+    journey=[('hoje', 'Desenvolvedor & operador', 'Columba · automação no WhatsApp', 'Dev & operador'),
+             ('2024 →', 'IA aplicada', 'engenharia de prompt · agentes', 'IA aplicada'),
+             ('antes', 'CollaborAI', 'BU da SevenTi', 'CollaborAI'),
+             ('início', 'NOC · SevenTi', 'redes e infraestrutura', 'NOC · SevenTi')],
+    journey_alt='Trajetória: hoje, desenvolvedor e operador do Columba; desde 2024, IA aplicada e engenharia de prompt; antes, CollaborAI (BU da SevenTi); início no NOC da SevenTi, redes e infraestrutura.',
+    stack_title='Stack: ',
+    stack=[('sistemas', 'Rust · C# / .NET · PowerShell · Tauri', 'Rust · C# · Tauri'),
+           ('web', 'TypeScript · Next.js · React · three.js', 'TS · Next · React'),
+           ('dados', 'Supabase · PostgreSQL (RLS) · Vercel', 'Supabase · Postgres'),
+           ('ia & ops', 'LLMs · agentes · n8n · Docker · AWS', 'LLMs · agentes · n8n'),
+           ('infra', 'Redes · monitoramento · Linux · CI', 'Redes · Linux · CI')],
+    stack_alt='Stack: Rust, C#/.NET, PowerShell, Tauri; TypeScript, Next.js, React, three.js; Supabase, PostgreSQL, Vercel; LLMs, agentes, n8n, Docker, AWS; redes, monitoramento, Linux, CI.',
+),
+'en': dict(
+    header_title='Germano Staruck — Product Engineer · AI & Automation · Porto Alegre, Brazil',
+    header_alt='Germano Staruck — Product Engineer · AI & Automation · Developer and operator of Columba · Porto Alegre, Brazil · Open to projects',
+    roles=['Product Engineer · AI & Automation', 'Developer & operator of Columba',
+           'Rust · TypeScript · C# · Next.js', 'AI agents, automations and SaaS', 'AI hackathon winner'],
+    pills=[('dot', 'Open to projects'), ('pin', 'Porto Alegre, Brazil'),
+           ('trophy', 'AI hackathons won'), ('spark', 'In AI since 2024')],
+    labels=[('label-impacto.svg', '// impact', '// impact', 'Impact'),
+            ('label-projetos.svg', '// projects', '// projects', 'Projects'),
+            ('label-trajetoria.svg', '// journey & stack', '// journey & stack', 'Journey and stack'),
+            ('label-contato.svg', '// contact · open to roles, partnerships and investment', '// contact', 'Contact: open to roles, partnerships and investment')],
+    stats_title='Impact: 3 products in production, 1,200+ automated tests, Lighthouse 99, in the AI market since 2024',
+    stats_alt='3 products in production · 1,200+ automated tests · Lighthouse 99 · in the AI market since 2024',
+    stats=[('3', 'products in production', ''), ('1.2k+', 'automated tests', ''),
+           ('99', 'Lighthouse performance', ''), ('2024', 'in the AI market', '')],
+    words={'*agents': 'agents', '*ai': 'ai', '*custom': 'Custom projects'},
+    cards=[
+        ('production', 'WhatsApp customer service with visual flows and AI. I build and run the platform.', '',
+         'Columba — in production: WhatsApp customer-service automation with visual flows and AI. I build and run the platform.'),
+        ('live', 'White-label 3D micro-SaaS: in-browser modeling and proposals in the client’s brand.', 'site ↗',
+         'Archibuilder — live: white-label 3D micro-SaaS. Open the site.'),
+        ('released', 'Windows security, cleanup and optimization. Shows everything first, and it’s free.', 'repo ↗',
+         'Kitsura Guard — released: Windows security, cleanup and optimization. Open the repository.'),
+        ('in dev', 'Studio-grade mic audio: noise suppression, EQ, live monitoring and a soundpad.', 'repo ↗',
+         'Vozen — in development: studio-grade microphone audio, in Rust. Open the repository.'),
+        ('in dev', 'Coding-agent orchestrator: parallel tasks, each in its own Git worktree.', '',
+         'Orquestra — in development: an orchestrator for coding agents that runs tasks in parallel, each in its own Git worktree. Rust, Tauri and React.'),
+        ('in dev', 'Local research and paper-trading lab, with a team of agents in Rust.', '',
+         'Crypto — in development: a local research and paper-trading lab with a team of agents in Rust.'),
+        ('coming soon', 'Lightweight VPN client for Windows, built on WireGuard. Part of the Kitsura family.', '',
+         'Kitsura Veil — coming soon: a lightweight WireGuard VPN client for Windows.'),
+        ('', 'Desktop apps, SaaS, automations and AI agents, from prototype to production.', 'let’s talk ↗',
+         'Custom projects: desktop apps, SaaS, automations and AI agents. Talk on LinkedIn.'),
+    ],
+    journey_title='Journey: ',
+    journey=[('now', 'Developer & operator', 'Columba · WhatsApp automation', 'Dev & operator'),
+             ('2024 →', 'Applied AI', 'prompt engineering · agents', 'Applied AI'),
+             ('before', 'CollaborAI', 'a SevenTi business unit', 'CollaborAI'),
+             ('start', 'NOC · SevenTi', 'networks and infrastructure', 'NOC · SevenTi')],
+    journey_alt='Journey: now, developer and operator of Columba; since 2024, applied AI and prompt engineering; before, CollaborAI (a SevenTi business unit); started at the SevenTi NOC, networks and infrastructure.',
+    stack_title='Stack: ',
+    stack=[('systems', 'Rust · C# / .NET · PowerShell · Tauri', 'Rust · C# · Tauri'),
+           ('web', 'TypeScript · Next.js · React · three.js', 'TS · Next · React'),
+           ('data', 'Supabase · PostgreSQL (RLS) · Vercel', 'Supabase · Postgres'),
+           ('ai & ops', 'LLMs · agents · n8n · Docker · AWS', 'LLMs · agents · n8n'),
+           ('infra', 'Networks · monitoring · Linux · CI', 'Networks · Linux · CI')],
+    stack_alt='Stack: Rust, C#/.NET, PowerShell, Tauri; TypeScript, Next.js, React, three.js; Supabase, PostgreSQL, Vercel; LLMs, agents, n8n, Docker, AWS; networking, monitoring, Linux, CI.',
+),
+}
+BUTTONS = [('btn-linkedin.svg', 'LinkedIn', 'Germano Staruck', True, LI, 'LinkedIn: Germano Staruck'),
+           ('btn-instagram.svg', 'Instagram', '@_staruck', False, IG, 'Instagram: @_staruck'),
+           ('btn-discord.svg', 'Discord', 'strxciess', False, '', 'Discord: strxciess')]
+
+EN_PROSE = """**Germano Staruck**: product engineer focused on AI and automation, based in Porto Alegre, Brazil. I build products end to end, from native desktop apps in **Rust** and **C#** to cloud SaaS with **Next.js** and **Supabase**. My background is infrastructure: I started at the SevenTi NOC and later joined CollaborAI, one of the company's business units. I've worked in applied AI since 2024 and I've won AI hackathons. The best way to reach me is [LinkedIn](""" + LI + ")."
+
+def build(lang):
+    global DST
+    L = T[lang]; DST = OUT if lang == 'pt' else OUT / lang
+    header(L); header_m(L)
+    for name, txt, short, _alt in L['labels']:
+        label(name, txt); label(name, short, mobile=True)
+    stats(L); stats(L, mobile=True)
+    w = L['words']
+    for i, ((name, title, ic, (col, live), _url, chips), (st, desc, linked, _alt)) in enumerate(zip(CARDS, L['cards'])):
+        card(name, w.get(title, title), ic, (st, col, live), desc, [w.get(c, c) for c in chips], linked, i,
+             dashed=title == '*custom')
+    journey(L); stack(L)
+    for i, (name, txt, sub, primary, url, _alt) in enumerate(BUTTONS):
+        button(name, txt, sub, primary, i, linked=bool(url))
+
+def readme_block(lang):
+    """Blocos de imagem do README; header, rótulos, impacto e botões trocam para m/ no celular."""
+    L = T[lang]; base = 'assets/' if lang == 'pt' else f'assets/{lang}/'
+    def pic(f, alt, width='100%'):
+        return (f'<picture><source media="(max-width: 600px)" srcset="{base}m/{f}">'
+                f'<img src="{base}{f}" width="{width}" alt="{alt}"/></picture>')
+    def a(url, inner):
+        return f'<a href="{url}">{inner}</a>' if url else inner
+    lab = {n: alt for n, _t, _s, alt in L['labels']}
+    out = [pic('header.svg', L['header_alt']), '',
+           pic('label-impacto.svg', lab['label-impacto.svg']), pic('stats.svg', L['stats_alt']), '',
+           pic('label-projetos.svg', lab['label-projetos.svg']), '']
+    for (name, _t, _i, _c, url, _ch), (_s, _d, _l, alt) in zip(CARDS, L['cards']):
+        out.append(a(url, f'<img src="{base}{name}" alt="{alt}"/>'))
+    out += ['', pic('label-trajetoria.svg', lab['label-trajetoria.svg']), '',
+            f'<img src="{base}journey.svg" alt="{L["journey_alt"]}"/>',
+            f'<img src="{base}stack.svg" alt="{L["stack_alt"]}"/>', '',
+            pic('label-contato.svg', lab['label-contato.svg']), '']
+    for name, _t, _s, _p, url, alt in BUTTONS:
+        out.append(a(url, pic(name, alt, '32%')))
+    return '\n'.join(out)
+
+def readme():
+    md = ('<div align="center">\n\n' + readme_block('pt') + '\n\n</div>\n\n'
+          '<details>\n<summary><b>English</b></summary>\n\n<div align="center">\n\n' + readme_block('en')
+          + '\n\n</div>\n\n' + EN_PROSE + '\n\n</details>\n')
+    (OUT.parent / 'README.md').write_text(md, encoding='utf-8')
+    print('README.md gerado')
 
 if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
-    header()
-    label('label-impacto.svg', '// impacto')
-    label('label-projetos.svg', '// projetos')
-    label('label-trajetoria.svg', '// trajetória & stack')
-    label('label-contato.svg', '// contato · aberto a vagas, parcerias e investimento')
-    stats()
-    G = ('● produção', OK, True)
-    card('card-columba.svg', 'Columba', 'chat', ('produção', OK, True),
-         'Atendimento no WhatsApp com fluxos visuais e IA. Desenvolvo e opero a plataforma.',
-         ['node.js', 'supabase', 'llm', 'whatsapp'], '', 0)
-    card('card-archibuilder.svg', 'Archibuilder', 'cube', ('no ar', OK, True),
-         'Micro-SaaS 3D white-label: modelagem no navegador e proposta com a marca do cliente.',
-         ['next.js', 'three.js', 'supabase', 'rls'], 'site ↗', 1)
-    card('card-kitsura-guard.svg', 'Kitsura Guard', 'shield', ('lançado', OK, True),
-         'Segurança, limpeza e otimização do Windows. Mostra tudo antes de agir e é gratuito.',
-         ['c#', '.net', 'powershell'], 'repo ↗', 2)
-    card('card-vozen.svg', 'Vozen', 'wave', ('em dev', DEV, True),
-         'Áudio de estúdio para o microfone: supressão de ruído, EQ, monitor ao vivo e soundpad.',
-         ['rust', 'dsp', 'wasapi', 'tauri'], 'repo ↗', 3)
-    card('card-orquestra.svg', 'Orquestra', 'score', ('em dev', DEV, True),
-         'Orquestrador de agentes de código: tarefas em paralelo, cada uma em seu worktree Git.',
-         ['rust', 'tauri', 'react', 'git'], '', 4)
-    card('card-crypto.svg', 'Crypto', 'candle', ('em dev', DEV, True),
-         'Laboratório local de pesquisa e paper trading, com uma equipe de agentes em Rust.',
-         ['rust', 'node', 'sqlite', 'agentes'], '', 5)
-    card('card-kitsura-veil.svg', 'Kitsura Veil', 'lock', ('em breve', OFF, False),
-         'Cliente VPN leve para Windows, construído sobre WireGuard. Da família Kitsura.',
-         ['rust', 'wireguard', 'windows'], '', 6)
-    card('card-sob-medida.svg', 'Projetos sob medida', 'plus', ('', MU, False),
-         'Apps desktop, SaaS, automações e agentes de IA, do protótipo à produção.',
-         ['desktop', 'saas', 'ia'], 'conversar ↗', 7, dashed=True)
-    journey(); stack()
-    button('btn-linkedin.svg', 'LinkedIn', 'Germano Staruck', True, 0)
-    button('btn-instagram.svg', 'Instagram', '@_staruck', False, 1)
-    button('btn-discord.svg', 'Discord', 'strxciess', False, 2, linked=False)
+    build('pt'); build('en')
+    if len(sys.argv) == 1:
+        readme()
