@@ -1,200 +1,47 @@
 <div align="center">
 
-<img src="assets/banner.gif" alt="Germano Staruck, o Mago do Código: um mago de manto roxo conjura um orbe de magia sobre uma vila medieval à noite" width="100%"/>
+<img src="assets/header.svg" width="100%" alt="Germano Staruck — Product Engineer · IA & Automação · Desenvolvedor e operador do Columba · Porto Alegre, RS · Disponível para projetos"/>
 
-<img src="https://readme-typing-svg.demolab.com?font=Pirata+One&size=30&duration=3200&pause=900&color=C084FC&center=true&vCenter=true&width=720&lines=Do+desktop+%C3%A0+nuvem%2C+de+ponta+a+ponta;Engenheiro+de+prompt+%C2%B7+no+mercado+de+IA+desde+2024;Vencedor+de+hackathons+de+IA+%F0%9F%8F%86;Rust+%E2%9C%A6+C%23+%E2%9C%A6+TypeScript+%E2%9C%A6+Next.js+%E2%9C%A6+Supabase;Automa%C3%A7%C3%B5es+n8n+%E2%9C%A6+Docker+%E2%9C%A6+AWS;Design+gr%C3%A1fico+%C2%B7+gest%C3%A3o+de+redes+sociais;Fundador+do+Columba+%C2%B7+criador+do+Kitsura+Guard" alt="Do desktop à nuvem · Engenheiro de prompt, no mercado de IA desde 2024 · Vencedor de hackathons de IA · Rust, C#, TypeScript, Next.js, Supabase · Fundador do Columba, criador do Kitsura Guard"/>
+<img src="assets/label-impacto.svg" width="100%" alt="Impacto"/>
+<img src="assets/stats.svg" width="100%" alt="3 produtos em produção · 1.200+ testes automatizados · Lighthouse 99 · no mercado de IA desde 2024"/>
 
-<img src="https://komarev.com/ghpvc/?username=yStaruck&label=viajantes%20que%20passaram&color=8b5cf6&style=flat-square" alt="Visitantes"/>
-<img src="https://img.shields.io/badge/reino-Porto%20Alegre%2C%20RS-f5c46b?style=flat-square&labelColor=1a1030" alt="Porto Alegre, RS"/>
-<img src="https://img.shields.io/badge/classe-Dev%20%26%20Engenheiro%20de%20Prompt-c084fc?style=flat-square&labelColor=1a1030" alt="Dev e Engenheiro de Prompt"/>
-<img src="https://img.shields.io/badge/hackathons%20de%20IA-vencedor-f5c46b?style=flat-square&labelColor=1a1030&logo=trophy" alt="Vencedor de hackathons de IA"/>
+<img src="assets/label-projetos.svg" width="100%" alt="Projetos"/>
 
-<sub>🇧🇷 Português &nbsp;·&nbsp; <a href="#-english">🇺🇸 English below</a></sub>
+<img src="assets/card-columba.svg" width="49%" alt="Columba — em produção: automação de atendimento no WhatsApp com fluxos visuais e IA. Desenvolvo e opero a plataforma."/>
+<a href="https://archibuilder.vercel.app"><img src="assets/card-archibuilder.svg" width="49%" alt="Archibuilder — no ar: micro-SaaS 3D white-label. Abrir o site."/></a>
+<a href="https://github.com/yStaruck/kitsura-guard"><img src="assets/card-kitsura-guard.svg" width="49%" alt="Kitsura Guard — lançado: segurança, limpeza e otimização do Windows. Abrir o repositório."/></a>
+<a href="https://github.com/yStaruck/vozen"><img src="assets/card-vozen.svg" width="49%" alt="Vozen — em desenvolvimento: áudio de estúdio para o microfone, em Rust. Abrir o repositório."/></a>
+<img src="assets/card-kitsura-veil.svg" width="49%" alt="Kitsura Veil — em breve: cliente VPN leve para Windows sobre WireGuard."/>
+<a href="https://www.linkedin.com/in/germano-staruck-0274a4333/"><img src="assets/card-sob-medida.svg" width="49%" alt="Projetos sob medida: apps desktop, SaaS, automações e agentes de IA. Conversar no LinkedIn."/></a>
 
-</div>
+<img src="assets/label-trajetoria.svg" width="100%" alt="Trajetória e stack"/>
 
-## <img src="assets/torch.gif" height="30" alt=""/> Sobre o mago
+<img src="assets/journey.svg" width="49%" alt="Trajetória: hoje, desenvolvedor e operador do Columba; desde 2024, IA aplicada e engenharia de prompt; antes, CollaborAI (BU da SevenTi); início no NOC da SevenTi, redes e infraestrutura."/>
+<img src="assets/stack.svg" width="49%" alt="Stack: Rust, C#/.NET, PowerShell, Tauri; TypeScript, Next.js, React, three.js; Supabase, PostgreSQL, Vercel; LLMs, agentes, n8n, Docker, AWS; redes, monitoramento, Linux, CI."/>
 
-<table>
-<tr>
-<td width="46%" align="center"><img src="assets/scene-dev-wizard.gif" width="100%" alt="Um velho mago de barba branca programando num notebook, em estética ASCII"/></td>
-<td width="54%" valign="top">
+<img src="assets/label-contato.svg" width="100%" alt="Contato: aberto a vagas, parcerias e investimento"/>
 
-Sou o **Germano Staruck**, desenvolvedor de **21 anos**, de **Porto Alegre (RS)**.
-
-Venho da **infraestrutura**: comecei no **NOC da SevenTi**, monitorando redes e sistemas, e participei do **CollaborAI**, uma das BUs da empresa. Estudei **arquitetura e redes**, e desde **2024** atuo no **mercado de IA** como **engenheiro de prompt**.
-
-Hoje construo **de ponta a ponta**: de apps nativos em **Rust** e **C#** a **SaaS na nuvem** com **Next.js** e **Supabase**. Já **venci hackathons de IA com premiação em dinheiro** e fundei o **Columba**.
-
-Também trabalho com **automações no n8n**, **Docker** e **AWS**, e trago bagagem de **design gráfico** e **gestão de redes sociais**: entendo o produto do código à vitrine.
-
-> *"Toda tecnologia suficientemente avançada é indistinguível da magia."*
-> <sub>— Arthur C. Clarke</sub>
-
-</td>
-</tr>
-</table>
-
-## <img src="assets/torch.gif" height="30" alt=""/> Missões em destaque
-
-<table>
-<tr>
-<td width="66%" align="center"><img src="assets/quest-board.svg" width="100%" alt="Quadro de Missões: Columba em produção, Archibuilder no ar, Kitsura Guard lançado e mic-tuner na forja"/></td>
-<td width="34%" align="center"><img src="assets/cloud-red-wizard.png" width="100%" alt="Mago de manto vermelho diante de um castelo à beira do lago, acima das nuvens"/></td>
-</tr>
-</table>
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-<img src="assets/icon-columba.png" width="56" align="right" alt="Pomba mensageira"/>
-
-### Columba
-Plataforma de **automação de atendimento no WhatsApp**, com fluxos visuais e IA. Em uso por clientes reais.
-
-`Node.js` `Supabase` `IA` `WhatsApp`
-
-🟢 **Em produção**
-
-</td>
-<td width="50%" valign="top">
-
-<img src="assets/icon-archibuilder.png" width="56" align="right" alt="Torre sobre uma planta"/>
-
-### [Archibuilder](https://archibuilder.vercel.app)
-**Micro-SaaS 3D white-label** para marcenaria, arquitetura e construtoras. O cliente modela no navegador e sai com quantitativos, plano de corte, orçamento e proposta, **com a marca da empresa**.
-
-`Next.js 16` `three.js` `Supabase + RLS` `1.200+ testes` `Lighthouse 99`
-
-🟢 **No ar** · [🔗 ver o site](https://archibuilder.vercel.app)
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-<img src="assets/icon-kitsura.png" width="56" align="right" alt="Escudo com uma raposa"/>
-
-### [Kitsura Guard](https://github.com/yStaruck/kitsura-guard)
-**Segurança, limpeza e otimização do Windows**, com guardiãs em ASCII. Mostra tudo antes de agir e é gratuito.
-
-`C#` `.NET` `PowerShell` `Windows`
-
-🟢 **Lançado** · [📂 vitrine](https://github.com/yStaruck/kitsura-guard)
-
-</td>
-<td width="50%" valign="top">
-
-<img src="assets/icon-mictuner.png" width="56" align="right" alt="Microfone encantado"/>
-
-### mic-tuner
-App leve em **Rust** que deixa o microfone com **som de estúdio**: volume sem estalos, **supressão de ruído** (RNNoise), monitor ao vivo, EQ, **modificador de voz** e **soundpad** com atalhos.
-
-`Rust` `DSP` `WASAPI` `Tauri`
-
-🔨 **Na forja** (rumo à v0.1)
-
-</td>
-</tr>
-</table>
-
-## <img src="assets/torch.gif" height="30" alt=""/> Grimório de feitiços
-
-<img src="assets/char-reader.png" width="140" align="right" alt="Mago de capuz roxo lendo um grimório, em estética ASCII"/>
-
-<div align="center">
-
-<img src="https://skillicons.dev/icons?i=rust,cs,dotnet,ts,js,react,nextjs,nodejs,tailwind,supabase,postgres,threejs,py,powershell,tauri,docker,aws,vercel,git,github,githubactions,linux,vscode&perline=8&theme=dark" alt="Rust, C#, .NET, TypeScript, JavaScript, React, Next.js, Node.js, Tailwind, Supabase, PostgreSQL, three.js, Python, PowerShell, Tauri, Docker, AWS, Vercel, Git, GitHub, GitHub Actions, Linux, VS Code"/>
+<a href="https://www.linkedin.com/in/germano-staruck-0274a4333/"><img src="assets/btn-linkedin.svg" height="40" alt="LinkedIn: Germano Staruck"/></a>
+<a href="https://www.instagram.com/_staruck/"><img src="assets/btn-instagram.svg" height="40" alt="Instagram: @_staruck"/></a>
+<img src="assets/btn-discord.svg" height="40" alt="Discord: strxciess"/>
 
 </div>
-
-| Escola de magia | Feitiços |
-|---|---|
-| 🔮 **IA aplicada** | Engenharia de prompt, agentes, automações com LLMs (Claude, GPT, Copilot) |
-| 🛡️ **Desktop e sistemas** | Rust, C#/.NET, PowerShell, WASAPI, Tauri |
-| 🌐 **Web e SaaS** | TypeScript, React, Next.js, Tailwind, three.js |
-| 🗝️ **Dados e nuvem** | Supabase, PostgreSQL (RLS), Vercel |
-| ⚙️ **Automação e DevOps** | n8n, Docker, AWS, GitHub Actions, webhooks e integrações por API |
-| 🏰 **Infra e redes** | Monitoramento (NOC), redes, arquitetura de sistemas |
-| 🎨 **Design e marca** | Design gráfico, identidade visual, gestão de redes sociais e conteúdo |
-
-## <img src="assets/torch.gif" height="30" alt=""/> Crônicas do reino
-
-<div align="center">
-
-<table>
-<tr>
-<td width="34%" align="center"><img src="assets/cloud-antler-witch.png" width="80%" alt="Feiticeira de corpo inteiro com coroa de chifres, diante das montanhas e das nuvens"/></td>
-<td width="66%" align="center"><img src="https://streak-stats.demolab.com?user=yStaruck&locale=pt_BR&background=0D0A1A&border=3B2A5C&ring=C084FC&fire=F5C46B&currStreakNum=E9E4FF&sideNums=E9E4FF&currStreakLabel=C084FC&sideLabels=C084FC&dates=9C8FC0&border_radius=12" alt="Sequência de contribuições" width="100%"/></td>
-</tr>
-</table>
-
-
-<img src="https://raw.githubusercontent.com/yStaruck/yStaruck/output/dragon.svg" alt="Uma serpente-dragão devorando os quadradinhos de contribuição" width="100%"/>
-
-<sub>🐉 o dragão se alimenta dos meus commits: quanto mais eu codo, mais ele cresce</sub>
-
-</div>
-
-## <img src="assets/orb.gif" height="30" alt=""/> Corvo-mensageiro
-
-<table>
-<tr>
-<td width="64%" valign="top">
-
-Procuro **minha próxima missão** como desenvolvedor ou engenheiro de IA, além de parcerias e **investidores** para o Columba e o Archibuilder. Também aceito projetos sob medida: apps desktop, SaaS, automações e agentes de IA.
-
-<a href="https://www.linkedin.com/in/germano-staruck-0274a4333/"><img src="https://img.shields.io/badge/LinkedIn-Germano%20Staruck-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=1a1030" alt="LinkedIn"/></a>
-<a href="https://www.instagram.com/_staruck/"><img src="https://img.shields.io/badge/Instagram-@__staruck-E4405F?style=for-the-badge&logo=instagram&logoColor=white&labelColor=1a1030" alt="Instagram: @_staruck"/></a>
-<img src="https://img.shields.io/badge/Discord-strxciess-5865F2?style=for-the-badge&logo=discord&logoColor=white&labelColor=1a1030" alt="Discord: strxciess"/>
-<a href="https://archibuilder.vercel.app"><img src="https://img.shields.io/badge/Archibuilder-ver%20o%20site-f5c46b?style=for-the-badge&logo=vercel&logoColor=white&labelColor=1a1030" alt="Archibuilder"/></a>
-
-</td>
-<td width="36%" align="center"><img src="assets/cloud-lady.png" width="100%" alt="Dama de vestido renascentista com corpete, diante de um chalé na floresta envolto em nuvens"/></td>
-</tr>
-</table>
-
----
-
-<a id="-english"></a>
 
 <details>
-<summary><b>🇺🇸 English version</b></summary>
+<summary><b>English</b></summary>
 
-### About the wizard
+<br/>
 
-I'm **Germano Staruck**, a **21-year-old developer** from **Porto Alegre, Brazil**.
+**Germano Staruck**: product engineer focused on AI and automation, based in Porto Alegre, Brazil.
 
-I come from **infrastructure**: I started at **SevenTi's NOC** (network operations center) and took part in **CollaborAI**, one of the company's business units. I studied **architecture and networking**, and since **2024** I have worked in the **AI market** as a **prompt engineer**. I have **won AI hackathons with cash prizes**.
+I build products end to end, from native desktop apps in **Rust** and **C#** to cloud SaaS with **Next.js** and **Supabase**. My background is infrastructure: I started at the SevenTi NOC (network operations) and later joined CollaborAI, one of the company's business units. I've worked in applied AI and prompt engineering since 2024, and I've won AI hackathons.
 
-Today I build **end to end**: from native Windows apps in **Rust** and **C#** to **cloud SaaS** with **Next.js** and **Supabase**. I founded **Columba**. I also build **n8n automations**, ship with **Docker** and **AWS**, and bring a background in **graphic design** and **social media management**, so I understand a product from the code to the storefront.
+- **Columba**: WhatsApp customer-service automation with visual flows and AI. I develop and operate the platform, which is in production.
+- **[Archibuilder](https://archibuilder.vercel.app)**: white-label 3D micro-SaaS for woodworking, architecture and construction firms. 1,200+ tests and a Lighthouse score of 99.
+- **[Kitsura Guard](https://github.com/yStaruck/kitsura-guard)**: Windows security, cleanup and optimization. It shows everything before acting, and it's free.
+- **[Vozen](https://github.com/yStaruck/vozen)**: studio-grade microphone processing in Rust (noise suppression, EQ, live monitor). In development.
+- **Kitsura Veil**: a lightweight WireGuard VPN client for Windows. Coming soon.
 
-### Featured quests
-
-| | Project | What it is | Status |
-|---|---|---|---|
-| <img src="assets/icon-columba.png" width="40" alt=""/> | **Columba** | WhatsApp customer-service automation with visual flows and AI, used by real clients | 🟢 Live |
-| <img src="assets/icon-archibuilder.png" width="40" alt=""/> | **[Archibuilder](https://archibuilder.vercel.app)** | White-label 3D micro-SaaS for carpentry, architecture and builders: model in the browser, get quantities, cut plan, quote and proposal under your own brand. Next.js 16, three.js, Supabase RLS, 1,200+ tests | 🟢 Live |
-| <img src="assets/icon-kitsura.png" width="40" alt=""/> | **[Kitsura Guard](https://github.com/yStaruck/kitsura-guard)** | Free Windows security, cleanup and optimization tool that shows everything before it acts | 🟢 Released |
-| <img src="assets/icon-mictuner.png" width="40" alt=""/> | **mic-tuner** | Lightweight Rust app for studio-quality mic audio: noise suppression (RNNoise), live monitor, EQ, voice changer and hotkey soundpad | 🔨 In the forge |
-
-### Let's talk
-
-I'm looking for my **next role** as a developer or AI engineer, plus partners and **investors** for Columba and Archibuilder. Freelance work is welcome too (desktop apps, SaaS, automation and AI agents). Find me on [LinkedIn](https://www.linkedin.com/in/germano-staruck-0274a4333/), [Instagram](https://www.instagram.com/_staruck/) or Discord (**strxciess**).
+I'm open to roles, partnerships and investment. The best way to reach me is [LinkedIn](https://www.linkedin.com/in/germano-staruck-0274a4333/).
 
 </details>
-
-<div align="center">
-
-<table>
-<tr>
-<td width="24%" align="center"><img src="assets/cloud-forest-lady.png" width="100%" alt="Dama de branco com os braços erguidos diante de uma abadia em ruínas, em meio à nuvens"/></td>
-<td width="52%" align="center"><img src="assets/scene-cathedral.gif" width="100%" alt="Dois magos observam uma catedral gótica roxa ao entardecer, em estética ASCII"/></td>
-<td width="24%" align="center"><img src="assets/char-knight.png" width="100%" alt="Rei cavaleiro sentado com a espada, em estética ASCII"/></td>
-</tr>
-</table>
-
-<sub>✦ ilustrações de referência retrabalhadas em ASCII · pixel art feita sob medida para este perfil ✦</sub>
-
-</div>
