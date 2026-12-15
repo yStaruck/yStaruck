@@ -231,7 +231,7 @@ def fit(txt, k, size, maxw):
     return min(size, size * maxw / max(tw(txt, k, size), 1))
 
 def card(name, title, ic, status, desc, chips, linked, idx, dashed=False):
-    W, H = 414, 200
+    W, H = 390, 196
     st_txt, st_col, live = status
     s = Svg(W, H, f'{title} — {st_txt}: {desc} Stack: {", ".join(chips)}')
     tcol = FG if not dashed else '#BDBDBD'
@@ -275,7 +275,7 @@ def card(name, title, ic, status, desc, chips, linked, idx, dashed=False):
 
 # ---------------------------------------------------------------- trajetória e stack
 def journey():
-    W, H = 414, 216
+    W, H = 390, 216
     items = [('hoje', 'Desenvolvedor & operador', 'Columba · automação no WhatsApp', 'Dev & operador'),
              ('2024 →', 'IA aplicada', 'engenharia de prompt · agentes', 'IA aplicada'),
              ('antes', 'CollaborAI', 'BU da SevenTi', 'CollaborAI'),
@@ -304,7 +304,7 @@ def journey():
     s.save('journey.svg', ''.join(out))
 
 def stack():
-    W, H = 414, 216
+    W, H = 390, 216
     rows = [('sistemas', 'Rust · C# / .NET · PowerShell · Tauri', 'Rust · C# · Tauri'),
             ('web', 'TypeScript · Next.js · React · three.js', 'TS · Next · React'),
             ('dados', 'Supabase · PostgreSQL (RLS) · Vercel', 'Supabase · Postgres'),
