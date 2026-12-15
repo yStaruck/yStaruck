@@ -9,7 +9,7 @@ O README mostra imagens SVG animadas, geradas por `tools/build_profile.py` (esti
 3. **Gere**: na raiz do repositório, `py tools/build_profile.py`. Se uma descrição passar de 2 linhas, o script para e diz qual; encurte o texto.
 4. **Confira** abrindo `tools/preview.html` no navegador (a partir da pasta do repo): sem nada no endereço, mostra o desktop (830 px); com `#358` no fim do endereço, mostra o celular.
 5. **O README.md também é gerado** (português + seção English com o mesmo layout). Não edite à mão: o alt text e os links vêm de `T` e `CARDS`.
-6. **Publique**: branch `claude/<assunto>` → commit → PR → merge. O GitHub pode levar alguns minutos para trocar as imagens em cache.
+6. **Publique**: branch `perfil/<assunto>` → commit → PR → merge. O GitHub pode levar alguns minutos para trocar as imagens em cache.
 
 ## Como o celular funciona
 
