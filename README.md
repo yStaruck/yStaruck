@@ -12,7 +12,7 @@
 <a href="https://github.com/yStaruck/kitsura-guard"><img src="assets/card-kitsura-guard.svg" alt="Kitsura Guard — lançado: segurança, limpeza e otimização do Windows. Abrir o repositório."/></a>
 <a href="https://github.com/yStaruck/vozen"><img src="assets/card-vozen.svg" alt="Vozen — em desenvolvimento: áudio de estúdio para o microfone, em Rust. Abrir o repositório."/></a>
 <a href="https://github.com/yStaruck/orquestra-vitrine"><img src="assets/card-orquestra.svg" alt="Orquestra — em desenvolvimento: orquestrador de agentes de código que roda tarefas em paralelo, cada uma em seu worktree Git. Rust, Tauri e React. Abrir a página do projeto."/></a>
-<a href="https://github.com/yStaruck/crypto-vitrine"><img src="assets/card-crypto.svg" alt="Crypto — em desenvolvimento: mesa de agentes que opera 15 criptomoedas com preços ao vivo e dinheiro fictício. Abrir a página do projeto."/></a>
+<a href="https://github.com/yStaruck/crypto-vitrine"><img src="assets/card-crypto.svg" alt="Crypto — em desenvolvimento: mesa de agentes que acompanha centenas de criptomoedas com preços ao vivo e dinheiro fictício. Abrir a página do projeto."/></a>
 <a href="https://github.com/yStaruck/kitsura-veil"><img src="assets/card-kitsura-veil.svg" alt="Kitsura Veil — beta: conexões, exposição e VPN WireGuard no Windows. Abrir o repositório."/></a>
 <a href="https://www.linkedin.com/in/germano-staruck-0274a4333/"><img src="assets/card-sob-medida.svg" alt="Projetos sob medida: apps desktop, SaaS, automações e agentes de IA. Conversar no LinkedIn."/></a>
 
@@ -46,7 +46,7 @@
 <a href="https://github.com/yStaruck/kitsura-guard"><img src="assets/en/card-kitsura-guard.svg" alt="Kitsura Guard — released: Windows security, cleanup and optimization. Open the repository."/></a>
 <a href="https://github.com/yStaruck/vozen"><img src="assets/en/card-vozen.svg" alt="Vozen — in development: studio-grade microphone audio, in Rust. Open the repository."/></a>
 <a href="https://github.com/yStaruck/orquestra-vitrine"><img src="assets/en/card-orquestra.svg" alt="Orquestra — in development: an orchestrator for coding agents that runs tasks in parallel, each in its own Git worktree. Rust, Tauri and React. Open the project page."/></a>
-<a href="https://github.com/yStaruck/crypto-vitrine"><img src="assets/en/card-crypto.svg" alt="Crypto — in development: a desk of agents trading 15 cryptocurrencies with live prices and play money. Open the project page."/></a>
+<a href="https://github.com/yStaruck/crypto-vitrine"><img src="assets/en/card-crypto.svg" alt="Crypto — in development: a desk of agents tracking hundreds of cryptocurrencies with live prices and play money. Open the project page."/></a>
 <a href="https://github.com/yStaruck/kitsura-veil"><img src="assets/en/card-kitsura-veil.svg" alt="Kitsura Veil — beta: connections, exposure and WireGuard VPN on Windows. Open the repository."/></a>
 <a href="https://www.linkedin.com/in/germano-staruck-0274a4333/"><img src="assets/en/card-sob-medida.svg" alt="Custom projects: desktop apps, SaaS, automations and AI agents. Talk on LinkedIn."/></a>
 
