@@ -376,7 +376,7 @@ def stack(L):
 
 # ---------------------------------------------------------------- botões de contato
 def button(name, txt, sub, primary, idx, linked=True):
-    W, H = 260, 52
+    W, H = 410, 52
     s = Svg(W, H, f'{txt} {sub}'.strip())
     fill, stroke, col = ('#EDEDED', '#EDEDED', '#0A0A0A') if primary else ('#111', '#2A2A2A', FG)
     sc = '#555' if primary else MU
@@ -389,8 +389,8 @@ def button(name, txt, sub, primary, idx, linked=True):
     if arrow:
         f += s.t(W - 16, 31, arrow, 'i5', 15, col, anchor='end')
     s.save(name, f'<g class="in"{delay(s, .1 + idx * .1)}>{bg}{f}</g>')
-    # celular (m/, botões lado a lado a ~115 px): só o nome, centrado, no tamanho real
-    Wm, Hm = 120, 44
+    # celular (m/, botões dois por linha): só o nome, centrado, no tamanho real
+    Wm, Hm = 176, 46
     sm = Svg(Wm, Hm, f'{txt} {sub}'.strip())
     bgm = f'<rect x=".5" y=".5" width="{Wm - 1}" height="{Hm - 1}" rx="10" fill="{fill}" stroke="{stroke}"/>'
     ms = round(fit(txt, 'i6', 15, Wm - 22), 1)
@@ -400,6 +400,7 @@ def button(name, txt, sub, primary, idx, linked=True):
 # ---------------------------------------------------------------- textos (pt / en)
 LI = 'https://www.linkedin.com/in/germano-staruck-0274a4333/'
 IG = 'https://www.instagram.com/_staruck/'
+MAIL = 'staruckgermano@gmail.com'
 P, E, B = ('produção', OK, True), ('em dev', DEV, True), ('em breve', OFF, False)
 
 # cada cartão: arquivo, título, ícone, cor/pulso, link (url ou ''), chips, e por língua: status, descrição, rótulo do link, alt
@@ -428,6 +429,7 @@ T = {
     labels=[('label-impacto.svg', '// impacto', '// impacto', 'Impacto'),
             ('label-projetos.svg', '// projetos', '// projetos', 'Projetos'),
             ('label-trajetoria.svg', '// trajetória & stack', '// trajetória & stack', 'Trajetória e stack'),
+            ('label-engenharia.svg', '// engenharia na prática', '// engenharia', 'Engenharia na prática'),
             ('label-contato.svg', '// contato · aberto a vagas, parcerias e investimento', '// contato', 'Contato: aberto a vagas, parcerias e investimento')],
     stats_title='Impacto: 4 produtos no ar (2 em produção e 2 em beta), mais de 1.400 testes automatizados, Lighthouse 99, no mercado de IA desde 2024',
     stats_alt='4 produtos no ar, sendo 2 em produção e 2 em beta · 1.400+ testes automatizados · Lighthouse 99 · no mercado de IA desde 2024',
@@ -478,6 +480,7 @@ T = {
     labels=[('label-impacto.svg', '// impact', '// impact', 'Impact'),
             ('label-projetos.svg', '// projects', '// projects', 'Projects'),
             ('label-trajetoria.svg', '// journey & stack', '// journey & stack', 'Journey and stack'),
+            ('label-engenharia.svg', '// engineering in practice', '// engineering', 'Engineering in practice'),
             ('label-contato.svg', '// contact · open to roles, partnerships and investment', '// contact', 'Contact: open to roles, partnerships and investment')],
     stats_title='Impact: 4 live products (2 in production, 2 in beta), 1,400+ automated tests, Lighthouse 99, in the AI market since 2024',
     stats_alt='4 live products, 2 in production and 2 in beta · 1,400+ automated tests · Lighthouse 99 · in the AI market since 2024',
@@ -517,11 +520,79 @@ T = {
     stack_alt='Stack: Rust, C#/.NET, PowerShell, Tauri; TypeScript, Next.js, React, three.js; Supabase, PostgreSQL, Vercel; LLMs, agents, n8n, Docker, AWS; networking, monitoring, Linux, CI.',
 ),
 }
-BUTTONS = [('btn-linkedin.svg', 'LinkedIn', 'Germano Staruck', True, LI, 'LinkedIn: Germano Staruck'),
+BUTTONS = [('btn-email.svg', 'E-mail', MAIL, True, 'mailto:' + MAIL, 'E-mail: ' + MAIL),
+           ('btn-linkedin.svg', 'LinkedIn', 'Germano Staruck', True, LI, 'LinkedIn: Germano Staruck'),
            ('btn-instagram.svg', 'Instagram', '@_staruck', False, IG, 'Instagram: @_staruck'),
            ('btn-discord.svg', 'Discord', 'strxciess', False, '', 'Discord: strxciess')]
 
-EN_PROSE = """**Germano Staruck**: product engineer and forward deployed engineer focused on AI and automation, based in Porto Alegre, Brazil. I build products end to end, from native desktop apps in **Rust** and **C#** to cloud SaaS with **Next.js** and **Supabase**. My background is infrastructure: I started at the SevenTi NOC and later joined CollaborAI, one of the company's business units. I've worked in applied AI since 2024 and I've won AI hackathons. The best way to reach me is [LinkedIn](""" + LI + ")."
+# texto pesquisável: cada competência aponta para o projeto em que foi usada
+PRATICA = {
+'pt': """| Área | O que eu faço e onde está aplicado |
+|---|---|
+| **Sistemas e Windows** | Rust, C#/.NET e PowerShell; API do Windows, serviços elevados com o mínimo de privilégio, instaladores que desfazem tudo se algo falha<br><sub>Kitsura Guard · Kitsura Veil</sub> |
+| **Redes e segurança** | WireGuard, DNS criptografado, filtros de firewall (WFP), portas expostas, segredos cifrados com a proteção do Windows<br><sub>Kitsura Veil</sub> |
+| **SaaS multi-cliente** | Next.js, React, Supabase e PostgreSQL com isolamento por linha (RLS), testado para que um cliente nunca veja o outro<br><sub>Archibuilder</sub> |
+| **3D na web** | three.js, WebGL e Blender por script; geometria em metros, orçamento de desempenho e alternativa acessível<br><sub>Archibuilder · Kitsura</sub> |
+| **IA aplicada** | Agentes em paralelo, modelos locais, avaliação com tarefas medidas, custo por tarefa e revisão humana antes de mesclar<br><sub>Orquestra · Columba</sub> |
+| **Dados e experimentos** | Hipótese registrada antes do teste, período final lacrado, comparação com o acaso, taxas e ativos que saíram do mercado<br><sub>Crypto</sub> |
+| **Áudio em tempo real** | Processamento de sinal, captura de baixa latência, redução de ruído e equalização<br><sub>Vozen</sub> |
+| **Automação e operação** | Node.js, n8n, WhatsApp, Docker, monitoramento e suporte a quem usa<br><sub>Columba</sub> |
+
+**Cursos concluídos** (Udemy)
+
+| Tema | Curso |
+|---|---|
+| **Redes** | Arquitetura de Redes, com Gabriel Torres |
+| **Nuvem** | Computação em Nuvem Amazon AWS para Iniciantes<br>Preparatório AWS Cloud Practitioner (CLF-C02)<br>Preparatório AWS Solutions Architect Associate, com Stephane Maarek |
+| **IA** | Preparatório AWS AI Practitioner (AIF-C01)<br>Machine Learning A-Z: ML, DL e IA com AWS, Python e R<br>Dify<br>Aplicações de IA com Langflow e LangChain |
+| **Suporte e segurança** | Preparatório CompTIA A+ Core 1 (220-1201)<br>Preparatório CompTIA Security+ (SY0-801) |
+
+<details>
+<summary><b>Cada projeto por dentro</b></summary>
+
+<br>
+
+| Projeto | Problema | Decisão técnica de que me orgulho |
+|---|---|---|
+| **[Archibuilder](https://archibuilder.vercel.app)** | Quem vende projeto precisa mostrar o resultado antes de fechar | O domínio 3D é TypeScript puro, sem React nem three.js: quantitativos e plano de corte saem da mesma geometria que aparece na tela |
+| **[Kitsura Guard](https://github.com/yStaruck/kitsura-guard)** | Limpadores apagam primeiro e explicam depois | Toda ação tem duas fases: analisar e revisar, depois aplicar. Arquivos vão para a Lixeira e ameaças para a quarentena |
+| **[Kitsura Veil](https://github.com/yStaruck/kitsura-veil)** | Pouca gente sabe quem fala com o próprio PC | Se a VPN cai, a internet fecha em vez de expor a conexão. O aplicativo roda sem administrador; só uma ponte pequena é elevada |
+| **[Orquestra](https://github.com/yStaruck/orquestra-vitrine)** | Vários agentes no mesmo código se atropelam | Cada tarefa ganha a própria worktree Git e nada entra na branch principal sem decisão humana |
+| **[Crypto](https://github.com/yStaruck/crypto-vitrine)** | Quase todo robô mostra só o resultado bom | O estudo é publicado mesmo quando reprova. As estratégias testadas não provaram vantagem, então o dinheiro real segue bloqueado |
+| **[Vozen](https://github.com/yStaruck/vozen)** | Voz ruim em jogos e reuniões | Motor de áudio em Rust, leve, feito para rodar ao vivo ao lado do jogo |
+| **[Columba](https://columba.com.br)** | Atendimento no WhatsApp que não escala | Fluxos visuais com IA, em produção, com quem desenvolve também operando |
+
+</details>
+
+<details>
+<summary><b>Como eu trabalho</b></summary>
+
+<br>
+
+- **Entender antes de codar.** Critério de pronto escrito antes, uma frente por vez, decisões registradas com motivo e caminho de volta.
+- **Provar, não prometer.** Testes, análise estática, medição de desempenho e uso real antes de dizer que está pronto.
+- **Segurança desde o início.** Menor privilégio, segredos fora do código e nada destrutivo sem confirmação.
+- **Comunicação clara.** Traduzo o técnico para quem decide e levo o que ouço do cliente de volta para o produto.
+- **Estudo constante.** Reconstruo tecnologias para entendê-las por dentro, com guias como o [build-your-own-x](https://github.com/codecrafters-io/build-your-own-x).
+
+</details>""",
+'en': """| Area | What I do and where it is applied |
+|---|---|
+| **Systems and Windows** | Rust, C#/.NET and PowerShell; Windows API, least-privilege elevated helpers, installers that roll back on failure<br><sub>Kitsura Guard · Kitsura Veil</sub> |
+| **Networks and security** | WireGuard, encrypted DNS, firewall filters (WFP), exposed ports, secrets encrypted with Windows data protection<br><sub>Kitsura Veil</sub> |
+| **Multi-tenant SaaS** | Next.js, React, Supabase and PostgreSQL with row-level security, tested so one tenant never sees another<br><sub>Archibuilder</sub> |
+| **3D on the web** | three.js, WebGL and scripted Blender; geometry in meters, performance budgets and an accessible fallback<br><sub>Archibuilder · Kitsura</sub> |
+| **Applied AI** | Parallel agents, local models, measured evaluations, cost per task and human review before merging<br><sub>Orquestra · Columba</sub> |
+| **Data and experiments** | Hypotheses registered before testing, a sealed final period, comparison with chance, fees and delisted assets<br><sub>Crypto</sub> |
+| **Real-time audio** | Signal processing, low-latency capture, noise suppression and equalization<br><sub>Vozen</sub> |
+| **Automation and operations** | Node.js, n8n, WhatsApp, Docker, monitoring and user support<br><sub>Columba</sub> |
+
+**Completed courses** (Udemy): Network Architecture (Gabriel Torres) · AWS Cloud for Beginners · Machine Learning A-Z · Dify · AI apps with Langflow and LangChain · exam-prep courses for AWS Cloud Practitioner, AWS Solutions Architect Associate, AWS AI Practitioner, CompTIA A+ Core 1 and CompTIA Security+.
+
+**How I work:** I define "done" before coding, prove results with tests and measurements, start from least privilege, and explain technical trade-offs in plain language.""",
+}
+
+EN_PROSE = """**Germano Staruck**: product engineer and forward deployed engineer focused on AI and automation, based in Porto Alegre, Brazil. I build products end to end, from native desktop apps in **Rust** and **C#** to cloud SaaS with **Next.js** and **Supabase**. My background is infrastructure: I started at the SevenTi NOC and later joined CollaborAI, one of the company's business units. I've worked in applied AI since 2024 and I've won AI hackathons. Reach me by [e-mail](mailto:""" + MAIL + ") or on [LinkedIn](" + LI + ")."
 
 def build(lang):
     global DST
@@ -555,9 +626,11 @@ def readme_block(lang):
     out += ['', pic('label-trajetoria.svg', lab['label-trajetoria.svg']), '',
             f'<img src="{base}journey.svg" alt="{L["journey_alt"]}"/>',
             f'<img src="{base}stack.svg" alt="{L["stack_alt"]}"/>', '',
+            pic('label-engenharia.svg', lab['label-engenharia.svg']), '',
+            '</div>', '', PRATICA[lang], '', '<div align="center">', '',
             pic('label-contato.svg', lab['label-contato.svg']), '']
     for name, _t, _s, _p, url, alt in BUTTONS:
-        out.append(a(url, pic(name, alt, '32%')))
+        out.append(a(url, pic(name, alt, '49%')))
     return '\n'.join(out)
 
 def readme():
