@@ -3,13 +3,13 @@
 <picture><source media="(max-width: 600px)" srcset="assets/m/header.svg"><img src="assets/header.svg" width="100%" alt="Germano Staruck — Product Engineer · Forward Deployed Engineer · IA & Automação · Desenvolvedor e operador do Columba · Porto Alegre, RS · Disponível para projetos"/></picture>
 
 <picture><source media="(max-width: 600px)" srcset="assets/m/label-impacto.svg"><img src="assets/label-impacto.svg" width="100%" alt="Impacto"/></picture>
-<picture><source media="(max-width: 600px)" srcset="assets/m/stats.svg"><img src="assets/stats.svg" width="100%" alt="3 produtos em produção · 1.200+ testes automatizados · Lighthouse 99 · no mercado de IA desde 2024"/></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/m/stats.svg"><img src="assets/stats.svg" width="100%" alt="4 produtos no ar, sendo 2 em produção e 2 em beta · 1.400+ testes automatizados · Lighthouse 99 · no mercado de IA desde 2024"/></picture>
 
 <picture><source media="(max-width: 600px)" srcset="assets/m/label-projetos.svg"><img src="assets/label-projetos.svg" width="100%" alt="Projetos"/></picture>
 
 <a href="https://columba.com.br"><img src="assets/card-columba.svg" alt="Columba — em produção: automação de atendimento no WhatsApp com fluxos visuais e IA. Desenvolvo e opero a plataforma. Abrir o site."/></a>
 <a href="https://archibuilder.vercel.app"><img src="assets/card-archibuilder.svg" alt="Archibuilder — no ar: micro-SaaS 3D white-label. Abrir o site."/></a>
-<a href="https://github.com/yStaruck/kitsura-guard"><img src="assets/card-kitsura-guard.svg" alt="Kitsura Guard — lançado: segurança, limpeza e otimização do Windows. Abrir o repositório."/></a>
+<a href="https://github.com/yStaruck/kitsura-guard"><img src="assets/card-kitsura-guard.svg" alt="Kitsura Guard — beta: segurança, limpeza e otimização do Windows. Abrir o repositório."/></a>
 <a href="https://github.com/yStaruck/vozen"><img src="assets/card-vozen.svg" alt="Vozen — em desenvolvimento: áudio de estúdio para o microfone, em Rust. Abrir o repositório."/></a>
 <a href="https://github.com/yStaruck/orquestra-vitrine"><img src="assets/card-orquestra.svg" alt="Orquestra — em desenvolvimento: orquestrador de agentes de código que roda tarefas em paralelo, cada uma em seu worktree Git. Rust, Tauri e React. Abrir a página do projeto."/></a>
 <a href="https://github.com/yStaruck/crypto-vitrine"><img src="assets/card-crypto.svg" alt="Crypto — em desenvolvimento: mesa de agentes que acompanha centenas de criptomoedas com preços ao vivo e dinheiro fictício. Abrir a página do projeto."/></a>
@@ -37,13 +37,13 @@
 <picture><source media="(max-width: 600px)" srcset="assets/en/m/header.svg"><img src="assets/en/header.svg" width="100%" alt="Germano Staruck — Product Engineer · Forward Deployed Engineer · AI & Automation · Developer and operator of Columba · Porto Alegre, Brazil · Open to projects"/></picture>
 
 <picture><source media="(max-width: 600px)" srcset="assets/en/m/label-impacto.svg"><img src="assets/en/label-impacto.svg" width="100%" alt="Impact"/></picture>
-<picture><source media="(max-width: 600px)" srcset="assets/en/m/stats.svg"><img src="assets/en/stats.svg" width="100%" alt="3 products in production · 1,200+ automated tests · Lighthouse 99 · in the AI market since 2024"/></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/en/m/stats.svg"><img src="assets/en/stats.svg" width="100%" alt="4 live products, 2 in production and 2 in beta · 1,400+ automated tests · Lighthouse 99 · in the AI market since 2024"/></picture>
 
 <picture><source media="(max-width: 600px)" srcset="assets/en/m/label-projetos.svg"><img src="assets/en/label-projetos.svg" width="100%" alt="Projects"/></picture>
 
 <a href="https://columba.com.br"><img src="assets/en/card-columba.svg" alt="Columba — in production: WhatsApp customer-service automation with visual flows and AI. I build and run the platform. Open the site."/></a>
 <a href="https://archibuilder.vercel.app"><img src="assets/en/card-archibuilder.svg" alt="Archibuilder — live: white-label 3D micro-SaaS. Open the site."/></a>
-<a href="https://github.com/yStaruck/kitsura-guard"><img src="assets/en/card-kitsura-guard.svg" alt="Kitsura Guard — released: Windows security, cleanup and optimization. Open the repository."/></a>
+<a href="https://github.com/yStaruck/kitsura-guard"><img src="assets/en/card-kitsura-guard.svg" alt="Kitsura Guard — beta: Windows security, cleanup and optimization. Open the repository."/></a>
 <a href="https://github.com/yStaruck/vozen"><img src="assets/en/card-vozen.svg" alt="Vozen — in development: studio-grade microphone audio, in Rust. Open the repository."/></a>
 <a href="https://github.com/yStaruck/orquestra-vitrine"><img src="assets/en/card-orquestra.svg" alt="Orquestra — in development: an orchestrator for coding agents that runs tasks in parallel, each in its own Git worktree. Rust, Tauri and React. Open the project page."/></a>
 <a href="https://github.com/yStaruck/crypto-vitrine"><img src="assets/en/card-crypto.svg" alt="Crypto — in development: a desk of agents tracking hundreds of cryptocurrencies with live prices and play money. Open the project page."/></a>
