@@ -82,17 +82,26 @@ DST = OUT   # pasta da passada atual (assets/, assets/en/); celular em m/
 def delay(s, d):
     return f' style="animation-delay:{d:.2f}s"'
 
-def orbit(w, h, r=14, begin=0.0, dur=9.0):
-    """Luz que dá a volta inteira na borda. SMIL: continua com menos movimento ligado, por isso é lenta."""
-    out = ''
-    # do rastro para a ponta: cada camada é mais curta e mais forte, todas terminam no mesmo ponto
-    for size, color, width, op in ((22, A1, 1, .35), (14, A1, 1.2, .6), (7, A2, 1.4, .95), (7, A2, 5, .16)):
-        out += (f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="{r - .5}" fill="none" stroke="{color}" '
-                f'stroke-width="{width}" stroke-opacity="{op}" stroke-linecap="round" pathLength="100" '
-                f'stroke-dasharray="{size} {100 - size}" stroke-dashoffset="{size}">'
-                f'<animate attributeName="stroke-dashoffset" from="{size}" to="{size - 100}" dur="{dur}s" '
-                f'begin="{-begin:.1f}s" repeatCount="indefinite"/></rect>')
-    return out
+def orbit(w, h, r=14, begin=0.0, dur=8.0, c1=None, c2=None, n=48):
+    """Brilho de 1 px que se dissolve nas pontas e dá a volta na borda: devagar no topo esquerdo, rápido embaixo à direita.
+    É um gradiente que anda por baixo do traço (SMIL: continua com menos movimento ligado)."""
+    c1, c2, W, H = c1 or A1, c2 or A2, w - 1, h - 1
+    def ease(t):            # curva .5,.12 .5,.88: no meio da volta anda umas 7 vezes mais rápido que no início
+        a, b = 0.0, 1.0
+        for _ in range(30):
+            m = (a + b) / 2
+            a, b = (m, b) if 1.5 * m * (1 - m) ** 2 + 1.5 * m * m * (1 - m) + m ** 3 < t else (a, m)
+        return .36 * a * (1 - a) ** 2 + 2.64 * a * a * (1 - a) + a ** 3
+    def ponto(d):           # distância percorrida a partir do topo esquerdo, no sentido horário
+        return ((d, 0) if d <= W else (W, d - W) if d <= W + H else (2 * W + H - d, H) if d <= 2 * W + H else (0, max(0, 2 * (W + H) - d)))
+    pts = [ponto(ease(k / n) * 2 * (W + H)) for k in range(n + 1)]
+    gid = f'o{w:.0f}x{h:.0f}b{begin * 10:.0f}'
+    anda = ''.join(f'<animate attributeName="{a}" values="{";".join(f"{q[e]:.0f}" for q in pts)}" dur="{dur}s" begin="{-begin:.1f}s" repeatCount="indefinite"/>'
+                   for a, e in (('cx', 0), ('cy', 1)))
+    return (f'<radialGradient id="{gid}" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="{min(max(h * .85, 70), 190):.0f}">'
+            f'<stop offset="0" stop-color="{c1}" stop-opacity=".8"/><stop offset=".3" stop-color="{c1}" stop-opacity=".48"/>'
+            f'<stop offset=".62" stop-color="{c2}" stop-opacity=".16"/><stop offset="1" stop-color="{c2}" stop-opacity="0"/>{anda}</radialGradient>'
+            f'<rect x=".5" y=".5" width="{W}" height="{H}" rx="{r}" fill="none" stroke="url(#{gid})"/>')
 
 def card_bg(svg, w, h, r=14, sweep=0.0, dashed=False):
     """Fundo de cartão + luz que percorre a borda."""
@@ -420,9 +429,9 @@ T = {
             ('label-projetos.svg', '// projetos', '// projetos', 'Projetos'),
             ('label-trajetoria.svg', '// trajetória & stack', '// trajetória & stack', 'Trajetória e stack'),
             ('label-contato.svg', '// contato · aberto a vagas, parcerias e investimento', '// contato', 'Contato: aberto a vagas, parcerias e investimento')],
-    stats_title='Impacto: 3 produtos em produção, mais de 1.200 testes automatizados, Lighthouse 99, no mercado de IA desde 2024',
-    stats_alt='3 produtos em produção · 1.200+ testes automatizados · Lighthouse 99 · no mercado de IA desde 2024',
-    stats=[('3', 'produtos em produção', ''), ('1.2k+', 'testes automatizados', ''),
+    stats_title='Impacto: 4 produtos no ar (2 em produção e 2 em beta), mais de 1.400 testes automatizados, Lighthouse 99, no mercado de IA desde 2024',
+    stats_alt='4 produtos no ar, sendo 2 em produção e 2 em beta · 1.400+ testes automatizados · Lighthouse 99 · no mercado de IA desde 2024',
+    stats=[('4', 'produtos no ar', ''), ('1.4k+', 'testes automatizados', ''),
            ('99', 'Lighthouse performance', ''), ('2024', 'no mercado de IA', '')],
     words={'*agents': 'agentes', '*ai': 'ia', '*custom': 'Projetos sob medida'},
     cards=[
@@ -430,8 +439,8 @@ T = {
          'Columba — em produção: automação de atendimento no WhatsApp com fluxos visuais e IA. Desenvolvo e opero a plataforma. Abrir o site.'),
         ('no ar', 'Micro-SaaS 3D white-label: modelagem no navegador e proposta com a marca do cliente.', 'site ↗',
          'Archibuilder — no ar: micro-SaaS 3D white-label. Abrir o site.'),
-        ('lançado', 'Segurança, limpeza e otimização do Windows. Mostra tudo antes de agir e é gratuito.', 'repo ↗',
-         'Kitsura Guard — lançado: segurança, limpeza e otimização do Windows. Abrir o repositório.'),
+        ('beta', 'Segurança, limpeza e otimização do Windows. Mostra tudo antes de agir e é gratuito.', 'repo ↗',
+         'Kitsura Guard — beta: segurança, limpeza e otimização do Windows. Abrir o repositório.'),
         ('em dev', 'Áudio de estúdio para o microfone: supressão de ruído, EQ, monitor ao vivo e soundpad.', 'repo ↗',
          'Vozen — em desenvolvimento: áudio de estúdio para o microfone, em Rust. Abrir o repositório.'),
         ('em dev', 'Orquestrador de agentes de código: tarefas em paralelo, cada uma em seu worktree Git.', 'repo ↗',
@@ -470,9 +479,9 @@ T = {
             ('label-projetos.svg', '// projects', '// projects', 'Projects'),
             ('label-trajetoria.svg', '// journey & stack', '// journey & stack', 'Journey and stack'),
             ('label-contato.svg', '// contact · open to roles, partnerships and investment', '// contact', 'Contact: open to roles, partnerships and investment')],
-    stats_title='Impact: 3 products in production, 1,200+ automated tests, Lighthouse 99, in the AI market since 2024',
-    stats_alt='3 products in production · 1,200+ automated tests · Lighthouse 99 · in the AI market since 2024',
-    stats=[('3', 'products in production', ''), ('1.2k+', 'automated tests', ''),
+    stats_title='Impact: 4 live products (2 in production, 2 in beta), 1,400+ automated tests, Lighthouse 99, in the AI market since 2024',
+    stats_alt='4 live products, 2 in production and 2 in beta · 1,400+ automated tests · Lighthouse 99 · in the AI market since 2024',
+    stats=[('4', 'live products', ''), ('1.4k+', 'automated tests', ''),
            ('99', 'Lighthouse performance', ''), ('2024', 'in the AI market', '')],
     words={'*agents': 'agents', '*ai': 'ai', '*custom': 'Custom projects'},
     cards=[
@@ -480,8 +489,8 @@ T = {
          'Columba — in production: WhatsApp customer-service automation with visual flows and AI. I build and run the platform. Open the site.'),
         ('live', 'White-label 3D micro-SaaS: in-browser modeling and proposals in the client’s brand.', 'site ↗',
          'Archibuilder — live: white-label 3D micro-SaaS. Open the site.'),
-        ('released', 'Windows security, cleanup and optimization. Shows everything first, and it’s free.', 'repo ↗',
-         'Kitsura Guard — released: Windows security, cleanup and optimization. Open the repository.'),
+        ('beta', 'Windows security, cleanup and optimization. Shows everything first, and it’s free.', 'repo ↗',
+         'Kitsura Guard — beta: Windows security, cleanup and optimization. Open the repository.'),
         ('in dev', 'Studio-grade mic audio: noise suppression, EQ, live monitoring and a soundpad.', 'repo ↗',
          'Vozen — in development: studio-grade microphone audio, in Rust. Open the repository.'),
         ('in dev', 'Coding-agent orchestrator: parallel tasks, each in its own Git worktree.', 'repo ↗',
