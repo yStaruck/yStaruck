@@ -3,7 +3,7 @@
 <picture><source media="(max-width: 600px)" srcset="assets/m/header.svg"><img src="assets/header.svg" width="100%" alt="Germano Staruck — Product Engineer · Forward Deployed Engineer · IA & Automação · Desenvolvedor e operador do Columba · Porto Alegre, RS · Disponível para projetos"/></picture>
 
 <picture><source media="(max-width: 600px)" srcset="assets/m/label-impacto.svg"><img src="assets/label-impacto.svg" width="100%" alt="Impacto"/></picture>
-<picture><source media="(max-width: 600px)" srcset="assets/m/stats.svg"><img src="assets/stats.svg" width="100%" alt="4 produtos no ar, sendo 2 em produção e 2 em beta · 1.400+ testes automatizados · Lighthouse 99 · no mercado de IA desde 2024"/></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/m/stats.svg"><img src="assets/stats.svg" width="100%" alt="4 produtos no ar, sendo 2 em produção e 2 em beta · 1.400+ testes automatizados · Lighthouse 97 · no mercado de IA desde 2024"/></picture>
 
 <picture><source media="(max-width: 600px)" srcset="assets/m/label-projetos.svg"><img src="assets/label-projetos.svg" width="100%" alt="Projetos"/></picture>
 
@@ -94,7 +94,7 @@
 <picture><source media="(max-width: 600px)" srcset="assets/en/m/header.svg"><img src="assets/en/header.svg" width="100%" alt="Germano Staruck — Product Engineer · Forward Deployed Engineer · AI & Automation · Developer and operator of Columba · Porto Alegre, Brazil · Open to projects"/></picture>
 
 <picture><source media="(max-width: 600px)" srcset="assets/en/m/label-impacto.svg"><img src="assets/en/label-impacto.svg" width="100%" alt="Impact"/></picture>
-<picture><source media="(max-width: 600px)" srcset="assets/en/m/stats.svg"><img src="assets/en/stats.svg" width="100%" alt="4 live products, 2 in production and 2 in beta · 1,400+ automated tests · Lighthouse 99 · in the AI market since 2024"/></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/en/m/stats.svg"><img src="assets/en/stats.svg" width="100%" alt="4 live products, 2 in production and 2 in beta · 1,400+ automated tests · Lighthouse 97 · in the AI market since 2024"/></picture>
 
 <picture><source media="(max-width: 600px)" srcset="assets/en/m/label-projetos.svg"><img src="assets/en/label-projetos.svg" width="100%" alt="Projects"/></picture>
 
