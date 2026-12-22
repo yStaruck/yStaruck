@@ -7,7 +7,7 @@
 
 <picture><source media="(max-width: 600px)" srcset="assets/m/label-projetos.svg"><img src="assets/label-projetos.svg" width="100%" alt="Projetos"/></picture>
 
-<img src="assets/card-columba.svg" alt="Columba — em produção: automação de atendimento no WhatsApp com fluxos visuais e IA. Desenvolvo e opero a plataforma."/>
+<a href="https://columba.com.br"><img src="assets/card-columba.svg" alt="Columba — em produção: automação de atendimento no WhatsApp com fluxos visuais e IA. Desenvolvo e opero a plataforma. Abrir o site."/></a>
 <a href="https://archibuilder.vercel.app"><img src="assets/card-archibuilder.svg" alt="Archibuilder — no ar: micro-SaaS 3D white-label. Abrir o site."/></a>
 <a href="https://github.com/yStaruck/kitsura-guard"><img src="assets/card-kitsura-guard.svg" alt="Kitsura Guard — lançado: segurança, limpeza e otimização do Windows. Abrir o repositório."/></a>
 <a href="https://github.com/yStaruck/vozen"><img src="assets/card-vozen.svg" alt="Vozen — em desenvolvimento: áudio de estúdio para o microfone, em Rust. Abrir o repositório."/></a>
@@ -41,7 +41,7 @@
 
 <picture><source media="(max-width: 600px)" srcset="assets/en/m/label-projetos.svg"><img src="assets/en/label-projetos.svg" width="100%" alt="Projects"/></picture>
 
-<img src="assets/en/card-columba.svg" alt="Columba — in production: WhatsApp customer-service automation with visual flows and AI. I build and run the platform."/>
+<a href="https://columba.com.br"><img src="assets/en/card-columba.svg" alt="Columba — in production: WhatsApp customer-service automation with visual flows and AI. I build and run the platform. Open the site."/></a>
 <a href="https://archibuilder.vercel.app"><img src="assets/en/card-archibuilder.svg" alt="Archibuilder — live: white-label 3D micro-SaaS. Open the site."/></a>
 <a href="https://github.com/yStaruck/kitsura-guard"><img src="assets/en/card-kitsura-guard.svg" alt="Kitsura Guard — released: Windows security, cleanup and optimization. Open the repository."/></a>
 <a href="https://github.com/yStaruck/vozen"><img src="assets/en/card-vozen.svg" alt="Vozen — in development: studio-grade microphone audio, in Rust. Open the repository."/></a>
