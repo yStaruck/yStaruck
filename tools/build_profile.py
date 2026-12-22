@@ -395,7 +395,7 @@ P, E, B = ('produção', OK, True), ('em dev', DEV, True), ('em breve', OFF, Fal
 
 # cada cartão: arquivo, título, ícone, cor/pulso, link (url ou ''), chips, e por língua: status, descrição, rótulo do link, alt
 CARDS = [
-    ('card-columba.svg', 'Columba', 'chat', (OK, True), '', ['node.js', 'supabase', 'llm', 'whatsapp']),
+    ('card-columba.svg', 'Columba', 'chat', (OK, True), 'https://columba.com.br', ['node.js', 'supabase', 'llm', 'whatsapp']),
     ('card-archibuilder.svg', 'Archibuilder', 'cube', (OK, True), 'https://archibuilder.vercel.app', ['next.js', 'three.js', 'supabase', 'rls']),
     ('card-kitsura-guard.svg', 'Kitsura Guard', 'shield', (OK, True), 'https://github.com/yStaruck/kitsura-guard', ['c#', '.net', 'powershell']),
     ('card-vozen.svg', 'Vozen', 'wave', (DEV, True), 'https://github.com/yStaruck/vozen', ['rust', 'dsp', 'wasapi', 'tauri']),
@@ -426,8 +426,8 @@ T = {
            ('99', 'Lighthouse performance', ''), ('2024', 'no mercado de IA', '')],
     words={'*agents': 'agentes', '*ai': 'ia', '*custom': 'Projetos sob medida'},
     cards=[
-        ('produção', 'Atendimento no WhatsApp com fluxos visuais e IA. Desenvolvo e opero a plataforma.', '',
-         'Columba — em produção: automação de atendimento no WhatsApp com fluxos visuais e IA. Desenvolvo e opero a plataforma.'),
+        ('produção', 'Atendimento no WhatsApp com fluxos visuais e IA. Desenvolvo e opero a plataforma.', 'site ↗',
+         'Columba — em produção: automação de atendimento no WhatsApp com fluxos visuais e IA. Desenvolvo e opero a plataforma. Abrir o site.'),
         ('no ar', 'Micro-SaaS 3D white-label: modelagem no navegador e proposta com a marca do cliente.', 'site ↗',
          'Archibuilder — no ar: micro-SaaS 3D white-label. Abrir o site.'),
         ('lançado', 'Segurança, limpeza e otimização do Windows. Mostra tudo antes de agir e é gratuito.', 'repo ↗',
@@ -476,8 +476,8 @@ T = {
            ('99', 'Lighthouse performance', ''), ('2024', 'in the AI market', '')],
     words={'*agents': 'agents', '*ai': 'ai', '*custom': 'Custom projects'},
     cards=[
-        ('production', 'WhatsApp customer service with visual flows and AI. I build and run the platform.', '',
-         'Columba — in production: WhatsApp customer-service automation with visual flows and AI. I build and run the platform.'),
+        ('production', 'WhatsApp customer service with visual flows and AI. I build and run the platform.', 'site ↗',
+         'Columba — in production: WhatsApp customer-service automation with visual flows and AI. I build and run the platform. Open the site.'),
         ('live', 'White-label 3D micro-SaaS: in-browser modeling and proposals in the client’s brand.', 'site ↗',
          'Archibuilder — live: white-label 3D micro-SaaS. Open the site.'),
         ('released', 'Windows security, cleanup and optimization. Shows everything first, and it’s free.', 'repo ↗',
