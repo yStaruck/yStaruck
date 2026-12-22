@@ -1,6 +1,6 @@
 <div align="center">
 
-<picture><source media="(max-width: 600px)" srcset="assets/m/header.svg"><img src="assets/header.svg" width="100%" alt="Germano Staruck — Product Engineer · IA & Automação · Desenvolvedor e operador do Columba · Porto Alegre, RS · Disponível para projetos"/></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/m/header.svg"><img src="assets/header.svg" width="100%" alt="Germano Staruck — Product Engineer · Forward Deployed Engineer · IA & Automação · Desenvolvedor e operador do Columba · Porto Alegre, RS · Disponível para projetos"/></picture>
 
 <picture><source media="(max-width: 600px)" srcset="assets/m/label-impacto.svg"><img src="assets/label-impacto.svg" width="100%" alt="Impacto"/></picture>
 <picture><source media="(max-width: 600px)" srcset="assets/m/stats.svg"><img src="assets/stats.svg" width="100%" alt="3 produtos em produção · 1.200+ testes automatizados · Lighthouse 99 · no mercado de IA desde 2024"/></picture>
@@ -11,9 +11,9 @@
 <a href="https://archibuilder.vercel.app"><img src="assets/card-archibuilder.svg" alt="Archibuilder — no ar: micro-SaaS 3D white-label. Abrir o site."/></a>
 <a href="https://github.com/yStaruck/kitsura-guard"><img src="assets/card-kitsura-guard.svg" alt="Kitsura Guard — lançado: segurança, limpeza e otimização do Windows. Abrir o repositório."/></a>
 <a href="https://github.com/yStaruck/vozen"><img src="assets/card-vozen.svg" alt="Vozen — em desenvolvimento: áudio de estúdio para o microfone, em Rust. Abrir o repositório."/></a>
-<img src="assets/card-orquestra.svg" alt="Orquestra — em desenvolvimento: orquestrador de agentes de código que roda tarefas em paralelo, cada uma em seu worktree Git. Rust, Tauri e React."/>
-<img src="assets/card-crypto.svg" alt="Crypto — em desenvolvimento: laboratório local de pesquisa e paper trading, com uma equipe de agentes em Rust."/>
-<img src="assets/card-kitsura-veil.svg" alt="Kitsura Veil — em breve: cliente VPN leve para Windows sobre WireGuard."/>
+<a href="https://github.com/yStaruck/orquestra-vitrine"><img src="assets/card-orquestra.svg" alt="Orquestra — em desenvolvimento: orquestrador de agentes de código que roda tarefas em paralelo, cada uma em seu worktree Git. Rust, Tauri e React. Abrir a página do projeto."/></a>
+<a href="https://github.com/yStaruck/crypto-vitrine"><img src="assets/card-crypto.svg" alt="Crypto — em desenvolvimento: mesa de agentes que opera 15 criptomoedas com preços ao vivo e dinheiro fictício. Abrir a página do projeto."/></a>
+<a href="https://github.com/yStaruck/kitsura-veil"><img src="assets/card-kitsura-veil.svg" alt="Kitsura Veil — beta: conexões, exposição e VPN WireGuard no Windows. Abrir o repositório."/></a>
 <a href="https://www.linkedin.com/in/germano-staruck-0274a4333/"><img src="assets/card-sob-medida.svg" alt="Projetos sob medida: apps desktop, SaaS, automações e agentes de IA. Conversar no LinkedIn."/></a>
 
 <picture><source media="(max-width: 600px)" srcset="assets/m/label-trajetoria.svg"><img src="assets/label-trajetoria.svg" width="100%" alt="Trajetória e stack"/></picture>
@@ -34,7 +34,7 @@
 
 <div align="center">
 
-<picture><source media="(max-width: 600px)" srcset="assets/en/m/header.svg"><img src="assets/en/header.svg" width="100%" alt="Germano Staruck — Product Engineer · AI & Automation · Developer and operator of Columba · Porto Alegre, Brazil · Open to projects"/></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/en/m/header.svg"><img src="assets/en/header.svg" width="100%" alt="Germano Staruck — Product Engineer · Forward Deployed Engineer · AI & Automation · Developer and operator of Columba · Porto Alegre, Brazil · Open to projects"/></picture>
 
 <picture><source media="(max-width: 600px)" srcset="assets/en/m/label-impacto.svg"><img src="assets/en/label-impacto.svg" width="100%" alt="Impact"/></picture>
 <picture><source media="(max-width: 600px)" srcset="assets/en/m/stats.svg"><img src="assets/en/stats.svg" width="100%" alt="3 products in production · 1,200+ automated tests · Lighthouse 99 · in the AI market since 2024"/></picture>
@@ -45,9 +45,9 @@
 <a href="https://archibuilder.vercel.app"><img src="assets/en/card-archibuilder.svg" alt="Archibuilder — live: white-label 3D micro-SaaS. Open the site."/></a>
 <a href="https://github.com/yStaruck/kitsura-guard"><img src="assets/en/card-kitsura-guard.svg" alt="Kitsura Guard — released: Windows security, cleanup and optimization. Open the repository."/></a>
 <a href="https://github.com/yStaruck/vozen"><img src="assets/en/card-vozen.svg" alt="Vozen — in development: studio-grade microphone audio, in Rust. Open the repository."/></a>
-<img src="assets/en/card-orquestra.svg" alt="Orquestra — in development: an orchestrator for coding agents that runs tasks in parallel, each in its own Git worktree. Rust, Tauri and React."/>
-<img src="assets/en/card-crypto.svg" alt="Crypto — in development: a local research and paper-trading lab with a team of agents in Rust."/>
-<img src="assets/en/card-kitsura-veil.svg" alt="Kitsura Veil — coming soon: a lightweight WireGuard VPN client for Windows."/>
+<a href="https://github.com/yStaruck/orquestra-vitrine"><img src="assets/en/card-orquestra.svg" alt="Orquestra — in development: an orchestrator for coding agents that runs tasks in parallel, each in its own Git worktree. Rust, Tauri and React. Open the project page."/></a>
+<a href="https://github.com/yStaruck/crypto-vitrine"><img src="assets/en/card-crypto.svg" alt="Crypto — in development: a desk of agents trading 15 cryptocurrencies with live prices and play money. Open the project page."/></a>
+<a href="https://github.com/yStaruck/kitsura-veil"><img src="assets/en/card-kitsura-veil.svg" alt="Kitsura Veil — beta: connections, exposure and WireGuard VPN on Windows. Open the repository."/></a>
 <a href="https://www.linkedin.com/in/germano-staruck-0274a4333/"><img src="assets/en/card-sob-medida.svg" alt="Custom projects: desktop apps, SaaS, automations and AI agents. Talk on LinkedIn."/></a>
 
 <picture><source media="(max-width: 600px)" srcset="assets/en/m/label-trajetoria.svg"><img src="assets/en/label-trajetoria.svg" width="100%" alt="Journey and stack"/></picture>
@@ -63,6 +63,6 @@
 
 </div>
 
-**Germano Staruck**: product engineer focused on AI and automation, based in Porto Alegre, Brazil. I build products end to end, from native desktop apps in **Rust** and **C#** to cloud SaaS with **Next.js** and **Supabase**. My background is infrastructure: I started at the SevenTi NOC and later joined CollaborAI, one of the company's business units. I've worked in applied AI since 2024 and I've won AI hackathons. The best way to reach me is [LinkedIn](https://www.linkedin.com/in/germano-staruck-0274a4333/).
+**Germano Staruck**: product engineer and forward deployed engineer focused on AI and automation, based in Porto Alegre, Brazil. I build products end to end, from native desktop apps in **Rust** and **C#** to cloud SaaS with **Next.js** and **Supabase**. My background is infrastructure: I started at the SevenTi NOC and later joined CollaborAI, one of the company's business units. I've worked in applied AI since 2024 and I've won AI hackathons. The best way to reach me is [LinkedIn](https://www.linkedin.com/in/germano-staruck-0274a4333/).
 
 </details>

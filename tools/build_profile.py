@@ -82,21 +82,26 @@ DST = OUT   # pasta da passada atual (assets/, assets/en/); celular em m/
 def delay(s, d):
     return f' style="animation-delay:{d:.2f}s"'
 
+def orbit(w, h, r=14, begin=0.0, dur=9.0):
+    """Luz que dá a volta inteira na borda. SMIL: continua com menos movimento ligado, por isso é lenta."""
+    out = ''
+    # do rastro para a ponta: cada camada é mais curta e mais forte, todas terminam no mesmo ponto
+    for size, color, width, op in ((22, A1, 1, .35), (14, A1, 1.2, .6), (7, A2, 1.4, .95), (7, A2, 5, .16)):
+        out += (f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="{r - .5}" fill="none" stroke="{color}" '
+                f'stroke-width="{width}" stroke-opacity="{op}" stroke-linecap="round" pathLength="100" '
+                f'stroke-dasharray="{size} {100 - size}" stroke-dashoffset="{size}">'
+                f'<animate attributeName="stroke-dashoffset" from="{size}" to="{size - 100}" dur="{dur}s" '
+                f'begin="{-begin:.1f}s" repeatCount="indefinite"/></rect>')
+    return out
+
 def card_bg(svg, w, h, r=14, sweep=0.0, dashed=False):
-    """Fundo de cartão + brilho que percorre a borda superior."""
+    """Fundo de cartão + luz que percorre a borda."""
     gid = f'bg{w}x{h}'
     svg.defs.append(f'<linearGradient id="{gid}" x1="0" y1="0" x2="0" y2="1">'
                     f'<stop offset="0" stop-color="#121212"/><stop offset="1" stop-color="#0B0B0B"/></linearGradient>')
-    sid = f'sw{len(svg.defs)}'
-    svg.defs.append(f'<linearGradient id="{sid}" gradientUnits="userSpaceOnUse" x1="-220" y1="0" x2="0" y2="0">'
-                    f'<stop offset="0" stop-color="{A1}" stop-opacity="0"/>'
-                    f'<stop offset=".6" stop-color="{A1}" stop-opacity=".9"/>'
-                    f'<stop offset="1" stop-color="{A2}" stop-opacity="0"/>'
-                    f'<animateTransform attributeName="gradientTransform" type="translate" from="0 0" '
-                    f'to="{w + 220} 0" dur="7s" begin="{sweep:.1f}s" repeatCount="indefinite"/></linearGradient>')
     dash = ' stroke-dasharray="4 4"' if dashed else ''
     return (f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="{r}" fill="url(#{gid})" stroke="#232323"{dash}/>'
-            f'<path d="M{r} .5H{w - r}" stroke="url(#{sid})" stroke-width="1"/>')
+            + orbit(w, h, r, sweep))
 
 def pulse_dot(cx, cy, color, r=3.5, live=True):
     ring = (f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{color}" stroke-width="1.2">'
@@ -170,7 +175,7 @@ def pills_row(s, out, pills, x0, y0, maxw, fs=12.5):
 def header_m(L):
     """Cabeçalho do celular: desenhado em 390 de largura, letras no tamanho real, brilho parado."""
     W = 390
-    roles = L['roles']
+    roles = L['roles_m']
     fs = round(min(fit(r, 'm4', 16.5, W - 52) for r in roles), 1)
     ns = round(fit('Germano Staruck', 'i7', 46, W - 40), 1)
     s = Svg(W, 0, L['header_title'])
@@ -194,7 +199,7 @@ def header_m(L):
     bg = (f'<g clip-path="url(#cl)"><rect width="{W}" height="{H}" fill="{BG}"/>'
           f'<rect width="{W}" height="{H}" fill="url(#gr)" mask="url(#mk)"/>'
           f'<ellipse cx="{W * .66}" cy="-20" rx="300" ry="170" fill="url(#gl)" opacity=".85"/></g>'
-          f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="16" fill="none" stroke="#232323"/>')
+          f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="16" fill="none" stroke="#232323"/>' + orbit(W, H, 16, 0, 12))
     s.save('m/header.svg', bg + ''.join(out))
 
 def header(L):
@@ -206,14 +211,14 @@ def header(L):
         '<linearGradient id="fd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".75" stop-color="#fff" stop-opacity="0"/></linearGradient>',
         f'<mask id="mk"><rect width="{W}" height="{H}" fill="url(#fd)"/></mask>',
         f'<radialGradient id="gl" cx=".5" cy="0" r=".6"><stop offset="0" stop-color="{A1}" stop-opacity=".30"/><stop offset=".55" stop-color="{A2}" stop-opacity=".07"/><stop offset="1" stop-color="{A1}" stop-opacity="0"/></radialGradient>',
-        f'<linearGradient id="rg" gradientUnits="userSpaceOnUse" x1="44" y1="0" x2="560" y2="0"><stop offset="0" stop-color="{A1}"/><stop offset="1" stop-color="{A2}"/></linearGradient>',
+        f'<linearGradient id="rg" gradientUnits="userSpaceOnUse" x1="44" y1="0" x2="760" y2="0"><stop offset="0" stop-color="{A1}"/><stop offset="1" stop-color="{A2}"/></linearGradient>',
     ]
     out = [f'<g clip-path="url(#cl)"><rect width="{W}" height="{H}" fill="{BG}"/>',
            f'<rect width="{W}" height="{H}" fill="url(#gr)" mask="url(#mk)"/>',
            f'<ellipse cx="{W * .62}" cy="-30" rx="520" ry="240" fill="url(#gl)">'
            f'<animate attributeName="opacity" values=".6;1;.6" dur="8s" repeatCount="indefinite"/>'
            f'<animate attributeName="cx" values="{W * .55};{W * .7};{W * .55}" dur="16s" repeatCount="indefinite"/></ellipse></g>',
-           f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="16" fill="none" stroke="#232323"/>']
+           f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="16" fill="none" stroke="#232323"/>' + orbit(W, H, 16, 0, 12)]
     # prompt
     p = (s.t(44, 54, '→', 'm4', 13, OK) + s.t(62, 54, '~/germano-staruck', 'm4', 13, MU)
          + s.t(62 + tw('~/germano-staruck ', 'm4', 13), 54, 'git:(main)', 'm4', 13, '#555'))
@@ -394,18 +399,20 @@ CARDS = [
     ('card-archibuilder.svg', 'Archibuilder', 'cube', (OK, True), 'https://archibuilder.vercel.app', ['next.js', 'three.js', 'supabase', 'rls']),
     ('card-kitsura-guard.svg', 'Kitsura Guard', 'shield', (OK, True), 'https://github.com/yStaruck/kitsura-guard', ['c#', '.net', 'powershell']),
     ('card-vozen.svg', 'Vozen', 'wave', (DEV, True), 'https://github.com/yStaruck/vozen', ['rust', 'dsp', 'wasapi', 'tauri']),
-    ('card-orquestra.svg', 'Orquestra', 'score', (DEV, True), '', ['rust', 'tauri', 'react', 'git']),
-    ('card-crypto.svg', 'Crypto', 'candle', (DEV, True), '', ['rust', 'node', 'sqlite', '*agents']),
-    ('card-kitsura-veil.svg', 'Kitsura Veil', 'lock', (OFF, False), '', ['rust', 'wireguard', 'windows']),
+    ('card-orquestra.svg', 'Orquestra', 'score', (DEV, True), 'https://github.com/yStaruck/orquestra-vitrine', ['rust', 'tauri', 'react', 'git']),
+    ('card-crypto.svg', 'Crypto', 'candle', (DEV, True), 'https://github.com/yStaruck/crypto-vitrine', ['rust', 'node', 'sqlite', '*agents']),
+    ('card-kitsura-veil.svg', 'Kitsura Veil', 'lock', (OK, True), 'https://github.com/yStaruck/kitsura-veil', ['rust', 'wireguard', 'windows']),
     ('card-sob-medida.svg', '*custom', 'plus', (MU, False), LI, ['desktop', 'saas', '*ai']),
 ]
 
 T = {
 'pt': dict(
-    header_title='Germano Staruck — Product Engineer · IA & Automação · Porto Alegre, RS',
-    header_alt='Germano Staruck — Product Engineer · IA & Automação · Desenvolvedor e operador do Columba · Porto Alegre, RS · Disponível para projetos',
-    roles=['Product Engineer · IA & Automação', 'Desenvolvedor & operador do Columba',
+    header_title='Germano Staruck — Product Engineer · Forward Deployed Engineer · IA & Automação · Porto Alegre, RS',
+    header_alt='Germano Staruck — Product Engineer · Forward Deployed Engineer · IA & Automação · Desenvolvedor e operador do Columba · Porto Alegre, RS · Disponível para projetos',
+    roles=['Product Engineer · Forward Deployed Engineer · IA & Automação', 'Desenvolvedor & operador do Columba',
            'Rust · TypeScript · C# · Next.js', 'Agentes de IA, automações e SaaS', 'Vencedor de hackathons de IA'],
+    roles_m=['Product Engineer', 'Forward Deployed Engineer', 'IA & Automação', 'Dev & operador do Columba',
+             'Agentes de IA, automações e SaaS', 'Vencedor de hackathons de IA'],
     pills=[('dot', 'Disponível para projetos'), ('pin', 'Porto Alegre, RS'),
            ('trophy', 'Hackathons de IA vencidos'), ('spark', 'IA desde 2024')],
     pills_m=[('dot', 'Disponível'), ('pin', 'Porto Alegre, RS'), ('trophy', 'Hackathons de IA'), ('spark', 'IA desde 2024')],
@@ -427,12 +434,12 @@ T = {
          'Kitsura Guard — lançado: segurança, limpeza e otimização do Windows. Abrir o repositório.'),
         ('em dev', 'Áudio de estúdio para o microfone: supressão de ruído, EQ, monitor ao vivo e soundpad.', 'repo ↗',
          'Vozen — em desenvolvimento: áudio de estúdio para o microfone, em Rust. Abrir o repositório.'),
-        ('em dev', 'Orquestrador de agentes de código: tarefas em paralelo, cada uma em seu worktree Git.', '',
-         'Orquestra — em desenvolvimento: orquestrador de agentes de código que roda tarefas em paralelo, cada uma em seu worktree Git. Rust, Tauri e React.'),
-        ('em dev', 'Laboratório local de pesquisa e paper trading, com uma equipe de agentes em Rust.', '',
-         'Crypto — em desenvolvimento: laboratório local de pesquisa e paper trading, com uma equipe de agentes em Rust.'),
-        ('em breve', 'Cliente VPN leve para Windows, construído sobre WireGuard. Da família Kitsura.', '',
-         'Kitsura Veil — em breve: cliente VPN leve para Windows sobre WireGuard.'),
+        ('em dev', 'Orquestrador de agentes de código: tarefas em paralelo, cada uma em seu worktree Git.', 'repo ↗',
+         'Orquestra — em desenvolvimento: orquestrador de agentes de código que roda tarefas em paralelo, cada uma em seu worktree Git. Rust, Tauri e React. Abrir a página do projeto.'),
+        ('em dev', 'Mesa de agentes que opera 15 criptomoedas com preços ao vivo e dinheiro fictício.', 'repo ↗',
+         'Crypto — em desenvolvimento: mesa de agentes que opera 15 criptomoedas com preços ao vivo e dinheiro fictício. Abrir a página do projeto.'),
+        ('beta', 'Mostra quem fala com o seu PC, o que está exposto e conecta sua VPN. Gratuito.', 'repo ↗',
+         'Kitsura Veil — beta: conexões, exposição e VPN WireGuard no Windows. Abrir o repositório.'),
         ('', 'Apps desktop, SaaS, automações e agentes de IA, do protótipo à produção.', 'conversar ↗',
          'Projetos sob medida: apps desktop, SaaS, automações e agentes de IA. Conversar no LinkedIn.'),
     ],
@@ -451,10 +458,12 @@ T = {
     stack_alt='Stack: Rust, C#/.NET, PowerShell, Tauri; TypeScript, Next.js, React, three.js; Supabase, PostgreSQL, Vercel; LLMs, agentes, n8n, Docker, AWS; redes, monitoramento, Linux, CI.',
 ),
 'en': dict(
-    header_title='Germano Staruck — Product Engineer · AI & Automation · Porto Alegre, Brazil',
-    header_alt='Germano Staruck — Product Engineer · AI & Automation · Developer and operator of Columba · Porto Alegre, Brazil · Open to projects',
-    roles=['Product Engineer · AI & Automation', 'Developer & operator of Columba',
+    header_title='Germano Staruck — Product Engineer · Forward Deployed Engineer · AI & Automation · Porto Alegre, Brazil',
+    header_alt='Germano Staruck — Product Engineer · Forward Deployed Engineer · AI & Automation · Developer and operator of Columba · Porto Alegre, Brazil · Open to projects',
+    roles=['Product Engineer · Forward Deployed Engineer · AI & Automation', 'Developer & operator of Columba',
            'Rust · TypeScript · C# · Next.js', 'AI agents, automations and SaaS', 'AI hackathon winner'],
+    roles_m=['Product Engineer', 'Forward Deployed Engineer', 'AI & Automation', 'Dev & operator of Columba',
+             'AI agents, automations and SaaS', 'AI hackathon winner'],
     pills=[('dot', 'Open to projects'), ('pin', 'Porto Alegre, Brazil'),
            ('trophy', 'AI hackathons won'), ('spark', 'In AI since 2024')],
     labels=[('label-impacto.svg', '// impact', '// impact', 'Impact'),
@@ -475,12 +484,12 @@ T = {
          'Kitsura Guard — released: Windows security, cleanup and optimization. Open the repository.'),
         ('in dev', 'Studio-grade mic audio: noise suppression, EQ, live monitoring and a soundpad.', 'repo ↗',
          'Vozen — in development: studio-grade microphone audio, in Rust. Open the repository.'),
-        ('in dev', 'Coding-agent orchestrator: parallel tasks, each in its own Git worktree.', '',
-         'Orquestra — in development: an orchestrator for coding agents that runs tasks in parallel, each in its own Git worktree. Rust, Tauri and React.'),
-        ('in dev', 'Local research and paper-trading lab, with a team of agents in Rust.', '',
-         'Crypto — in development: a local research and paper-trading lab with a team of agents in Rust.'),
-        ('coming soon', 'Lightweight VPN client for Windows, built on WireGuard. Part of the Kitsura family.', '',
-         'Kitsura Veil — coming soon: a lightweight WireGuard VPN client for Windows.'),
+        ('in dev', 'Coding-agent orchestrator: parallel tasks, each in its own Git worktree.', 'repo ↗',
+         'Orquestra — in development: an orchestrator for coding agents that runs tasks in parallel, each in its own Git worktree. Rust, Tauri and React. Open the project page.'),
+        ('in dev', 'A desk of agents trading 15 cryptocurrencies with live prices and play money.', 'repo ↗',
+         'Crypto — in development: a desk of agents trading 15 cryptocurrencies with live prices and play money. Open the project page.'),
+        ('beta', 'Shows who talks to your PC, what is exposed, and connects your VPN. Free.', 'repo ↗',
+         'Kitsura Veil — beta: connections, exposure and WireGuard VPN on Windows. Open the repository.'),
         ('', 'Desktop apps, SaaS, automations and AI agents, from prototype to production.', 'let’s talk ↗',
          'Custom projects: desktop apps, SaaS, automations and AI agents. Talk on LinkedIn.'),
     ],
@@ -503,7 +512,7 @@ BUTTONS = [('btn-linkedin.svg', 'LinkedIn', 'Germano Staruck', True, LI, 'Linked
            ('btn-instagram.svg', 'Instagram', '@_staruck', False, IG, 'Instagram: @_staruck'),
            ('btn-discord.svg', 'Discord', 'strxciess', False, '', 'Discord: strxciess')]
 
-EN_PROSE = """**Germano Staruck**: product engineer focused on AI and automation, based in Porto Alegre, Brazil. I build products end to end, from native desktop apps in **Rust** and **C#** to cloud SaaS with **Next.js** and **Supabase**. My background is infrastructure: I started at the SevenTi NOC and later joined CollaborAI, one of the company's business units. I've worked in applied AI since 2024 and I've won AI hackathons. The best way to reach me is [LinkedIn](""" + LI + ")."
+EN_PROSE = """**Germano Staruck**: product engineer and forward deployed engineer focused on AI and automation, based in Porto Alegre, Brazil. I build products end to end, from native desktop apps in **Rust** and **C#** to cloud SaaS with **Next.js** and **Supabase**. My background is infrastructure: I started at the SevenTi NOC and later joined CollaborAI, one of the company's business units. I've worked in applied AI since 2024 and I've won AI hackathons. The best way to reach me is [LinkedIn](""" + LI + ")."
 
 def build(lang):
     global DST
