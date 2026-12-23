@@ -122,6 +122,7 @@ def icon(path, x, y, color=FG, scale=0.85, begin=0.3, sw=1.5):
             f'style="animation-delay:{begin:.2f}s"/></g>')
 
 ICONS = {
+    'camera': 'M3.5 6.5h11a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zM15.5 10.5l6-3.2v9.4l-6-3.2M9 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z',
     'chat': 'M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H10l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM8 11h8',
     'cube': 'M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3zM3.5 7.3L12 12l8.5-4.7M12 12v9.5',
     'shield': 'M12 2.5l8 3v6c0 5-3.4 8.6-8 10.5-4.6-1.9-8-5.5-8-10.5v-6zM8.5 12l2.5 2.5 4.5-5',
@@ -290,7 +291,7 @@ def fit(txt, k, size, maxw):
     return min(size, size * maxw / max(tw(txt, k, size), 1))
 
 def card(name, title, ic, status, desc, chips, linked, idx, dashed=False):
-    W, H = 390, 196
+    W, H = (784, 160) if dashed else (390, 196)
     st_txt, st_col, live = status
     s = Svg(W, H, f'{title} — {st_txt}: {desc} Stack: {", ".join(chips)}')
     tcol = FG if not dashed else '#BDBDBD'
@@ -311,11 +312,11 @@ def card(name, title, ic, status, desc, chips, linked, idx, dashed=False):
     x = 20
     for j, c in enumerate(chips):
         w = tw(c, 'm4', 12.5) + 16
-        f.append(f'<g class="in"{delay(s, .55 + idx * .08 + j * .06)}><rect x="{x:.1f}" y="148" width="{w:.1f}" height="28" rx="7" fill="#111" stroke="#262626"/>'
-                 + s.t(x + 8, 166.5, c, 'm4', 12.5, '#BDBDBD') + '</g>')
+        f.append(f'<g class="in"{delay(s, .55 + idx * .08 + j * .06)}><rect x="{x:.1f}" y="{H - 48}" width="{w:.1f}" height="28" rx="7" fill="#111" stroke="#262626"/>'
+                 + s.t(x + 8, H - 29.5, c, 'm4', 12.5, '#BDBDBD') + '</g>')
         x += w + 7
     if linked:
-        f.append(f'<g class="in"{delay(s, .8)}>' + s.t(W - 20, 167, linked, 'm4', 12.5, MU, anchor='end') + '</g>')
+        f.append(f'<g class="in"{delay(s, .8)}>' + s.t(W - 20, H - 29, linked, 'm4', 12.5, MU, anchor='end') + '</g>')
     s.save(name, ''.join(out + f))
 
 def card_m(name, title, ic, status, desc, chips, linked, idx, dashed=False):
@@ -341,60 +342,93 @@ def card_m(name, title, ic, status, desc, chips, linked, idx, dashed=False):
     s.save('m/' + name, card_bg(s, MW, s.h, 14, sweep=idx * 1.1, dashed=dashed) + d)
 
 # ---------------------------------------------------------------- trajetória e stack
+FASE = {'i': '#4FC3E8', 'a': '#B48CFF', 'p': '#F2B84B', 'h': OK}   # infraestrutura, IA, produtos, hoje
+
+def estrada(s, d, pts, largura, dur):
+    """Asfalto, borda colorida que se desenha, faixa que corre e um farol que percorre a estrada (SMIL: vale em <img>)."""
+    x0, y0, x1, y1 = pts
+    s.defs.append(f'<linearGradient id="est" gradientUnits="userSpaceOnUse" x1="{x0}" y1="{y0}" x2="{x1}" y2="{y1}">'
+                  + ''.join(f'<stop offset="{o}" stop-color="{FASE[f]}"/>' for o, f in ((0, 'i'), (.28, 'i'), (.42, 'a'), (.6, 'a'), (.72, 'p'), (.92, 'p'), (1, 'h'))) + '</linearGradient>'
+                  '<radialGradient id="farol"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".3" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>')
+    return (f'<path d="{d}" fill="none" stroke="url(#est)" stroke-width="{largura + 3}" stroke-linecap="round" opacity=".9" pathLength="1" class="draw" style="animation-duration:2.6s"/>'
+            f'<path d="{d}" fill="none" stroke="#141414" stroke-width="{largura}" stroke-linecap="round"/>'
+            f'<path d="{d}" fill="none" stroke="#5A5A5A" stroke-width="1.3" stroke-dasharray="7 9"><animate attributeName="stroke-dashoffset" values="16;0" dur="1.6s" repeatCount="indefinite"/></path>'
+            f'<circle r="{largura * 1.5:.0f}" fill="url(#farol)" opacity="0"><set attributeName="opacity" to="1" begin="0s"/><animateMotion path="{d}" dur="{dur}s" repeatCount="indefinite" calcMode="linear"/></circle>'
+            f'<circle r="3.4" fill="#fff" opacity="0"><set attributeName="opacity" to="1" begin="0s"/><animateMotion path="{d}" dur="{dur}s" repeatCount="indefinite" calcMode="linear"/></circle>')
+
+def parada(s, x, y, cor, viva, i):
+    pulso = (f'<circle cx="{x}" cy="{y}" r="9" fill="none" stroke="{cor}" stroke-width="1.4"><animate attributeName="r" values="9;19" dur="2.2s" repeatCount="indefinite"/>'
+             f'<animate attributeName="opacity" values=".8;0" dur="2.2s" repeatCount="indefinite"/></circle>') if viva else ''
+    return pulso + f'<circle cx="{x}" cy="{y}" r="9" fill="{BG}" stroke="{cor}" stroke-width="2.2"/><circle cx="{x}" cy="{y}" r="3.6" fill="{cor}"/>'
+
 def journey(L):
-    W, H = 390, 216
-    items = L['journey']
-    s = Svg(W, H, L['journey_title'] + '; '.join(f'{a} — {b}, {c}' for a, b, c, _ in items))
-    s.defs.append(f'<linearGradient id="jl" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="180"><stop offset="0" stop-color="{OK}"/><stop offset=".35" stop-color="{A1}"/><stop offset="1" stop-color="#2A2A2A"/></linearGradient>')
-    out = [card_bg(s, W, H, 14, sweep=2.0)]
-    f = []
-    for mode, (y0, step) in (('full', (42, 44)),):
-        g = [f'<path d="M30 {y0}V{y0 + step * 3}" stroke="url(#jl)" stroke-width="{1.3 if mode == "full" else 2.4}" pathLength="1" class="draw" style="animation-delay:.2s"/>']
-        for i, (d, t, sub, short) in enumerate(items):
-            y = y0 + i * step
-            col = OK if i == 0 else A1 if i == 1 else '#555'
-            r = 4.5 if mode == 'full' else 7
-            node = pulse_dot(30, y, col, r, live=True) if i == 0 else (
-                f'<circle cx="30" cy="{y}" r="{r}" fill="{BG}" stroke="{col}" stroke-width="1.6"/>')
-            if mode == 'full':
-                txt = (s.t(50, y + 1, t, 'i5', 15.5, FG) + s.t(50, y + 20, sub, 'i4', 13, MU)
-                       + s.t(W - 20, y + 1, d, 'm4', 12.5, MU, anchor='end'))
-            else:
-                txt = s.t(52, y + 10, short, 'i5', 28, FG if i < 2 else SUB)
-            g.append(f'<g class="in"{delay(s, .3 + i * .18)}>{node}{txt}</g>')
-        f.extend(g)
-    s.save('journey.svg', ''.join(out + f))
-    # celular
-    s = Svg(MW, 236, s.title)
-    d = f'<path d="M26 40V{40 + 50 * 3}" stroke="url(#jl)" stroke-width="1.4"/>'
-    s.defs.append(f'<linearGradient id="jl" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="190"><stop offset="0" stop-color="{OK}"/><stop offset=".35" stop-color="{A1}"/><stop offset="1" stop-color="#333"/></linearGradient>')
-    for i, (q, t, sub, _short) in enumerate(items):
-        y = 40 + i * 50
-        col = OK if i == 0 else A1 if i == 1 else '#6A6A6A'
-        d += pulse_dot(26, y, col, 4.5) if i == 0 else f'<circle cx="26" cy="{y}" r="4.5" fill="{BG}" stroke="{col}" stroke-width="1.6"/>'
-        d += (s.t(44, y + 3, t, 'i6', 16, FG) + s.t(44, y + 23, sub, 'i4', 14, SUB) + s.t(MW - 18, y + 3, q, 'm5', 13, SUB, anchor='end'))
-    s.save('m/journey.svg', card_bg(s, MW, 236, 14, sweep=2.0) + d)
+    items = L['journey']; n = len(items)
+    title = L['journey_title'] + '; '.join(f'{q}: {t}, {b}' for _f, q, t, b in items)
+    # computador: serpentina de três faixas, três paradas por faixa
+    W, passo, topo, m = 840, 128, 92, 96
+    lin = -(-n // 3); H = topo + passo * (lin - 1) + 84
+    s = Svg(W, H, title)
+    xs = [172, 420, 668]; r = passo / 2
+    ys = [topo + passo * k for k in range(lin)]
+    d = f'M{m} {ys[0]}'
+    for k in range(lin):
+        fim = W - m if k % 2 == 0 else m
+        d += f'H{fim}'
+        if k < lin - 1: d += f'a{r} {r} 0 0 {1 if k % 2 == 0 else 0} 0 {passo}'
+    f = [estrada(s, d, (0, ys[0], 0, ys[-1]), 15, 18)]
+    x = 24
+    for fase, nome in L['journey_fases']:
+        f.append(f'<circle cx="{x + 4}" cy="26" r="4" fill="{FASE[fase]}"/>' + s.t(x + 15, 30.5, nome, 'm5', 12.5, '#C6C6C6')); x += 15 + tw(nome, 'm5', 12.5) + 24
+    for i, (fase, q, t, b) in enumerate(items):
+        k, c = divmod(i, 3); x, y = xs[c if k % 2 == 0 else 2 - c], ys[k]; cor = FASE[fase]
+        f.append(parada(s, x, y, cor, i == n - 1, i) + f'<g class="in"{delay(s, .3 + i * .14)}>'
+                 + s.t(x, y - 21, q, 'm5', 12.5, cor, anchor='middle')
+                 + s.t(x, y + 32, t, 'i6', round(fit(t, 'i6', 16.5, 212), 1), FG, anchor='middle', ls=-.2)
+                 + s.t(x, y + 51, b, 'i4', round(fit(b, 'i4', 13.5, 212), 1), SUB, anchor='middle') + '</g>')
+    s.save('journey.svg', card_bg(s, W, H, 14, sweep=2.0) + ''.join(f))
+    # celular: a estrada desce em curvas à esquerda
+    passo, topo = 74, 112; H = topo + passo * (n - 1) + 50
+    s = Svg(MW, H, title)
+    xs = [30 if i % 2 == 0 else 58 for i in range(n)]; ys = [topo + passo * i for i in range(n)]
+    d = f'M{xs[0]} {ys[0]}' + ''.join(f'C{xs[i]} {ys[i] + 38} {xs[i + 1]} {ys[i + 1] - 38} {xs[i + 1]} {ys[i + 1]}' for i in range(n - 1))
+    f = [estrada(s, d, (0, ys[0], 0, ys[-1]), 13, 16)]
+    for j, (fase, nome) in enumerate(L['journey_fases']):
+        x, y = 18 + 150 * (j % 2), 28 + 24 * (j // 2)
+        f.append(f'<circle cx="{x + 4}" cy="{y}" r="4" fill="{FASE[fase]}"/>' + s.t(x + 15, y + 4.5, nome, 'm5', 13, '#C6C6C6'))
+    for i, (fase, q, t, b) in enumerate(items):
+        y, cor = ys[i], FASE[fase]
+        f.append(parada(s, xs[i], y, cor, i == n - 1, i) + s.t(86, y - 15, q, 'm5', 13, cor)
+                 + s.t(86, y + 5, t, 'i6', round(fit(t, 'i6', 16.5, MW - 102), 1), FG, ls=-.2)
+                 + s.t(86, y + 24, b, 'i4', round(fit(b, 'i4', 14, MW - 102), 1), '#B8B8B8'))
+    s.save('m/journey.svg', card_bg(s, MW, H, 14, sweep=2.0) + ''.join(f))
 
 def stack(L):
-    W, H = 390, 216
-    rows = L['stack']
-    s = Svg(W, H, L['stack_title'] + '; '.join(f'{a}: {b}' for a, b, _ in rows))
-    out = [card_bg(s, W, H, 14, sweep=3.0)]
-    f = []
-    for i, (k, v, _short) in enumerate(rows):
-        y = 42 + i * 34
-        sep = f'<rect x="20" y="{y + 13}" width="{W - 40}" height="1" fill="#181818"/>' if i < len(rows) - 1 else ''
-        f.append(f'<g class="in"{delay(s, .3 + i * .12)}>' + s.t(20, y + 1, k, 'm4', 12.5, MU)
-                 + s.t(100, y + 1, v, 'i4', 14.5, '#D0D0D0') + sep + '</g>')
-    s.save('stack.svg', ''.join(out + f))
-    # celular: rótulo em cima, ferramentas embaixo
-    s = Svg(MW, 22 + 52 * len(rows), s.title)
-    d = ''
-    for i, (k, v, _short) in enumerate(rows):
-        y = 34 + i * 52
-        d += s.t(18, y, k, 'm5', 13, '#A9BEFF') + s.t(18, y + 21, v, 'i4', round(fit(v, 'i4', 15, MW - 36), 1), '#D8D8D8')
-        if i < len(rows) - 1: d += f'<rect x="18" y="{y + 33}" width="{MW - 36}" height="1" fill="#1E1E1E"/>'
-    s.save('m/stack.svg', card_bg(s, MW, s.h, 14, sweep=3.0) + d)
+    rows = L['stack']; cores = [FASE['i'], A1, FASE['h'], FASE['a'], FASE['p'], '#F47C7C']
+    title = L['stack_title'] + '; '.join(f'{a}: {", ".join(b)}' for a, b in rows)
+    for mobile in (False, True):
+        W, cols = (MW, 1) if mobile else (840, 3)
+        pad, cw, ch = (18, MW, 0) if mobile else (24, 280, 0)
+        s = Svg(W, 0, title); cel = []
+        for i, (k, itens) in enumerate(rows):
+            cor = cores[i % len(cores)]
+            d = f'<rect x="{pad}" y="22" width="3" height="15" rx="1.5" fill="{cor}"/>' + s.t(pad + 12, 34.5, k, 'm5', 13.5, cor)
+            x, y = pad, 50
+            for c in itens:
+                w = tw(c, 'i5', 13.5) + 18
+                if x + w > cw - pad + 6: x, y = pad, y + 35
+                d += f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="28" rx="7" fill="#111" stroke="#2A2A2A"/>' + s.t(x + 9, y + 18.8, c, 'i5', 13.5, '#DADADA')
+                x += w + 7
+            cel.append((d, y + 28 + 16))
+        y, out = 0, []
+        for li in range(-(-len(cel) // cols)):
+            row = cel[li * cols:(li + 1) * cols]; h = max(c[1] for c in row)
+            if li: out.append(f'<rect x="{pad}" y="{y}" width="{W - 2 * pad}" height="1" fill="#1E1E1E"/>')
+            for c, (d, _h) in enumerate(row):
+                if c: out.append(f'<rect x="{c * cw}" y="{y + 20}" width="1" height="{h - 38}" fill="#1E1E1E"/>')
+                out.append(f'<g transform="translate({c * cw} {y})"><g class="in"{delay(s, .2 + li * .15 + c * .08)}>{d}</g></g>')
+            y += h
+        s.h = y + 4
+        s.save(('m/' if mobile else '') + 'stack.svg', card_bg(s, W, s.h, 14, sweep=3.0) + ''.join(out))
 
 # ---------------------------------------------------------------- painéis de texto
 def para(s, x, y, txt, k, size, maxw, fill, lh=1.5):
@@ -609,8 +643,9 @@ CARDS = [
     ('card-archibuilder.svg', 'Archibuilder', 'cube', (OK, True), 'https://archibuilder.vercel.app', ['next.js', 'three.js', 'supabase', 'rls']),
     ('card-kitsura-guard.svg', 'Kitsura Guard', 'shield', (OK, True), 'https://github.com/yStaruck/kitsura-guard', ['c#', '.net', 'powershell']),
     ('card-vozen.svg', 'Vozen', 'wave', (DEV, True), 'https://github.com/yStaruck/vozen', ['rust', 'dsp', 'wasapi', 'tauri']),
-    ('card-orquestra.svg', 'Orquestra', 'score', (DEV, True), 'https://github.com/yStaruck/orquestra-vitrine', ['rust', 'tauri', 'react', 'git']),
-    ('card-crypto.svg', 'Crypto', 'candle', (DEV, True), 'https://github.com/yStaruck/crypto-vitrine', ['rust', 'node', 'sqlite', '*agents']),
+    ('card-cam-men.svg', 'Cam-men', 'camera', (DEV, True), 'https://github.com/yStaruck/cam-men', ['rust', 'tauri', 'webgl', 'mediapipe']),
+    ('card-orquestra.svg', 'Orquestra', 'score', (DEV, True), 'https://github.com/yStaruck/orquestra', ['rust', 'tauri', 'react', 'git']),
+    ('card-crypto.svg', 'Crypto', 'candle', (DEV, True), 'https://github.com/yStaruck/crypto', ['rust', 'node', 'sqlite', '*agents']),
     ('card-kitsura-veil.svg', 'Kitsura Veil', 'lock', (OK, True), 'https://github.com/yStaruck/kitsura-veil', ['rust', 'wireguard', 'windows']),
     ('card-sob-medida.svg', '*custom', 'plus', (MU, False), LI, ['desktop', 'saas', '*ai']),
 ]
@@ -630,20 +665,22 @@ T = {
             ('label-trajetoria.svg', '// trajetória & stack', '// trajetória & stack', 'Trajetória e stack'),
             ('label-engenharia.svg', '// engenharia na prática', '// engenharia', 'Engenharia na prática'),
             ('label-contato.svg', '// contato · aberto a vagas, parcerias e investimento', '// contato', 'Contato: aberto a vagas, parcerias e investimento')],
-    stats_title='Impacto: 4 produtos no ar (2 em produção e 2 em beta), mais de 1.400 testes automatizados, Lighthouse 97, no mercado de IA desde 2024',
-    stats_alt='4 produtos no ar, sendo 2 em produção e 2 em beta · 1.400+ testes automatizados · Lighthouse 97 · no mercado de IA desde 2024',
-    stats=[('4', 'produtos no ar', ''), ('1.4k+', 'testes automatizados', ''),
+    stats_title='Impacto: 4 produtos no ar (2 em produção e 2 em beta), mais de 1.700 testes automatizados, Lighthouse 97, no mercado de IA desde 2024',
+    stats_alt='4 produtos no ar, sendo 2 em produção e 2 em beta · 1.700+ testes automatizados · Lighthouse 97 · no mercado de IA desde 2024',
+    stats=[('4', 'produtos no ar', ''), ('1.7k+', 'testes automatizados', ''),
            ('97', 'Lighthouse performance', ''), ('2024', 'no mercado de IA', '')],
     words={'*agents': 'agentes', '*ai': 'ia', '*custom': 'Projetos sob medida'},
     cards=[
-        ('produção', 'Plataforma de atendimento no WhatsApp com IA e fluxos visuais. Desenvolvo e opero.', 'site ↗',
+        ('produção', 'Atendimento no WhatsApp com IA e fluxos visuais, já em produção.', 'site ↗',
          'Columba — em produção: automação de atendimento no WhatsApp com fluxos visuais e IA. Desenvolvo e opero a plataforma. Abrir o site.'),
         ('no ar', 'Do terreno à proposta em 3D, no navegador e com a marca de quem vende o projeto.', 'site ↗',
          'Archibuilder — no ar: plataforma 3D white-label, do terreno à proposta, com a marca de quem vende o projeto. Abrir o site.'),
         ('beta', 'Segurança, limpeza e otimização do Windows. Você revisa tudo antes e pode restaurar.', 'repo ↗',
          'Kitsura Guard — beta: segurança, limpeza e otimização do Windows, com revisão antes e restauração depois. Gratuito. Abrir o repositório.'),
-        ('em dev', 'Motor de voz ao vivo para jogos e reuniões. Já controla ganho e picos, sem estalos.', 'repo ↗',
-         'Vozen — em desenvolvimento: motor de voz ao vivo para jogos e reuniões, em Rust. Já controla ganho e picos; redução de ruído e equalizador são os próximos passos. Abrir o repositório.'),
+        ('em dev', 'Estúdio de voz para jogos e reuniões: menos ruído, foco na sua voz e efeitos ao vivo.', 'repo ↗',
+         'Vozen — em desenvolvimento: estúdio de voz ao vivo para jogos e reuniões, em Rust, com redução de ruído, foco na sua voz e efeitos. Abrir o repositório.'),
+        ('em dev', 'Estúdio de webcam para reuniões: luz, filtros e troca de fundo, tudo no seu PC.', 'repo ↗',
+         'Cam-men — em desenvolvimento: estúdio de webcam para Windows, com ajuste de imagem, filtros, troca de fundo com ou sem tela verde e câmera virtual. Abrir o repositório.'),
         ('em dev', 'Estúdio onde agentes de código trabalham em paralelo e você decide o que entra.', 'repo ↗',
          'Orquestra — em desenvolvimento: orquestrador de agentes de código que roda tarefas em paralelo, cada uma em seu worktree Git. Rust, Tauri e React. Abrir a página do projeto.'),
         ('em dev', 'Plataforma de trading com IA, em construção para operar capital real com risco controlado.', 'repo ↗',
@@ -654,18 +691,28 @@ T = {
          'Projetos sob medida: apps desktop, SaaS, automações e agentes de IA. Conversar no LinkedIn.'),
     ],
     journey_title='Trajetória: ',
-    journey=[('hoje', 'Desenvolvedor & operador', 'Columba · automação no WhatsApp', 'Dev & operador'),
-             ('2024 →', 'IA aplicada', 'engenharia de prompt · agentes', 'IA aplicada'),
-             ('antes', 'CollaborAI', 'BU da SevenTi', 'CollaborAI'),
-             ('início', 'NOC · SevenTi', 'redes e infraestrutura', 'NOC · SevenTi')],
-    journey_alt='Trajetória: hoje, desenvolvedor e operador do Columba; desde 2024, IA aplicada e engenharia de prompt; antes, CollaborAI (BU da SevenTi); início no NOC da SevenTi, redes e infraestrutura.',
+    journey_fases=[('i', 'infraestrutura'), ('a', 'ia aplicada'), ('p', 'produtos'), ('h', 'hoje')],
+    journey=[('i', 'início', 'NOC da SevenTi', 'redes, infraestrutura e monitoramento'),
+             ('i', 'depois', 'CollaborAI', 'unidade de negócio da SevenTi'),
+             ('a', '2024', 'IA aplicada', 'engenharia de prompt e agentes'),
+             ('a', 'no caminho', 'Hackathons de IA', 'vencidos, do problema ao protótipo'),
+             ('a', 'no caminho', 'Nuvem e IA', 'cursos de AWS, IA e infraestrutura'),
+             ('p', 'out 2026', 'Archibuilder', 'plataforma 3D com a marca do cliente'),
+             ('p', 'dez 2026', 'Kitsura Guard e Veil', 'dois apps públicos para Windows'),
+             ('p', 'dez 2026', 'Orquestra, Crypto e Vozen', 'agentes de código, trading e voz'),
+             ('h', 'hoje', 'Columba e Cam-men', 'WhatsApp no ar, webcam em dev')],
+    journey_alt='Trajetória em forma de estrada: início no NOC da SevenTi; CollaborAI, unidade de negócio da SevenTi; IA aplicada desde 2024; hackathons de IA vencidos; cursos de nuvem e IA; Archibuilder em outubro de 2026; Kitsura Guard, Kitsura Veil, Orquestra, Crypto e Vozen em dezembro de 2026; hoje, Columba em produção e Cam-men em desenvolvimento.',
+    fases=[('Infraestrutura: onde comecei', 'Comecei no NOC da SevenTi, com redes, infraestrutura e monitoramento. Essa base aparece hoje na VPN do Kitsura Veil e nos instaladores que sabem desfazer o que fizeram.'),
+           ('IA aplicada: desde 2024', 'Passei pela CollaborAI, venci hackathons de IA e trabalho com engenharia de prompt e agentes. Nos meus projetos, o modelo ajuda e o teste decide.'),
+           ('Produtos: do protótipo ao uso', 'Hoje desenvolvo e opero o [Columba](https://columba.com.br) e construo o [Archibuilder](https://archibuilder.vercel.app), o [Kitsura Guard](https://github.com/yStaruck/kitsura-guard), o [Kitsura Veil](https://github.com/yStaruck/kitsura-veil), o [Orquestra](https://github.com/yStaruck/orquestra), o [Crypto](https://github.com/yStaruck/crypto), o [Vozen](https://github.com/yStaruck/vozen) e o [Cam-men](https://github.com/yStaruck/cam-men).')],
     stack_title='Stack: ',
-    stack=[('sistemas', 'Rust · C# / .NET · PowerShell · Tauri', 'Rust · C# · Tauri'),
-           ('web', 'TypeScript · Next.js · React · three.js', 'TS · Next · React'),
-           ('dados', 'Supabase · PostgreSQL (RLS) · Vercel', 'Supabase · Postgres'),
-           ('ia & ops', 'LLMs · agentes · n8n · Docker · AWS', 'LLMs · agentes · n8n'),
-           ('infra', 'Redes · monitoramento · Linux · CI', 'Redes · Linux · CI')],
-    stack_alt='Stack: Rust, C#/.NET, PowerShell, Tauri; TypeScript, Next.js, React, three.js; Supabase, PostgreSQL, Vercel; LLMs, agentes, n8n, Docker, AWS; redes, monitoramento, Linux, CI.',
+    stack=[('sistemas', ['Rust', 'C# / .NET', 'PowerShell', 'Tauri', 'API do Windows']),
+           ('web', ['TypeScript', 'Next.js', 'React', 'three.js', 'Tailwind']),
+           ('dados e nuvem', ['PostgreSQL', 'Supabase', 'SQLite', 'Vercel', 'AWS']),
+           ('ia', ['LLMs', 'agentes', 'modelos locais', 'Ollama', 'n8n']),
+           ('áudio e vídeo', ['WASAPI', 'DSP', 'câmera virtual', 'Blender']),
+           ('infra e segurança', ['redes', 'WireGuard', 'Linux', 'Docker', 'CI'])],
+    stack_alt='Stack: sistemas com Rust, C#/.NET, PowerShell e Tauri; web com TypeScript, Next.js, React e three.js; dados e nuvem com PostgreSQL, Supabase, SQLite, Vercel e AWS; IA com LLMs, agentes, modelos locais e n8n; áudio e vídeo com WASAPI, DSP e câmera virtual; infraestrutura com redes, WireGuard, Linux, Docker e CI.',
 ),
 'en': dict(
     header_title='Germano Staruck — Product Engineer · Forward Deployed Engineer · AI & Automation · Porto Alegre, Brazil',
@@ -681,20 +728,22 @@ T = {
             ('label-trajetoria.svg', '// journey & stack', '// journey & stack', 'Journey and stack'),
             ('label-engenharia.svg', '// engineering in practice', '// engineering', 'Engineering in practice'),
             ('label-contato.svg', '// contact · open to roles, partnerships and investment', '// contact', 'Contact: open to roles, partnerships and investment')],
-    stats_title='Impact: 4 live products (2 in production, 2 in beta), 1,400+ automated tests, Lighthouse 97, in the AI market since 2024',
-    stats_alt='4 live products, 2 in production and 2 in beta · 1,400+ automated tests · Lighthouse 97 · in the AI market since 2024',
-    stats=[('4', 'live products', ''), ('1.4k+', 'automated tests', ''),
+    stats_title='Impact: 4 live products (2 in production, 2 in beta), 1,700+ automated tests, Lighthouse 97, in the AI market since 2024',
+    stats_alt='4 live products, 2 in production and 2 in beta · 1,700+ automated tests · Lighthouse 97 · in the AI market since 2024',
+    stats=[('4', 'live products', ''), ('1.7k+', 'automated tests', ''),
            ('97', 'Lighthouse performance', ''), ('2024', 'in the AI market', '')],
     words={'*agents': 'agents', '*ai': 'ai', '*custom': 'Custom projects'},
     cards=[
-        ('production', 'WhatsApp customer-service platform with AI and visual flows. I build and run it.', 'site ↗',
+        ('production', 'WhatsApp customer service with AI and visual flows, live in production.', 'site ↗',
          'Columba — in production: WhatsApp customer-service automation with visual flows and AI. I build and run the platform. Open the site.'),
         ('live', 'From land plot to 3D proposal, in the browser and under the seller’s own brand.', 'site ↗',
          'Archibuilder — live: white-label 3D platform, from land plot to proposal, under the seller’s own brand. Open the site.'),
         ('beta', 'Windows security, cleanup and optimization. You review everything first and can restore.', 'repo ↗',
          'Kitsura Guard — beta: Windows security, cleanup and optimization, reviewed first and restorable later. Free. Open the repository.'),
-        ('in dev', 'Live voice engine for games and meetings. Handles gain and peaks today, click-free.', 'repo ↗',
-         'Vozen — in development: a live voice engine for games and meetings, in Rust. Handles gain and peaks today; noise suppression and EQ come next. Open the repository.'),
+        ('in dev', 'Voice studio for games and meetings: less noise, focus on your voice and live effects.', 'repo ↗',
+         'Vozen — in development: live voice studio for games and meetings, in Rust, with noise reduction, focus on your voice and effects. Open the repository.'),
+        ('in dev', 'Webcam studio for meetings: light, filters and background swap, all on your PC.', 'repo ↗',
+         'Cam-men — in development: webcam studio for Windows, with image controls, filters, background replacement with or without a green screen, and a virtual camera. Open the repository.'),
         ('in dev', 'A studio where coding agents work in parallel and you decide what gets merged.', 'repo ↗',
          'Orquestra — in development: an orchestrator for coding agents that runs tasks in parallel, each in its own Git worktree. Rust, Tauri and React. Open the project page.'),
         ('in dev', 'AI trading platform, being built to trade real capital with controlled risk.', 'repo ↗',
@@ -705,18 +754,28 @@ T = {
          'Custom projects: desktop apps, SaaS, automations and AI agents. Talk on LinkedIn.'),
     ],
     journey_title='Journey: ',
-    journey=[('now', 'Developer & operator', 'Columba · WhatsApp automation', 'Dev & operator'),
-             ('2024 →', 'Applied AI', 'prompt engineering · agents', 'Applied AI'),
-             ('before', 'CollaborAI', 'a SevenTi business unit', 'CollaborAI'),
-             ('start', 'NOC · SevenTi', 'networks and infrastructure', 'NOC · SevenTi')],
-    journey_alt='Journey: now, developer and operator of Columba; since 2024, applied AI and prompt engineering; before, CollaborAI (a SevenTi business unit); started at the SevenTi NOC, networks and infrastructure.',
+    journey_fases=[('i', 'infrastructure'), ('a', 'applied ai'), ('p', 'products'), ('h', 'today')],
+    journey=[('i', 'start', 'NOC at SevenTi', 'networks, infrastructure, monitoring'),
+             ('i', 'then', 'CollaborAI', 'a SevenTi business unit'),
+             ('a', '2024', 'Applied AI', 'prompt engineering and agents'),
+             ('a', 'on the way', 'AI hackathons', 'won, from problem to prototype'),
+             ('a', 'on the way', 'Cloud and AI', 'AWS, AI and infrastructure courses'),
+             ('p', 'Oct 2026', 'Archibuilder', '3D platform under the client’s brand'),
+             ('p', 'Dec 2026', 'Kitsura Guard and Veil', 'two public Windows apps'),
+             ('p', 'Dec 2026', 'Orquestra, Crypto, Vozen', 'coding agents, trading and voice'),
+             ('h', 'today', 'Columba and Cam-men', 'WhatsApp live, webcam in dev')],
+    journey_alt='Journey drawn as a road: start at the SevenTi NOC; CollaborAI, a SevenTi business unit; applied AI since 2024; AI hackathons won; cloud and AI courses; Archibuilder in October 2026; Kitsura Guard, Kitsura Veil, Orquestra, Crypto and Vozen in December 2026; today, Columba in production and Cam-men in development.',
+    fases=[('Infrastructure: where I started', 'I started at the SevenTi NOC, with networks, infrastructure and monitoring. That base shows today in Kitsura Veil’s VPN and in installers that can undo what they did.'),
+           ('Applied AI: since 2024', 'I went through CollaborAI, won AI hackathons and work with prompt engineering and agents. In my projects, the model helps and the test decides.'),
+           ('Products: from prototype to daily use', 'Today I build and run [Columba](https://columba.com.br) and build [Archibuilder](https://archibuilder.vercel.app), [Kitsura Guard](https://github.com/yStaruck/kitsura-guard), [Kitsura Veil](https://github.com/yStaruck/kitsura-veil), [Orquestra](https://github.com/yStaruck/orquestra), [Crypto](https://github.com/yStaruck/crypto), [Vozen](https://github.com/yStaruck/vozen) and [Cam-men](https://github.com/yStaruck/cam-men).')],
     stack_title='Stack: ',
-    stack=[('systems', 'Rust · C# / .NET · PowerShell · Tauri', 'Rust · C# · Tauri'),
-           ('web', 'TypeScript · Next.js · React · three.js', 'TS · Next · React'),
-           ('data', 'Supabase · PostgreSQL (RLS) · Vercel', 'Supabase · Postgres'),
-           ('ai & ops', 'LLMs · agents · n8n · Docker · AWS', 'LLMs · agents · n8n'),
-           ('infra', 'Networks · monitoring · Linux · CI', 'Networks · Linux · CI')],
-    stack_alt='Stack: Rust, C#/.NET, PowerShell, Tauri; TypeScript, Next.js, React, three.js; Supabase, PostgreSQL, Vercel; LLMs, agents, n8n, Docker, AWS; networking, monitoring, Linux, CI.',
+    stack=[('systems', ['Rust', 'C# / .NET', 'PowerShell', 'Tauri', 'Windows API']),
+           ('web', ['TypeScript', 'Next.js', 'React', 'three.js', 'Tailwind']),
+           ('data and cloud', ['PostgreSQL', 'Supabase', 'SQLite', 'Vercel', 'AWS']),
+           ('ai', ['LLMs', 'agents', 'local models', 'Ollama', 'n8n']),
+           ('audio and video', ['WASAPI', 'DSP', 'virtual camera', 'Blender']),
+           ('infra and security', ['networks', 'WireGuard', 'Linux', 'Docker', 'CI'])],
+    stack_alt='Stack: systems with Rust, C#/.NET, PowerShell and Tauri; web with TypeScript, Next.js, React and three.js; data and cloud with PostgreSQL, Supabase, SQLite, Vercel and AWS; AI with LLMs, agents, local models and n8n; audio and video with WASAPI, DSP and virtual camera; infrastructure with networks, WireGuard, Linux, Docker and CI.',
 ),
 }
 BUTTONS = [('btn-email.svg', 'E-mail', MAIL, True, 'mailto:' + MAIL, 'E-mail: ' + MAIL),
@@ -782,6 +841,7 @@ DENTRO = {
     ('card-orquestra.svg', 'Vários agentes no mesmo código se atropelam', 'Cada tarefa ganha a própria worktree Git e nada entra na branch principal sem decisão humana'),
     ('card-crypto.svg', 'Quase todo robô de trading mostra só o resultado bom', 'Cada estratégia enfrenta taxas, dados que nunca viu e o acaso. Só opera capital real a que passar em todos os critérios'),
     ('card-vozen.svg', 'Voz ruim em jogos e reuniões', 'Motor de áudio em Rust, leve, feito para rodar ao vivo ao lado do jogo'),
+    ('card-cam-men.svg', 'Câmera boa em reunião depende de vários programas e de enviar a sua imagem', 'O recorte do fundo roda no próprio PC, com um modelo local. Nada da câmera sai pela internet'),
     ('card-columba.svg', 'Atendimento no WhatsApp que não escala', 'Fluxos visuais com IA, em produção, com quem desenvolve também operando'),
 ],
 'en': [
@@ -791,6 +851,7 @@ DENTRO = {
     ('card-orquestra.svg', 'Several agents in the same code get in each other’s way', 'Each task gets its own Git worktree and nothing reaches the main branch without a human decision'),
     ('card-crypto.svg', 'Almost every trading bot shows only the good results', 'Each strategy faces fees, data it has never seen and pure chance. Only one that passes every check gets to trade real capital'),
     ('card-vozen.svg', 'Poor voice quality in games and meetings', 'A lightweight Rust audio engine, built to run live next to the game'),
+    ('card-cam-men.svg', 'Looking good in meetings takes several apps and sending your image away', 'Background removal runs on the PC itself, with a local model. Nothing from the camera leaves over the internet'),
     ('card-columba.svg', 'WhatsApp customer service that doesn’t scale', 'Visual flows with AI, in production, run by the person who builds them'),
 ]}
 TX = {
@@ -852,8 +913,9 @@ def readme_block(lang):
     for (name, _t, _i, _c, url, _ch), (_s, _d, _l, alt) in zip(CARDS, L['cards']):
         out.append(a(url, pic(name, alt, '')))
     out += ['', pic('label-trajetoria.svg', lab['label-trajetoria.svg']), '',
-            pic('journey.svg', L['journey_alt'], ''),
-            pic('stack.svg', L['stack_alt'], ''), '',
+            pic('journey.svg', L['journey_alt']), '', '</div>', '',
+            *[x for t, c in L['fases'] for x in ('<details>', f'<summary><b>{t}</b></summary>', '', c, '', '</details>', '')],
+            '<div align="center">', '', pic('stack.svg', L['stack_alt']), '',
             pic('label-engenharia.svg', lab['label-engenharia.svg']), '',
             pic('pratica.svg', resumo(X['pratica'], PRATICA[lang])), '',
             pic('label-cursos.svg', X['cursos_alt']), pic('cursos.svg', resumo(X['cursos_alt'], CURSOS[lang])), '',

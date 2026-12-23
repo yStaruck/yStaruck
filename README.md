@@ -3,23 +3,50 @@
 <picture><source media="(max-width: 600px)" srcset="assets/m/header.svg"><img src="assets/header.svg" width="100%" alt="Germano Staruck — Product Engineer · Forward Deployed Engineer · IA & Automação · Desenvolvedor e operador do Columba · Porto Alegre, RS · Disponível para projetos"/></picture>
 
 <picture><source media="(max-width: 600px)" srcset="assets/m/label-impacto.svg"><img src="assets/label-impacto.svg" width="100%" alt="Impacto"/></picture>
-<picture><source media="(max-width: 600px)" srcset="assets/m/stats.svg"><img src="assets/stats.svg" width="100%" alt="4 produtos no ar, sendo 2 em produção e 2 em beta · 1.400+ testes automatizados · Lighthouse 97 · no mercado de IA desde 2024"/></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/m/stats.svg"><img src="assets/stats.svg" width="100%" alt="4 produtos no ar, sendo 2 em produção e 2 em beta · 1.700+ testes automatizados · Lighthouse 97 · no mercado de IA desde 2024"/></picture>
 
 <picture><source media="(max-width: 600px)" srcset="assets/m/label-projetos.svg"><img src="assets/label-projetos.svg" width="100%" alt="Projetos"/></picture>
 
 <a href="https://columba.com.br"><picture><source media="(max-width: 600px)" srcset="assets/m/card-columba.svg"><img src="assets/card-columba.svg" alt="Columba — em produção: automação de atendimento no WhatsApp com fluxos visuais e IA. Desenvolvo e opero a plataforma. Abrir o site."/></picture></a>
 <a href="https://archibuilder.vercel.app"><picture><source media="(max-width: 600px)" srcset="assets/m/card-archibuilder.svg"><img src="assets/card-archibuilder.svg" alt="Archibuilder — no ar: plataforma 3D white-label, do terreno à proposta, com a marca de quem vende o projeto. Abrir o site."/></picture></a>
 <a href="https://github.com/yStaruck/kitsura-guard"><picture><source media="(max-width: 600px)" srcset="assets/m/card-kitsura-guard.svg"><img src="assets/card-kitsura-guard.svg" alt="Kitsura Guard — beta: segurança, limpeza e otimização do Windows, com revisão antes e restauração depois. Gratuito. Abrir o repositório."/></picture></a>
-<a href="https://github.com/yStaruck/vozen"><picture><source media="(max-width: 600px)" srcset="assets/m/card-vozen.svg"><img src="assets/card-vozen.svg" alt="Vozen — em desenvolvimento: motor de voz ao vivo para jogos e reuniões, em Rust. Já controla ganho e picos; redução de ruído e equalizador são os próximos passos. Abrir o repositório."/></picture></a>
-<a href="https://github.com/yStaruck/orquestra-vitrine"><picture><source media="(max-width: 600px)" srcset="assets/m/card-orquestra.svg"><img src="assets/card-orquestra.svg" alt="Orquestra — em desenvolvimento: orquestrador de agentes de código que roda tarefas em paralelo, cada uma em seu worktree Git. Rust, Tauri e React. Abrir a página do projeto."/></picture></a>
-<a href="https://github.com/yStaruck/crypto-vitrine"><picture><source media="(max-width: 600px)" srcset="assets/m/card-crypto.svg"><img src="assets/card-crypto.svg" alt="Crypto — em desenvolvimento: plataforma de trading com IA que acompanha cerca de 390 criptomoedas ao vivo, em construção para operar capital real com risco controlado. Abrir a página do projeto."/></picture></a>
+<a href="https://github.com/yStaruck/vozen"><picture><source media="(max-width: 600px)" srcset="assets/m/card-vozen.svg"><img src="assets/card-vozen.svg" alt="Vozen — em desenvolvimento: estúdio de voz ao vivo para jogos e reuniões, em Rust, com redução de ruído, foco na sua voz e efeitos. Abrir o repositório."/></picture></a>
+<a href="https://github.com/yStaruck/cam-men"><picture><source media="(max-width: 600px)" srcset="assets/m/card-cam-men.svg"><img src="assets/card-cam-men.svg" alt="Cam-men — em desenvolvimento: estúdio de webcam para Windows, com ajuste de imagem, filtros, troca de fundo com ou sem tela verde e câmera virtual. Abrir o repositório."/></picture></a>
+<a href="https://github.com/yStaruck/orquestra"><picture><source media="(max-width: 600px)" srcset="assets/m/card-orquestra.svg"><img src="assets/card-orquestra.svg" alt="Orquestra — em desenvolvimento: orquestrador de agentes de código que roda tarefas em paralelo, cada uma em seu worktree Git. Rust, Tauri e React. Abrir a página do projeto."/></picture></a>
+<a href="https://github.com/yStaruck/crypto"><picture><source media="(max-width: 600px)" srcset="assets/m/card-crypto.svg"><img src="assets/card-crypto.svg" alt="Crypto — em desenvolvimento: plataforma de trading com IA que acompanha cerca de 390 criptomoedas ao vivo, em construção para operar capital real com risco controlado. Abrir a página do projeto."/></picture></a>
 <a href="https://github.com/yStaruck/kitsura-veil"><picture><source media="(max-width: 600px)" srcset="assets/m/card-kitsura-veil.svg"><img src="assets/card-kitsura-veil.svg" alt="Kitsura Veil — beta: mostra quem fala com o seu PC, o que está exposto e protege a conexão com VPN WireGuard. Gratuito. Abrir o repositório."/></picture></a>
 <a href="https://www.linkedin.com/in/germano-staruck-0274a4333/"><picture><source media="(max-width: 600px)" srcset="assets/m/card-sob-medida.svg"><img src="assets/card-sob-medida.svg" alt="Projetos sob medida: apps desktop, SaaS, automações e agentes de IA. Conversar no LinkedIn."/></picture></a>
 
 <picture><source media="(max-width: 600px)" srcset="assets/m/label-trajetoria.svg"><img src="assets/label-trajetoria.svg" width="100%" alt="Trajetória e stack"/></picture>
 
-<picture><source media="(max-width: 600px)" srcset="assets/m/journey.svg"><img src="assets/journey.svg" alt="Trajetória: hoje, desenvolvedor e operador do Columba; desde 2024, IA aplicada e engenharia de prompt; antes, CollaborAI (BU da SevenTi); início no NOC da SevenTi, redes e infraestrutura."/></picture>
-<picture><source media="(max-width: 600px)" srcset="assets/m/stack.svg"><img src="assets/stack.svg" alt="Stack: Rust, C#/.NET, PowerShell, Tauri; TypeScript, Next.js, React, three.js; Supabase, PostgreSQL, Vercel; LLMs, agentes, n8n, Docker, AWS; redes, monitoramento, Linux, CI."/></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/m/journey.svg"><img src="assets/journey.svg" width="100%" alt="Trajetória em forma de estrada: início no NOC da SevenTi; CollaborAI, unidade de negócio da SevenTi; IA aplicada desde 2024; hackathons de IA vencidos; cursos de nuvem e IA; Archibuilder em outubro de 2026; Kitsura Guard, Kitsura Veil, Orquestra, Crypto e Vozen em dezembro de 2026; hoje, Columba em produção e Cam-men em desenvolvimento."/></picture>
+
+</div>
+
+<details>
+<summary><b>Infraestrutura: onde comecei</b></summary>
+
+Comecei no NOC da SevenTi, com redes, infraestrutura e monitoramento. Essa base aparece hoje na VPN do Kitsura Veil e nos instaladores que sabem desfazer o que fizeram.
+
+</details>
+
+<details>
+<summary><b>IA aplicada: desde 2024</b></summary>
+
+Passei pela CollaborAI, venci hackathons de IA e trabalho com engenharia de prompt e agentes. Nos meus projetos, o modelo ajuda e o teste decide.
+
+</details>
+
+<details>
+<summary><b>Produtos: do protótipo ao uso</b></summary>
+
+Hoje desenvolvo e opero o [Columba](https://columba.com.br) e construo o [Archibuilder](https://archibuilder.vercel.app), o [Kitsura Guard](https://github.com/yStaruck/kitsura-guard), o [Kitsura Veil](https://github.com/yStaruck/kitsura-veil), o [Orquestra](https://github.com/yStaruck/orquestra), o [Crypto](https://github.com/yStaruck/crypto), o [Vozen](https://github.com/yStaruck/vozen) e o [Cam-men](https://github.com/yStaruck/cam-men).
+
+</details>
+
+<div align="center">
+
+<picture><source media="(max-width: 600px)" srcset="assets/m/stack.svg"><img src="assets/stack.svg" width="100%" alt="Stack: sistemas com Rust, C#/.NET, PowerShell e Tauri; web com TypeScript, Next.js, React e three.js; dados e nuvem com PostgreSQL, Supabase, SQLite, Vercel e AWS; IA com LLMs, agentes, modelos locais e n8n; áudio e vídeo com WASAPI, DSP e câmera virtual; infraestrutura com redes, WireGuard, Linux, Docker e CI."/></picture>
 
 <picture><source media="(max-width: 600px)" srcset="assets/m/label-engenharia.svg"><img src="assets/label-engenharia.svg" width="100%" alt="Engenharia na prática"/></picture>
 
@@ -38,9 +65,10 @@
 <a href="https://archibuilder.vercel.app"><picture><source media="(max-width: 600px)" srcset="assets/m/dentro-archibuilder.svg"><img src="assets/dentro-archibuilder.svg" width="100%" alt="Archibuilder. Problema: Quem vende projeto precisa mostrar o resultado antes de fechar. Decisão técnica: O domínio 3D é TypeScript puro, sem React nem three.js: quantitativos e plano de corte saem da mesma geometria que aparece na tela."/></picture></a>
 <a href="https://github.com/yStaruck/kitsura-guard"><picture><source media="(max-width: 600px)" srcset="assets/m/dentro-kitsura-guard.svg"><img src="assets/dentro-kitsura-guard.svg" width="100%" alt="Kitsura Guard. Problema: Limpadores apagam primeiro e explicam depois. Decisão técnica: Toda ação tem duas fases: analisar e revisar, depois aplicar. Arquivos vão para a Lixeira e ameaças para a quarentena."/></picture></a>
 <a href="https://github.com/yStaruck/kitsura-veil"><picture><source media="(max-width: 600px)" srcset="assets/m/dentro-kitsura-veil.svg"><img src="assets/dentro-kitsura-veil.svg" width="100%" alt="Kitsura Veil. Problema: Pouca gente sabe quem fala com o próprio PC. Decisão técnica: Se a VPN cai, a internet fecha em vez de expor a conexão. O aplicativo roda sem administrador; só uma ponte pequena é elevada."/></picture></a>
-<a href="https://github.com/yStaruck/orquestra-vitrine"><picture><source media="(max-width: 600px)" srcset="assets/m/dentro-orquestra.svg"><img src="assets/dentro-orquestra.svg" width="100%" alt="Orquestra. Problema: Vários agentes no mesmo código se atropelam. Decisão técnica: Cada tarefa ganha a própria worktree Git e nada entra na branch principal sem decisão humana."/></picture></a>
-<a href="https://github.com/yStaruck/crypto-vitrine"><picture><source media="(max-width: 600px)" srcset="assets/m/dentro-crypto.svg"><img src="assets/dentro-crypto.svg" width="100%" alt="Crypto. Problema: Quase todo robô de trading mostra só o resultado bom. Decisão técnica: Cada estratégia enfrenta taxas, dados que nunca viu e o acaso. Só opera capital real a que passar em todos os critérios."/></picture></a>
+<a href="https://github.com/yStaruck/orquestra"><picture><source media="(max-width: 600px)" srcset="assets/m/dentro-orquestra.svg"><img src="assets/dentro-orquestra.svg" width="100%" alt="Orquestra. Problema: Vários agentes no mesmo código se atropelam. Decisão técnica: Cada tarefa ganha a própria worktree Git e nada entra na branch principal sem decisão humana."/></picture></a>
+<a href="https://github.com/yStaruck/crypto"><picture><source media="(max-width: 600px)" srcset="assets/m/dentro-crypto.svg"><img src="assets/dentro-crypto.svg" width="100%" alt="Crypto. Problema: Quase todo robô de trading mostra só o resultado bom. Decisão técnica: Cada estratégia enfrenta taxas, dados que nunca viu e o acaso. Só opera capital real a que passar em todos os critérios."/></picture></a>
 <a href="https://github.com/yStaruck/vozen"><picture><source media="(max-width: 600px)" srcset="assets/m/dentro-vozen.svg"><img src="assets/dentro-vozen.svg" width="100%" alt="Vozen. Problema: Voz ruim em jogos e reuniões. Decisão técnica: Motor de áudio em Rust, leve, feito para rodar ao vivo ao lado do jogo."/></picture></a>
+<a href="https://github.com/yStaruck/cam-men"><picture><source media="(max-width: 600px)" srcset="assets/m/dentro-cam-men.svg"><img src="assets/dentro-cam-men.svg" width="100%" alt="Cam-men. Problema: Câmera boa em reunião depende de vários programas e de enviar a sua imagem. Decisão técnica: O recorte do fundo roda no próprio PC, com um modelo local. Nada da câmera sai pela internet."/></picture></a>
 <a href="https://columba.com.br"><picture><source media="(max-width: 600px)" srcset="assets/m/dentro-columba.svg"><img src="assets/dentro-columba.svg" width="100%" alt="Columba. Problema: Atendimento no WhatsApp que não escala. Decisão técnica: Fluxos visuais com IA, em produção, com quem desenvolve também operando."/></picture></a>
 
 </details>
@@ -57,7 +85,7 @@
 <div align="center">
 
 <picture><source media="(max-width: 600px)" srcset="assets/m/label-atividade.svg"><img src="assets/label-atividade.svg" width="100%" alt="Atividade no GitHub"/></picture>
-<picture><source media="(max-width: 600px)" srcset="assets/m/atividade.svg"><img src="assets/atividade.svg" width="100%" alt="Atividade no GitHub: 983 contribuições. Commits 794 (82%), Pull requests 168 (17%), Issues 8 (<1%), Revisões de código 0 (0%). 20 estrelas, 161 PRs mesclados, 20 dias ativos, 13 repositórios. Contribuições em 12 meses, até 22/12/2026. Inclui privados."/></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/m/atividade.svg"><img src="assets/atividade.svg" width="100%" alt="Atividade no GitHub: 1.077 contribuições. Commits 867 (82%), Pull requests 187 (18%), Issues 8 (<1%), Revisões de código 0 (0%). 23 estrelas, 179 PRs mesclados, 21 dias ativos, 15 repositórios. Contribuições em 12 meses, até 23/12/2026. Inclui privados."/></picture>
 
 </div>
 
@@ -89,23 +117,50 @@
 <picture><source media="(max-width: 600px)" srcset="assets/en/m/header.svg"><img src="assets/en/header.svg" width="100%" alt="Germano Staruck — Product Engineer · Forward Deployed Engineer · AI & Automation · Developer and operator of Columba · Porto Alegre, Brazil · Open to projects"/></picture>
 
 <picture><source media="(max-width: 600px)" srcset="assets/en/m/label-impacto.svg"><img src="assets/en/label-impacto.svg" width="100%" alt="Impact"/></picture>
-<picture><source media="(max-width: 600px)" srcset="assets/en/m/stats.svg"><img src="assets/en/stats.svg" width="100%" alt="4 live products, 2 in production and 2 in beta · 1,400+ automated tests · Lighthouse 97 · in the AI market since 2024"/></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/en/m/stats.svg"><img src="assets/en/stats.svg" width="100%" alt="4 live products, 2 in production and 2 in beta · 1,700+ automated tests · Lighthouse 97 · in the AI market since 2024"/></picture>
 
 <picture><source media="(max-width: 600px)" srcset="assets/en/m/label-projetos.svg"><img src="assets/en/label-projetos.svg" width="100%" alt="Projects"/></picture>
 
 <a href="https://columba.com.br"><picture><source media="(max-width: 600px)" srcset="assets/en/m/card-columba.svg"><img src="assets/en/card-columba.svg" alt="Columba — in production: WhatsApp customer-service automation with visual flows and AI. I build and run the platform. Open the site."/></picture></a>
 <a href="https://archibuilder.vercel.app"><picture><source media="(max-width: 600px)" srcset="assets/en/m/card-archibuilder.svg"><img src="assets/en/card-archibuilder.svg" alt="Archibuilder — live: white-label 3D platform, from land plot to proposal, under the seller’s own brand. Open the site."/></picture></a>
 <a href="https://github.com/yStaruck/kitsura-guard"><picture><source media="(max-width: 600px)" srcset="assets/en/m/card-kitsura-guard.svg"><img src="assets/en/card-kitsura-guard.svg" alt="Kitsura Guard — beta: Windows security, cleanup and optimization, reviewed first and restorable later. Free. Open the repository."/></picture></a>
-<a href="https://github.com/yStaruck/vozen"><picture><source media="(max-width: 600px)" srcset="assets/en/m/card-vozen.svg"><img src="assets/en/card-vozen.svg" alt="Vozen — in development: a live voice engine for games and meetings, in Rust. Handles gain and peaks today; noise suppression and EQ come next. Open the repository."/></picture></a>
-<a href="https://github.com/yStaruck/orquestra-vitrine"><picture><source media="(max-width: 600px)" srcset="assets/en/m/card-orquestra.svg"><img src="assets/en/card-orquestra.svg" alt="Orquestra — in development: an orchestrator for coding agents that runs tasks in parallel, each in its own Git worktree. Rust, Tauri and React. Open the project page."/></picture></a>
-<a href="https://github.com/yStaruck/crypto-vitrine"><picture><source media="(max-width: 600px)" srcset="assets/en/m/card-crypto.svg"><img src="assets/en/card-crypto.svg" alt="Crypto — in development: an AI trading platform tracking about 390 cryptocurrencies live, being built to trade real capital with controlled risk. Open the project page."/></picture></a>
+<a href="https://github.com/yStaruck/vozen"><picture><source media="(max-width: 600px)" srcset="assets/en/m/card-vozen.svg"><img src="assets/en/card-vozen.svg" alt="Vozen — in development: live voice studio for games and meetings, in Rust, with noise reduction, focus on your voice and effects. Open the repository."/></picture></a>
+<a href="https://github.com/yStaruck/cam-men"><picture><source media="(max-width: 600px)" srcset="assets/en/m/card-cam-men.svg"><img src="assets/en/card-cam-men.svg" alt="Cam-men — in development: webcam studio for Windows, with image controls, filters, background replacement with or without a green screen, and a virtual camera. Open the repository."/></picture></a>
+<a href="https://github.com/yStaruck/orquestra"><picture><source media="(max-width: 600px)" srcset="assets/en/m/card-orquestra.svg"><img src="assets/en/card-orquestra.svg" alt="Orquestra — in development: an orchestrator for coding agents that runs tasks in parallel, each in its own Git worktree. Rust, Tauri and React. Open the project page."/></picture></a>
+<a href="https://github.com/yStaruck/crypto"><picture><source media="(max-width: 600px)" srcset="assets/en/m/card-crypto.svg"><img src="assets/en/card-crypto.svg" alt="Crypto — in development: an AI trading platform tracking about 390 cryptocurrencies live, being built to trade real capital with controlled risk. Open the project page."/></picture></a>
 <a href="https://github.com/yStaruck/kitsura-veil"><picture><source media="(max-width: 600px)" srcset="assets/en/m/card-kitsura-veil.svg"><img src="assets/en/card-kitsura-veil.svg" alt="Kitsura Veil — beta: shows who talks to your PC and what is exposed, and protects your connection with a WireGuard VPN. Free. Open the repository."/></picture></a>
 <a href="https://www.linkedin.com/in/germano-staruck-0274a4333/"><picture><source media="(max-width: 600px)" srcset="assets/en/m/card-sob-medida.svg"><img src="assets/en/card-sob-medida.svg" alt="Custom projects: desktop apps, SaaS, automations and AI agents. Talk on LinkedIn."/></picture></a>
 
 <picture><source media="(max-width: 600px)" srcset="assets/en/m/label-trajetoria.svg"><img src="assets/en/label-trajetoria.svg" width="100%" alt="Journey and stack"/></picture>
 
-<picture><source media="(max-width: 600px)" srcset="assets/en/m/journey.svg"><img src="assets/en/journey.svg" alt="Journey: now, developer and operator of Columba; since 2024, applied AI and prompt engineering; before, CollaborAI (a SevenTi business unit); started at the SevenTi NOC, networks and infrastructure."/></picture>
-<picture><source media="(max-width: 600px)" srcset="assets/en/m/stack.svg"><img src="assets/en/stack.svg" alt="Stack: Rust, C#/.NET, PowerShell, Tauri; TypeScript, Next.js, React, three.js; Supabase, PostgreSQL, Vercel; LLMs, agents, n8n, Docker, AWS; networking, monitoring, Linux, CI."/></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/en/m/journey.svg"><img src="assets/en/journey.svg" width="100%" alt="Journey drawn as a road: start at the SevenTi NOC; CollaborAI, a SevenTi business unit; applied AI since 2024; AI hackathons won; cloud and AI courses; Archibuilder in October 2026; Kitsura Guard, Kitsura Veil, Orquestra, Crypto and Vozen in December 2026; today, Columba in production and Cam-men in development."/></picture>
+
+</div>
+
+<details>
+<summary><b>Infrastructure: where I started</b></summary>
+
+I started at the SevenTi NOC, with networks, infrastructure and monitoring. That base shows today in Kitsura Veil’s VPN and in installers that can undo what they did.
+
+</details>
+
+<details>
+<summary><b>Applied AI: since 2024</b></summary>
+
+I went through CollaborAI, won AI hackathons and work with prompt engineering and agents. In my projects, the model helps and the test decides.
+
+</details>
+
+<details>
+<summary><b>Products: from prototype to daily use</b></summary>
+
+Today I build and run [Columba](https://columba.com.br) and build [Archibuilder](https://archibuilder.vercel.app), [Kitsura Guard](https://github.com/yStaruck/kitsura-guard), [Kitsura Veil](https://github.com/yStaruck/kitsura-veil), [Orquestra](https://github.com/yStaruck/orquestra), [Crypto](https://github.com/yStaruck/crypto), [Vozen](https://github.com/yStaruck/vozen) and [Cam-men](https://github.com/yStaruck/cam-men).
+
+</details>
+
+<div align="center">
+
+<picture><source media="(max-width: 600px)" srcset="assets/en/m/stack.svg"><img src="assets/en/stack.svg" width="100%" alt="Stack: systems with Rust, C#/.NET, PowerShell and Tauri; web with TypeScript, Next.js, React and three.js; data and cloud with PostgreSQL, Supabase, SQLite, Vercel and AWS; AI with LLMs, agents, local models and n8n; audio and video with WASAPI, DSP and virtual camera; infrastructure with networks, WireGuard, Linux, Docker and CI."/></picture>
 
 <picture><source media="(max-width: 600px)" srcset="assets/en/m/label-engenharia.svg"><img src="assets/en/label-engenharia.svg" width="100%" alt="Engineering in practice"/></picture>
 
@@ -124,9 +179,10 @@
 <a href="https://archibuilder.vercel.app"><picture><source media="(max-width: 600px)" srcset="assets/en/m/dentro-archibuilder.svg"><img src="assets/en/dentro-archibuilder.svg" width="100%" alt="Archibuilder. Problem: People who sell projects need to show the result before closing. Technical decision: The 3D domain is pure TypeScript, with no React or three.js: quantities and cut plans come from the same geometry shown on screen."/></picture></a>
 <a href="https://github.com/yStaruck/kitsura-guard"><picture><source media="(max-width: 600px)" srcset="assets/en/m/dentro-kitsura-guard.svg"><img src="assets/en/dentro-kitsura-guard.svg" width="100%" alt="Kitsura Guard. Problem: Cleaners delete first and explain later. Technical decision: Every action has two phases: analyze and review, then apply. Files go to the Recycle Bin and threats to quarantine."/></picture></a>
 <a href="https://github.com/yStaruck/kitsura-veil"><picture><source media="(max-width: 600px)" srcset="assets/en/m/dentro-kitsura-veil.svg"><img src="assets/en/dentro-kitsura-veil.svg" width="100%" alt="Kitsura Veil. Problem: Few people know who talks to their own PC. Technical decision: If the VPN drops, the internet closes instead of exposing the connection. The app runs without admin rights; only a small bridge is elevated."/></picture></a>
-<a href="https://github.com/yStaruck/orquestra-vitrine"><picture><source media="(max-width: 600px)" srcset="assets/en/m/dentro-orquestra.svg"><img src="assets/en/dentro-orquestra.svg" width="100%" alt="Orquestra. Problem: Several agents in the same code get in each other’s way. Technical decision: Each task gets its own Git worktree and nothing reaches the main branch without a human decision."/></picture></a>
-<a href="https://github.com/yStaruck/crypto-vitrine"><picture><source media="(max-width: 600px)" srcset="assets/en/m/dentro-crypto.svg"><img src="assets/en/dentro-crypto.svg" width="100%" alt="Crypto. Problem: Almost every trading bot shows only the good results. Technical decision: Each strategy faces fees, data it has never seen and pure chance. Only one that passes every check gets to trade real capital."/></picture></a>
+<a href="https://github.com/yStaruck/orquestra"><picture><source media="(max-width: 600px)" srcset="assets/en/m/dentro-orquestra.svg"><img src="assets/en/dentro-orquestra.svg" width="100%" alt="Orquestra. Problem: Several agents in the same code get in each other’s way. Technical decision: Each task gets its own Git worktree and nothing reaches the main branch without a human decision."/></picture></a>
+<a href="https://github.com/yStaruck/crypto"><picture><source media="(max-width: 600px)" srcset="assets/en/m/dentro-crypto.svg"><img src="assets/en/dentro-crypto.svg" width="100%" alt="Crypto. Problem: Almost every trading bot shows only the good results. Technical decision: Each strategy faces fees, data it has never seen and pure chance. Only one that passes every check gets to trade real capital."/></picture></a>
 <a href="https://github.com/yStaruck/vozen"><picture><source media="(max-width: 600px)" srcset="assets/en/m/dentro-vozen.svg"><img src="assets/en/dentro-vozen.svg" width="100%" alt="Vozen. Problem: Poor voice quality in games and meetings. Technical decision: A lightweight Rust audio engine, built to run live next to the game."/></picture></a>
+<a href="https://github.com/yStaruck/cam-men"><picture><source media="(max-width: 600px)" srcset="assets/en/m/dentro-cam-men.svg"><img src="assets/en/dentro-cam-men.svg" width="100%" alt="Cam-men. Problem: Looking good in meetings takes several apps and sending your image away. Technical decision: Background removal runs on the PC itself, with a local model. Nothing from the camera leaves over the internet."/></picture></a>
 <a href="https://columba.com.br"><picture><source media="(max-width: 600px)" srcset="assets/en/m/dentro-columba.svg"><img src="assets/en/dentro-columba.svg" width="100%" alt="Columba. Problem: WhatsApp customer service that doesn’t scale. Technical decision: Visual flows with AI, in production, run by the person who builds them."/></picture></a>
 
 </details>
@@ -143,7 +199,7 @@
 <div align="center">
 
 <picture><source media="(max-width: 600px)" srcset="assets/en/m/label-atividade.svg"><img src="assets/en/label-atividade.svg" width="100%" alt="GitHub activity"/></picture>
-<picture><source media="(max-width: 600px)" srcset="assets/en/m/atividade.svg"><img src="assets/en/atividade.svg" width="100%" alt="GitHub activity: 983 contributions. Commits 794 (82%), Pull requests 168 (17%), Issues 8 (<1%), Code reviews 0 (0%). 20 stars, 161 merged PRs, 20 active days, 13 repositories. Contributions in 12 months, to Dec 22, 2026. Includes private."/></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/en/m/atividade.svg"><img src="assets/en/atividade.svg" width="100%" alt="GitHub activity: 1,077 contributions. Commits 867 (82%), Pull requests 187 (18%), Issues 8 (<1%), Code reviews 0 (0%). 23 stars, 179 merged PRs, 21 active days, 15 repositories. Contributions in 12 months, to Dec 23, 2026. Includes private."/></picture>
 
 </div>
 
