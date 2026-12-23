@@ -14,6 +14,7 @@ FONTS = {'i4': 'Inter-400.ttf', 'i5': 'Inter-500.ttf', 'i6': 'Inter-600.ttf', 'i
 FALLBACK = {'i': "Inter,'Segoe UI',system-ui,sans-serif", 'm': "'JetBrains Mono',Consolas,monospace"}
 
 BG, LN, FG, MU, SUB = '#0A0A0A', '#1F1F1F', '#EDEDED', '#8B8B8B', '#A8A8A8'
+MW = 320   # o GitHub mostra o perfil com ~308 px num celular de 390: a arte de m/ nasce nessa largura
 OK, DEV, OFF = '#3FB950', '#E3B341', '#6E6E6E'
 A1, A2 = '#7C9CFF', '#C084FC'   # cor dos cargos: azul elétrico -> violeta
 
@@ -57,16 +58,13 @@ class Svg:
                 '.draw{stroke-dasharray:1;animation:dr 1.4s cubic-bezier(.4,0,.2,1) both}@keyframes dr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}'
                 '.rise{animation:rs .9s cubic-bezier(.2,.7,.2,1) both}@keyframes rs{from{transform:translateY(40px)}to{transform:none}}'
                 '.blink{animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}'
-                '@media (prefers-reduced-motion:reduce){*{animation:none!important}}')
+                '@media (prefers-reduced-motion:reduce){*{animation:none!important}}'
+                # letra animada vira bitmap em alguns celulares e perde nitidez: abaixo de 360 px nada anima no texto
+                '@media (max-width:360px){.in,.rise,.grow,.draw{animation:none!important}}')
         return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{self.w}" height="{self.h}" '
                 f'viewBox="0 0 {self.w} {self.h}" role="img" aria-label="{esc(self.title)}">'
                 f'<title>{esc(self.title)}</title><style>{faces}{base}{"".join(self.css)}</style>'
                 f'<defs>{"".join(self.defs)}</defs>{inner}</svg>')
-
-    def mini(self, maxw):
-        """Troca .full por .mini quando a imagem é exibida com até maxw px (celular)."""
-        self.css.append('.mini{display:none}'
-                        f'@media (max-width:{maxw}px){{.full{{display:none}}.mini{{display:inline}}}}')
 
     def save(self, name, inner):
         p = DST / name
@@ -134,6 +132,11 @@ ICONS = {
     'candle': 'M6 4v3M6 15v5M4 7h4v8H4zM12 3v4M12 13v3M10 7h4v6h-4zM18 6v3M18 17v4M16 9h4v8h-4z',
     'pin': 'M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
     'trophy': 'M8 4h8v5a4 4 0 0 1-8 0zM8 6H4.5v1.5A3 3 0 0 0 8 10.5M16 6h3.5v1.5a3 3 0 0 1-3.5 3M12 13v4M8.5 20.5h7M10 17h4',
+    'janela': 'M3.5 4.5h17v15h-17zM3.5 9h17M6.5 6.8h.01M9 6.8h.01',
+    'rede': 'M12 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM5 17a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM19 17a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM12 7v5M5 17v-2.5a2.5 2.5 0 0 1 2.5-2.5h9a2.5 2.5 0 0 1 2.5 2.5V17',
+    'camadas': 'M12 3l9 4.8-9 4.8-9-4.8zM3 12.2l9 4.8 9-4.8M3 16.4l9 4.8 9-4.8',
+    'nuvem': 'M7 18.5a4.3 4.3 0 0 1-.6-8.5 5.8 5.8 0 0 1 11.2-.6A4.6 4.6 0 0 1 17.4 18.5z',
+    'ciclo': 'M20 11a8 8 0 0 0-14.3-4L3.5 9.5M3.5 4.5v5h5M4 13a8 8 0 0 0 14.3 4l2.2-2.5M20.5 19.5v-5h-5',
     'spark': 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z',
 }
 
@@ -182,20 +185,19 @@ def pills_row(s, out, pills, x0, y0, maxw, fs=12.5):
     return y + ph
 
 def header_m(L):
-    """Cabeçalho do celular: desenhado em 390 de largura, letras no tamanho real, brilho parado."""
-    W = 390
-    roles = L['roles_m']
-    fs = round(min(fit(r, 'm4', 16.5, W - 52) for r in roles), 1)
-    ns = round(fit('Germano Staruck', 'i7', 46, W - 40), 1)
+    """Cabeçalho do celular: desenhado na largura MW, cargos fixos em letra cheia, sem recorte nem animação."""
+    W = MW
+    ns = round(fit('Germano Staruck', 'i7', 46, W - 36), 1)
     s = Svg(W, 0, L['header_title'])
     out = []
-    p = (s.t(22, 40, '→', 'm4', 12.5, OK) + s.t(39, 40, '~/germano-staruck', 'm4', 12.5, MU)
-         + s.t(39 + tw('~/germano-staruck ', 'm4', 12.5), 40, 'git:(main)', 'm4', 12.5, '#555'))
-    out.append(f'<g class="in">{p}</g>')
-    out.append(f'<g class="in"{delay(s, .15)}>' + s.t(20, 96, 'Germano Staruck', 'i7', ns, FG, ls=-1.6) + '</g>')
-    typing_roles(s, out, roles, 22, 134, fs)
-    bottom = pills_row(s, out, L.get('pills_m', L['pills']), 22, 160, W - 44, 13)
-    H = bottom + 22
+    p = (s.t(20, 36, '→', 'm5', 13, OK) + s.t(37, 36, '~/germano-staruck', 'm5', 13, SUB)
+         + s.t(37 + tw('~/germano-staruck ', 'm5', 13), 36, 'git:(main)', 'm5', 13, '#777'))
+    out.append(p + s.t(19, 86, 'Germano Staruck', 'i7', ns, FG, ls=-1.2))
+    for i, (txt, col) in enumerate(zip(L['roles_m'], ('#A9BEFF', '#D3A6FF'))):
+        out.append(s.t(20, 122 + i * 28, txt, 'i6', 21, col, ls=-.2))
+    out.append(s.t(20, 177, L['sub_m'], 'i5', round(fit(L['sub_m'], 'i5', 14.5, W - 40), 1), '#C8C8C8'))
+    bottom = pills_row(s, out, L.get('pills_m', L['pills']), 20, 197, W - 40, 13)
+    H = bottom + 20
     s.h = H
     s.defs += [
         f'<clipPath id="cl"><rect width="{W}" height="{H}" rx="16"/></clipPath>',
@@ -203,7 +205,6 @@ def header_m(L):
         '<linearGradient id="fd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/></linearGradient>',
         f'<mask id="mk"><rect width="{W}" height="{H}" fill="url(#fd)"/></mask>',
         f'<radialGradient id="gl" cx=".5" cy="0" r=".6"><stop offset="0" stop-color="{A1}" stop-opacity=".30"/><stop offset=".55" stop-color="{A2}" stop-opacity=".07"/><stop offset="1" stop-color="{A1}" stop-opacity="0"/></radialGradient>',
-        f'<linearGradient id="rg" gradientUnits="userSpaceOnUse" x1="22" y1="0" x2="{W - 30}" y2="0"><stop offset="0" stop-color="{A1}"/><stop offset="1" stop-color="{A2}"/></linearGradient>',
     ]
     bg = (f'<g clip-path="url(#cl)"><rect width="{W}" height="{H}" fill="{BG}"/>'
           f'<rect width="{W}" height="{H}" fill="url(#gr)" mask="url(#mk)"/>'
@@ -240,8 +241,8 @@ def header(L):
 
 # ---------------------------------------------------------------- rótulo de seção
 def label(name, txt, mobile=False):
-    """Rótulo de seção. No celular (m/) é desenhado em 390 de largura, sem escala."""
-    W, H, fs = (390, 40, 13) if mobile else (840, 40, 12.5)
+    """Rótulo de seção. No celular (m/) é desenhado na largura MW, sem escala."""
+    W, H, fs = (MW, 40, 13.5) if mobile else (840, 40, 12.5)
     fs = round(fit(txt, 'm4', fs, W - 40), 1)
     s = Svg(W, H, txt.replace('// ', ''))
     w = tw(txt, 'm4', fs)
@@ -254,24 +255,25 @@ def label(name, txt, mobile=False):
 # ---------------------------------------------------------------- métricas
 def stats(L, mobile=False):
     gap = 10
-    if mobile:   # 2×2, desenhado em 390
-        W, cols, ch = 390, 2, 92
+    if mobile:   # 2×2
+        W, cols, ch = MW, 2, 92
     else:
         W, cols, ch = 840, 4, 104
     rows = -(-len(L['stats']) // cols)
     H = rows * ch + (rows - 1) * gap
     s = Svg(W, H, L['stats_title'])
+    px = 14 if mobile else 18
     cw = (W - gap * (cols - 1)) / cols
     out = []
     for i, (n, l, _short) in enumerate(L['stats']):
         x, y = (i % cols) * (cw + gap), (i // cols) * (ch + gap)
         ny, ly, ns = (y + 46, y + 74, 32) if mobile else (y + 50, y + 82, 34)
-        lsz = round(fit(l, 'i4', 14 if mobile else 14.5, cw - 34), 1)
+        lsz = round(fit(l, 'i4', 14 if mobile else 14.5, cw - 28), 1)
         s.defs.append(f'<clipPath id="sc{i}"><rect x="{x + 16}" y="{y + 10}" width="{cw - 28}" height="{ns + 12}"/></clipPath>')
         out.append(f'<g transform="translate({x:.1f} {y})">{card_bg(s, int(cw), ch, 12, sweep=1.5 + i * .4)}</g>')
         out.append(f'<g clip-path="url(#sc{i})"><g class="rise" style="animation-delay:{.2 + i * .15:.2f}s">'
-                   + s.t(x + 18, ny, n, 'i6', ns, FG, ls=-1.2) + '</g></g>'
-                   + f'<g class="in"{delay(s, .35 + i * .15)}>' + s.t(x + 18, ly, l, 'i4', lsz, MU) + '</g>')
+                   + s.t(x + px, ny, n, 'i6', ns, FG, ls=-1.2) + '</g></g>'
+                   + f'<g class="in"{delay(s, .35 + i * .15)}>' + s.t(x + px, ly, l, 'i4', lsz, MU) + '</g>')
     s.save(('m/' if mobile else '') + 'stats.svg', ''.join(out))
 
 # ---------------------------------------------------------------- cartões de projeto
@@ -314,21 +316,29 @@ def card(name, title, ic, status, desc, chips, linked, idx, dashed=False):
         x += w + 7
     if linked:
         f.append(f'<g class="in"{delay(s, .8)}>' + s.t(W - 20, 167, linked, 'm4', 12.5, MU, anchor='end') + '</g>')
-    out.append(f'<g class="full">{"".join(f)}</g>')
-    # layout mini (celular): ícone, título e status grandes
-    ts = fit(title, 'i6', 44, W - 40)
-    m = [icon(ICONS[ic], 20, 20, '#E6E6E6' if not dashed else MU, 2.0, .2, 1.4),
-         f'<g class="in">' + s.t(20, 128, title, 'i6', ts, tcol, ls=-1) + '</g>']
-    lab = st_txt or linked.replace(' ↗', '')
-    if lab:
-        col = st_col if st_txt else MU
-        m.append(f'<g class="in"{delay(s, .2)}>' + (pulse_dot(30, 167, col, 7, live) if st_txt else '')
-                 + s.t(50 if st_txt else 20, 177, lab, 'm5', 28, col) + '</g>')
-    if linked:
-        m.append(s.t(W - 22, 66, '↗', 'i5', 34, MU, anchor='end'))
-    out.append(f'<g class="mini">{"".join(m)}</g>')
-    s.mini(320)
-    s.save(name, ''.join(out))
+    s.save(name, ''.join(out + f))
+
+def card_m(name, title, ic, status, desc, chips, linked, idx, dashed=False):
+    """Cartão do celular: mesma informação do computador, com o texto no tamanho real."""
+    st_txt, st_col, live = status
+    s = Svg(MW, 0, f'{title} — {st_txt}: {desc} Stack: {", ".join(chips)}')
+    d = (f'<rect x="18" y="18" width="36" height="36" rx="9" fill="#151515" stroke="#2A2A2A"/>' + icon(ICONS[ic], 24, 24, '#E6E6E6', 1.0, .2)
+         + s.t(66, 42.5, title, 'i6', 19, FG if not dashed else '#CFCFCF', ls=-.3))
+    if st_txt:
+        sw = tw(st_txt, 'm5', 13)
+        d += pulse_dot(MW - 18 - sw - 11, 38, st_col, 3.4, live) + s.t(MW - 18, 42.5, st_txt, 'm5', 13, st_col, anchor='end')
+    g, y = para(s, 18, 83, desc, 'i4', 15, MW - 36, '#C0C0C0'); d += g
+    y -= 7; x = 18
+    lw = tw(linked, 'm5', 13)
+    for c in chips:
+        w = tw(c, 'm5', 12.5) + 14
+        if x + w > MW - 18: x, y = 18, y + 34
+        d += (f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="27" rx="7" fill="#111" stroke="#2A2A2A"/>' + s.t(x + 7, y + 18, c, 'm5', 12.5, '#C6C6C6'))
+        x += w + 6
+    if x + lw > MW - 18: y += 34
+    d += s.t(MW - 18, y + 18, linked, 'm5', 13, SUB, anchor='end')
+    s.h = round(y + 27 + 17)
+    s.save('m/' + name, card_bg(s, MW, s.h, 14, sweep=idx * 1.1, dashed=dashed) + d)
 
 # ---------------------------------------------------------------- trajetória e stack
 def journey(L):
@@ -337,8 +347,8 @@ def journey(L):
     s = Svg(W, H, L['journey_title'] + '; '.join(f'{a} — {b}, {c}' for a, b, c, _ in items))
     s.defs.append(f'<linearGradient id="jl" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="180"><stop offset="0" stop-color="{OK}"/><stop offset=".35" stop-color="{A1}"/><stop offset="1" stop-color="#2A2A2A"/></linearGradient>')
     out = [card_bg(s, W, H, 14, sweep=2.0)]
-    f, m = [], []
-    for mode, (y0, step) in (('full', (42, 44)), ('mini', (40, 46))):
+    f = []
+    for mode, (y0, step) in (('full', (42, 44)),):
         g = [f'<path d="M30 {y0}V{y0 + step * 3}" stroke="url(#jl)" stroke-width="{1.3 if mode == "full" else 2.4}" pathLength="1" class="draw" style="animation-delay:.2s"/>']
         for i, (d, t, sub, short) in enumerate(items):
             y = y0 + i * step
@@ -352,27 +362,109 @@ def journey(L):
             else:
                 txt = s.t(52, y + 10, short, 'i5', 28, FG if i < 2 else SUB)
             g.append(f'<g class="in"{delay(s, .3 + i * .18)}>{node}{txt}</g>')
-        (f if mode == 'full' else m).extend(g)
-    out.append(f'<g class="full">{"".join(f)}</g><g class="mini">{"".join(m)}</g>')
-    s.mini(320)
-    s.save('journey.svg', ''.join(out))
+        f.extend(g)
+    s.save('journey.svg', ''.join(out + f))
+    # celular
+    s = Svg(MW, 236, s.title)
+    d = f'<path d="M26 40V{40 + 50 * 3}" stroke="url(#jl)" stroke-width="1.4"/>'
+    s.defs.append(f'<linearGradient id="jl" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="190"><stop offset="0" stop-color="{OK}"/><stop offset=".35" stop-color="{A1}"/><stop offset="1" stop-color="#333"/></linearGradient>')
+    for i, (q, t, sub, _short) in enumerate(items):
+        y = 40 + i * 50
+        col = OK if i == 0 else A1 if i == 1 else '#6A6A6A'
+        d += pulse_dot(26, y, col, 4.5) if i == 0 else f'<circle cx="26" cy="{y}" r="4.5" fill="{BG}" stroke="{col}" stroke-width="1.6"/>'
+        d += (s.t(44, y + 3, t, 'i6', 16, FG) + s.t(44, y + 23, sub, 'i4', 14, SUB) + s.t(MW - 18, y + 3, q, 'm5', 13, SUB, anchor='end'))
+    s.save('m/journey.svg', card_bg(s, MW, 236, 14, sweep=2.0) + d)
 
 def stack(L):
     W, H = 390, 216
     rows = L['stack']
     s = Svg(W, H, L['stack_title'] + '; '.join(f'{a}: {b}' for a, b, _ in rows))
     out = [card_bg(s, W, H, 14, sweep=3.0)]
-    f, m = [], []
-    for i, (k, v, short) in enumerate(rows):
+    f = []
+    for i, (k, v, _short) in enumerate(rows):
         y = 42 + i * 34
         sep = f'<rect x="20" y="{y + 13}" width="{W - 40}" height="1" fill="#181818"/>' if i < len(rows) - 1 else ''
         f.append(f'<g class="in"{delay(s, .3 + i * .12)}>' + s.t(20, y + 1, k, 'm4', 12.5, MU)
                  + s.t(100, y + 1, v, 'i4', 14.5, '#D0D0D0') + sep + '</g>')
-        ym = 46 + i * 38
-        m.append(f'<g class="in"{delay(s, .2 + i * .1)}>' + s.t(20, ym, short, 'i5', fit(short, 'i5', 27, W - 40), '#D8D8D8') + '</g>')
-    out.append(f'<g class="full">{"".join(f)}</g><g class="mini">{"".join(m)}</g>')
-    s.mini(320)
-    s.save('stack.svg', ''.join(out))
+    s.save('stack.svg', ''.join(out + f))
+    # celular: rótulo em cima, ferramentas embaixo
+    s = Svg(MW, 22 + 52 * len(rows), s.title)
+    d = ''
+    for i, (k, v, _short) in enumerate(rows):
+        y = 34 + i * 52
+        d += s.t(18, y, k, 'm5', 13, '#A9BEFF') + s.t(18, y + 21, v, 'i4', round(fit(v, 'i4', 15, MW - 36), 1), '#D8D8D8')
+        if i < len(rows) - 1: d += f'<rect x="18" y="{y + 33}" width="{MW - 36}" height="1" fill="#1E1E1E"/>'
+    s.save('m/stack.svg', card_bg(s, MW, s.h, 14, sweep=3.0) + d)
+
+# ---------------------------------------------------------------- painéis de texto
+def para(s, x, y, txt, k, size, maxw, fill, lh=1.5):
+    """Parágrafo quebrado na largura; devolve o desenho e o y da linha seguinte."""
+    lh = round(size * lh, 1)
+    ls = wrap(txt, k, size, maxw)
+    return ''.join(s.t(x, y + i * lh, l, k, size, fill) for i, l in enumerate(ls)), y + len(ls) * lh
+
+def painel(name, title, items, mobile=False, sweep=0.0):
+    """Um painel só, dividido por fios: cada célula tem ícone, título, texto (ou lista) e onde foi aplicado."""
+    W, cols = (MW, 1) if mobile else (840, 2)
+    cw, pad = W / cols, 18 if mobile else 24
+    hs, bs, ts = (17, 15, 13) if mobile else (16, 14.5, 12.5)
+    s = Svg(W, 0, title)
+    cel = []
+    for ic, head, body, tag in items:
+        d = icon(ICONS[ic], pad, 21, A1, .85, .2) + s.t(pad + 32, 37, head, 'i6', hs, FG, ls=-.2)
+        y = 37 + hs + 13
+        for item in ([body] if isinstance(body, str) else body):
+            if isinstance(body, str):
+                g, y = para(s, pad, y, item, 'i4', bs, cw - 2 * pad, '#B8B8B8')
+            else:
+                g, y2 = para(s, pad + 15, y, item, 'i4', bs, cw - 2 * pad - 15, '#B8B8B8', 1.4)
+                g += f'<circle cx="{pad + 4}" cy="{y - bs * .34:.1f}" r="2" fill="{A2}"/>'
+                y = y2 + 5
+            d += g
+        if tag:
+            d += s.t(pad, y + 5, tag, 'm5', ts, '#8FA6E8'); y += 5 + ts
+        cel.append((d, y + 8))
+    y, out = 0, []
+    n = -(-len(cel) // cols)
+    for li in range(n):
+        row = cel[li * cols:(li + 1) * cols]
+        h = round(max(c[1] for c in row))
+        if li:
+            out.append(f'<rect x="{pad}" y="{y}" width="{W - 2 * pad}" height="1" fill="#1E1E1E"/>')
+        if len(row) > 1:
+            out.append(f'<rect x="{cw:.0f}" y="{y + 20}" width="1" height="{h - 40}" fill="#1E1E1E"/>')
+        for c, (d, _h) in enumerate(row):
+            out.append(f'<g transform="translate({c * cw:.0f} {y})"><g class="in"{delay(s, .1 + li * .1 + c * .05)}>{d}</g></g>')
+        y += h
+    s.h = y
+    s.save(('m/' if mobile else '') + name, card_bg(s, W, y, 14, sweep=sweep) + ''.join(out))
+
+def por_dentro(name, title, ic, heads, prob, dec, idx, mobile=False):
+    """Projeto por dentro: três colunas no computador, empilhado no celular."""
+    W = MW if mobile else 840
+    s = Svg(W, 0, f'{title}. {heads[0]}: {prob}. {heads[1]}: {dec}.')
+    bs, ls = (15, 13) if mobile else (14.5, 12)
+    if mobile:
+        d = (icon(ICONS[ic], 20, 21, '#E6E6E6', .95, .2) + s.t(54, 39, title, 'i6', 19, FG, ls=-.3)
+             + s.t(W - 20, 39, '↗', 'i5', 17, SUB, anchor='end'))
+        d += s.t(20, 76, heads[0], 'm5', ls, '#A9BEFF')
+        g, y = para(s, 20, 99, prob, 'i4', bs, W - 40, '#D4D4D4'); d += g
+        d += f'<rect x="20" y="{y - 8:.0f}" width="{W - 40}" height="1" fill="#1E1E1E"/>' + s.t(20, y + 18, heads[1], 'm5', ls, '#D3A6FF')
+        g, y = para(s, 20, y + 41, dec, 'i4', bs, W - 40, '#B8B8B8'); d += g
+        H = round(y + 2)
+    else:
+        x1, x2 = 214, 474
+        g1, y1 = para(s, x1, 58, prob, 'i4', bs, x2 - x1 - 40, '#D4D4D4')
+        g2, y2 = para(s, x2, 58, dec, 'i4', bs, W - x2 - 28, '#B8B8B8')
+        H = max(round(max(y1, y2) + 4), 108)
+        c = H / 2
+        d = (f'<rect x="22" y="{c - 18:.0f}" width="36" height="36" rx="9" fill="#151515" stroke="#2A2A2A"/>' + icon(ICONS[ic], 28, round(c - 12), '#E6E6E6', 1.0, .2)
+             + s.t(70, c + 6, title, 'i6', 17, FG, ls=-.3)
+             + s.t(x1, 34, heads[0], 'm5', ls, '#A9BEFF') + s.t(x2, 34, heads[1], 'm5', ls, '#D3A6FF') + g1 + g2
+             + ''.join(f'<rect x="{x - 20}" y="22" width="1" height="{H - 44}" fill="#1E1E1E"/>' for x in (x1, x2))
+             + s.t(W - 18, 34, '↗', 'i5', 14, MU, anchor='end'))
+    s.h = H
+    s.save(('m/' if mobile else '') + name, card_bg(s, W, H, 14, sweep=idx * 1.1) + f'<g class="in">{d}</g>')
 
 # ---------------------------------------------------------------- botões de contato
 def button(name, txt, sub, primary, idx, linked=True):
@@ -390,7 +482,7 @@ def button(name, txt, sub, primary, idx, linked=True):
         f += s.t(W - 16, 31, arrow, 'i5', 15, col, anchor='end')
     s.save(name, f'<g class="in"{delay(s, .1 + idx * .1)}>{bg}{f}</g>')
     # celular (m/, botões dois por linha): só o nome, centrado, no tamanho real
-    Wm, Hm = 176, 46
+    Wm, Hm = 156, 44
     sm = Svg(Wm, Hm, f'{txt} {sub}'.strip())
     bgm = f'<rect x=".5" y=".5" width="{Wm - 1}" height="{Hm - 1}" rx="10" fill="{fill}" stroke="{stroke}"/>'
     ms = round(fit(txt, 'i6', 15, Wm - 22), 1)
@@ -421,11 +513,10 @@ T = {
     header_alt='Germano Staruck — Product Engineer · Forward Deployed Engineer · IA & Automação · Desenvolvedor e operador do Columba · Porto Alegre, RS · Disponível para projetos',
     roles=['Product Engineer · Forward Deployed Engineer · IA & Automação', 'Desenvolvedor & operador do Columba',
            'Rust · TypeScript · C# · Next.js', 'Agentes de IA, automações e SaaS', 'Vencedor de hackathons de IA'],
-    roles_m=['Product Engineer', 'Forward Deployed Engineer', 'IA & Automação', 'Dev & operador do Columba',
-             'Agentes de IA, automações e SaaS', 'Vencedor de hackathons de IA'],
+    roles_m=['Product Engineer', 'Forward Deployed Engineer'], sub_m='IA & Automação · dev e operador do Columba',
     pills=[('dot', 'Disponível para projetos'), ('pin', 'Porto Alegre, RS'),
            ('trophy', 'Hackathons de IA vencidos'), ('spark', 'IA desde 2024')],
-    pills_m=[('dot', 'Disponível'), ('pin', 'Porto Alegre, RS'), ('trophy', 'Hackathons de IA'), ('spark', 'IA desde 2024')],
+    pills_m=[('dot', 'Disponível'), ('pin', 'Porto Alegre, RS'), ('trophy', 'Hackathons'), ('spark', 'IA desde 2024')],
     labels=[('label-impacto.svg', '// impacto', '// impacto', 'Impacto'),
             ('label-projetos.svg', '// projetos', '// projetos', 'Projetos'),
             ('label-trajetoria.svg', '// trajetória & stack', '// trajetória & stack', 'Trajetória e stack'),
@@ -437,20 +528,20 @@ T = {
            ('97', 'Lighthouse performance', ''), ('2024', 'no mercado de IA', '')],
     words={'*agents': 'agentes', '*ai': 'ia', '*custom': 'Projetos sob medida'},
     cards=[
-        ('produção', 'Atendimento no WhatsApp com fluxos visuais e IA. Desenvolvo e opero a plataforma.', 'site ↗',
+        ('produção', 'Plataforma de atendimento no WhatsApp com IA e fluxos visuais. Desenvolvo e opero.', 'site ↗',
          'Columba — em produção: automação de atendimento no WhatsApp com fluxos visuais e IA. Desenvolvo e opero a plataforma. Abrir o site.'),
-        ('no ar', 'Micro-SaaS 3D white-label: modelagem no navegador e proposta com a marca do cliente.', 'site ↗',
-         'Archibuilder — no ar: micro-SaaS 3D white-label. Abrir o site.'),
-        ('beta', 'Segurança, limpeza e otimização do Windows. Mostra tudo antes de agir e é gratuito.', 'repo ↗',
-         'Kitsura Guard — beta: segurança, limpeza e otimização do Windows. Abrir o repositório.'),
-        ('em dev', 'Áudio de estúdio para o microfone: supressão de ruído, EQ, monitor ao vivo e soundpad.', 'repo ↗',
+        ('no ar', 'Do terreno à proposta em 3D, no navegador e com a marca de quem vende o projeto.', 'site ↗',
+         'Archibuilder — no ar: plataforma 3D white-label, do terreno à proposta, com a marca de quem vende o projeto. Abrir o site.'),
+        ('beta', 'Segurança, limpeza e otimização do Windows. Você revisa tudo antes e pode restaurar.', 'repo ↗',
+         'Kitsura Guard — beta: segurança, limpeza e otimização do Windows, com revisão antes e restauração depois. Gratuito. Abrir o repositório.'),
+        ('em dev', 'Voz limpa ao vivo em jogos e reuniões: redução de ruído, equalizador e monitor.', 'repo ↗',
          'Vozen — em desenvolvimento: áudio de estúdio para o microfone, em Rust. Abrir o repositório.'),
-        ('em dev', 'Orquestrador de agentes de código: tarefas em paralelo, cada uma em seu worktree Git.', 'repo ↗',
+        ('em dev', 'Estúdio onde agentes de código trabalham em paralelo e você decide o que entra.', 'repo ↗',
          'Orquestra — em desenvolvimento: orquestrador de agentes de código que roda tarefas em paralelo, cada uma em seu worktree Git. Rust, Tauri e React. Abrir a página do projeto.'),
-        ('em dev', 'Mesa de agentes para criptomoedas, com preços ao vivo e dinheiro fictício.', 'repo ↗',
-         'Crypto — em desenvolvimento: mesa de agentes que acompanha centenas de criptomoedas com preços ao vivo e dinheiro fictício. Abrir a página do projeto.'),
-        ('beta', 'Mostra quem fala com o seu PC, o que está exposto e conecta sua VPN. Gratuito.', 'repo ↗',
-         'Kitsura Veil — beta: conexões, exposição e VPN WireGuard no Windows. Abrir o repositório.'),
+        ('em dev', 'Plataforma de trading com IA, em construção para operar capital real com risco controlado.', 'repo ↗',
+         'Crypto — em desenvolvimento: plataforma de trading com IA que acompanha cerca de 390 criptomoedas ao vivo, em construção para operar capital real com risco controlado. Abrir a página do projeto.'),
+        ('beta', 'Mostra quem fala com o seu PC e o que está exposto, e protege a conexão com VPN.', 'repo ↗',
+         'Kitsura Veil — beta: mostra quem fala com o seu PC, o que está exposto e protege a conexão com VPN WireGuard. Gratuito. Abrir o repositório.'),
         ('', 'Apps desktop, SaaS, automações e agentes de IA, do protótipo à produção.', 'conversar ↗',
          'Projetos sob medida: apps desktop, SaaS, automações e agentes de IA. Conversar no LinkedIn.'),
     ],
@@ -473,10 +564,10 @@ T = {
     header_alt='Germano Staruck — Product Engineer · Forward Deployed Engineer · AI & Automation · Developer and operator of Columba · Porto Alegre, Brazil · Open to projects',
     roles=['Product Engineer · Forward Deployed Engineer · AI & Automation', 'Developer & operator of Columba',
            'Rust · TypeScript · C# · Next.js', 'AI agents, automations and SaaS', 'AI hackathon winner'],
-    roles_m=['Product Engineer', 'Forward Deployed Engineer', 'AI & Automation', 'Dev & operator of Columba',
-             'AI agents, automations and SaaS', 'AI hackathon winner'],
+    roles_m=['Product Engineer', 'Forward Deployed Engineer'], sub_m='AI & Automation · dev and operator of Columba',
     pills=[('dot', 'Open to projects'), ('pin', 'Porto Alegre, Brazil'),
            ('trophy', 'AI hackathons won'), ('spark', 'In AI since 2024')],
+    pills_m=[('dot', 'Available'), ('pin', 'Porto Alegre'), ('trophy', 'Hackathons'), ('spark', 'AI since 2024')],
     labels=[('label-impacto.svg', '// impact', '// impact', 'Impact'),
             ('label-projetos.svg', '// projects', '// projects', 'Projects'),
             ('label-trajetoria.svg', '// journey & stack', '// journey & stack', 'Journey and stack'),
@@ -488,20 +579,20 @@ T = {
            ('97', 'Lighthouse performance', ''), ('2024', 'in the AI market', '')],
     words={'*agents': 'agents', '*ai': 'ai', '*custom': 'Custom projects'},
     cards=[
-        ('production', 'WhatsApp customer service with visual flows and AI. I build and run the platform.', 'site ↗',
+        ('production', 'WhatsApp customer-service platform with AI and visual flows. I build and run it.', 'site ↗',
          'Columba — in production: WhatsApp customer-service automation with visual flows and AI. I build and run the platform. Open the site.'),
-        ('live', 'White-label 3D micro-SaaS: in-browser modeling and proposals in the client’s brand.', 'site ↗',
-         'Archibuilder — live: white-label 3D micro-SaaS. Open the site.'),
-        ('beta', 'Windows security, cleanup and optimization. Shows everything first, and it’s free.', 'repo ↗',
-         'Kitsura Guard — beta: Windows security, cleanup and optimization. Open the repository.'),
-        ('in dev', 'Studio-grade mic audio: noise suppression, EQ, live monitoring and a soundpad.', 'repo ↗',
+        ('live', 'From land plot to 3D proposal, in the browser and under the seller’s own brand.', 'site ↗',
+         'Archibuilder — live: white-label 3D platform, from land plot to proposal, under the seller’s own brand. Open the site.'),
+        ('beta', 'Windows security, cleanup and optimization. You review everything first and can restore.', 'repo ↗',
+         'Kitsura Guard — beta: Windows security, cleanup and optimization, reviewed first and restorable later. Free. Open the repository.'),
+        ('in dev', 'Clean live voice for games and meetings: noise suppression, EQ and monitoring.', 'repo ↗',
          'Vozen — in development: studio-grade microphone audio, in Rust. Open the repository.'),
-        ('in dev', 'Coding-agent orchestrator: parallel tasks, each in its own Git worktree.', 'repo ↗',
+        ('in dev', 'A studio where coding agents work in parallel and you decide what gets merged.', 'repo ↗',
          'Orquestra — in development: an orchestrator for coding agents that runs tasks in parallel, each in its own Git worktree. Rust, Tauri and React. Open the project page.'),
-        ('in dev', 'A desk of agents for cryptocurrencies, with live prices and play money.', 'repo ↗',
-         'Crypto — in development: a desk of agents tracking hundreds of cryptocurrencies with live prices and play money. Open the project page.'),
-        ('beta', 'Shows who talks to your PC, what is exposed, and connects your VPN. Free.', 'repo ↗',
-         'Kitsura Veil — beta: connections, exposure and WireGuard VPN on Windows. Open the repository.'),
+        ('in dev', 'AI trading platform, being built to trade real capital with controlled risk.', 'repo ↗',
+         'Crypto — in development: an AI trading platform tracking about 390 cryptocurrencies live, being built to trade real capital with controlled risk. Open the project page.'),
+        ('beta', 'Shows who talks to your PC, what is exposed, and protects your connection by VPN.', 'repo ↗',
+         'Kitsura Veil — beta: shows who talks to your PC and what is exposed, and protects your connection with a WireGuard VPN. Free. Open the repository.'),
         ('', 'Desktop apps, SaaS, automations and AI agents, from prototype to production.', 'let’s talk ↗',
          'Custom projects: desktop apps, SaaS, automations and AI agents. Talk on LinkedIn.'),
     ],
@@ -525,72 +616,81 @@ BUTTONS = [('btn-email.svg', 'E-mail', MAIL, True, 'mailto:' + MAIL, 'E-mail: ' 
            ('btn-instagram.svg', 'Instagram', '@_staruck', False, IG, 'Instagram: @_staruck'),
            ('btn-discord.svg', 'Discord', 'strxciess', False, '', 'Discord: strxciess')]
 
-# texto pesquisável: cada competência aponta para o projeto em que foi usada
+# cada competência aponta para o projeto em que foi usada
 PRATICA = {
-'pt': """| Área | O que eu faço e onde está aplicado |
-|---|---|
-| **Sistemas e Windows** | Rust, C#/.NET e PowerShell; API do Windows, serviços elevados com o mínimo de privilégio, instaladores que desfazem tudo se algo falha<br><sub>Kitsura Guard · Kitsura Veil</sub> |
-| **Redes e segurança** | WireGuard, DNS criptografado, filtros de firewall (WFP), portas expostas, segredos cifrados com a proteção do Windows<br><sub>Kitsura Veil</sub> |
-| **SaaS multi-cliente** | Next.js, React, Supabase e PostgreSQL com isolamento por linha (RLS), testado para que um cliente nunca veja o outro<br><sub>Archibuilder</sub> |
-| **3D na web** | three.js, WebGL e Blender por script; geometria em metros, orçamento de desempenho e alternativa acessível<br><sub>Archibuilder · Kitsura</sub> |
-| **IA aplicada** | Agentes em paralelo, modelos locais, avaliação com tarefas medidas, custo por tarefa e revisão humana antes de mesclar<br><sub>Orquestra · Columba</sub> |
-| **Dados e experimentos** | Hipótese registrada antes do teste, período final lacrado, comparação com o acaso, taxas e ativos que saíram do mercado<br><sub>Crypto</sub> |
-| **Áudio em tempo real** | Processamento de sinal, captura de baixa latência, redução de ruído e equalização<br><sub>Vozen</sub> |
-| **Automação e operação** | Node.js, n8n, WhatsApp, Docker, monitoramento e suporte a quem usa<br><sub>Columba</sub> |
-
-**Cursos concluídos** (Udemy)
-
-| Tema | Curso |
-|---|---|
-| **Redes** | Arquitetura de Redes, com Gabriel Torres |
-| **Nuvem** | Computação em Nuvem Amazon AWS para Iniciantes<br>Preparatório AWS Cloud Practitioner (CLF-C02)<br>Preparatório AWS Solutions Architect Associate, com Stephane Maarek |
-| **IA** | Preparatório AWS AI Practitioner (AIF-C01)<br>Machine Learning A-Z: ML, DL e IA com AWS, Python e R<br>Dify<br>Aplicações de IA com Langflow e LangChain |
-| **Suporte e segurança** | Preparatório CompTIA A+ Core 1 (220-1201)<br>Preparatório CompTIA Security+ (SY0-801) |
-
-<details>
-<summary><b>Cada projeto por dentro</b></summary>
-
-<br>
-
-| Projeto | Problema | Decisão técnica de que me orgulho |
-|---|---|---|
-| **[Archibuilder](https://archibuilder.vercel.app)** | Quem vende projeto precisa mostrar o resultado antes de fechar | O domínio 3D é TypeScript puro, sem React nem three.js: quantitativos e plano de corte saem da mesma geometria que aparece na tela |
-| **[Kitsura Guard](https://github.com/yStaruck/kitsura-guard)** | Limpadores apagam primeiro e explicam depois | Toda ação tem duas fases: analisar e revisar, depois aplicar. Arquivos vão para a Lixeira e ameaças para a quarentena |
-| **[Kitsura Veil](https://github.com/yStaruck/kitsura-veil)** | Pouca gente sabe quem fala com o próprio PC | Se a VPN cai, a internet fecha em vez de expor a conexão. O aplicativo roda sem administrador; só uma ponte pequena é elevada |
-| **[Orquestra](https://github.com/yStaruck/orquestra-vitrine)** | Vários agentes no mesmo código se atropelam | Cada tarefa ganha a própria worktree Git e nada entra na branch principal sem decisão humana |
-| **[Crypto](https://github.com/yStaruck/crypto-vitrine)** | Quase todo robô mostra só o resultado bom | O estudo é publicado mesmo quando reprova. As estratégias testadas não provaram vantagem, então o dinheiro real segue bloqueado |
-| **[Vozen](https://github.com/yStaruck/vozen)** | Voz ruim em jogos e reuniões | Motor de áudio em Rust, leve, feito para rodar ao vivo ao lado do jogo |
-| **[Columba](https://columba.com.br)** | Atendimento no WhatsApp que não escala | Fluxos visuais com IA, em produção, com quem desenvolve também operando |
-
-</details>
-
-<details>
-<summary><b>Como eu trabalho</b></summary>
-
-<br>
-
-- **Entender antes de codar.** Critério de pronto escrito antes, uma frente por vez, decisões registradas com motivo e caminho de volta.
-- **Provar, não prometer.** Testes, análise estática, medição de desempenho e uso real antes de dizer que está pronto.
-- **Segurança desde o início.** Menor privilégio, segredos fora do código e nada destrutivo sem confirmação.
-- **Comunicação clara.** Traduzo o técnico para quem decide e levo o que ouço do cliente de volta para o produto.
-- **Estudo constante.** Reconstruo tecnologias para entendê-las por dentro, com guias como o [build-your-own-x](https://github.com/codecrafters-io/build-your-own-x).
-
-</details>""",
-'en': """| Area | What I do and where it is applied |
-|---|---|
-| **Systems and Windows** | Rust, C#/.NET and PowerShell; Windows API, least-privilege elevated helpers, installers that roll back on failure<br><sub>Kitsura Guard · Kitsura Veil</sub> |
-| **Networks and security** | WireGuard, encrypted DNS, firewall filters (WFP), exposed ports, secrets encrypted with Windows data protection<br><sub>Kitsura Veil</sub> |
-| **Multi-tenant SaaS** | Next.js, React, Supabase and PostgreSQL with row-level security, tested so one tenant never sees another<br><sub>Archibuilder</sub> |
-| **3D on the web** | three.js, WebGL and scripted Blender; geometry in meters, performance budgets and an accessible fallback<br><sub>Archibuilder · Kitsura</sub> |
-| **Applied AI** | Parallel agents, local models, measured evaluations, cost per task and human review before merging<br><sub>Orquestra · Columba</sub> |
-| **Data and experiments** | Hypotheses registered before testing, a sealed final period, comparison with chance, fees and delisted assets<br><sub>Crypto</sub> |
-| **Real-time audio** | Signal processing, low-latency capture, noise suppression and equalization<br><sub>Vozen</sub> |
-| **Automation and operations** | Node.js, n8n, WhatsApp, Docker, monitoring and user support<br><sub>Columba</sub> |
-
-**Completed courses** (Udemy): Network Architecture (Gabriel Torres) · AWS Cloud for Beginners · Machine Learning A-Z · Dify · AI apps with Langflow and LangChain · exam-prep courses for AWS Cloud Practitioner, AWS Solutions Architect Associate, AWS AI Practitioner, CompTIA A+ Core 1 and CompTIA Security+.
-
-**How I work:** I define "done" before coding, prove results with tests and measurements, start from least privilege, and explain technical trade-offs in plain language.""",
+'pt': [
+    ('janela', 'Sistemas e Windows', 'Rust, C#/.NET e PowerShell. API do Windows, serviços elevados com o mínimo de privilégio e instaladores que desfazem tudo se algo falha.', 'Kitsura Guard · Kitsura Veil'),
+    ('rede', 'Redes e segurança', 'WireGuard, DNS criptografado, filtros de firewall (WFP), portas expostas e segredos cifrados com a proteção do Windows.', 'Kitsura Veil'),
+    ('camadas', 'SaaS multi-cliente', 'Next.js, React, Supabase e PostgreSQL com isolamento por linha (RLS), testado para que um cliente nunca veja o outro.', 'Archibuilder'),
+    ('cube', '3D na web', 'three.js, WebGL e Blender por script. Geometria em metros, orçamento de desempenho e alternativa acessível.', 'Archibuilder · Kitsura'),
+    ('spark', 'IA aplicada', 'Agentes em paralelo, modelos locais, avaliação com tarefas medidas, custo por tarefa e revisão humana antes de mesclar.', 'Orquestra · Columba'),
+    ('candle', 'Dados e experimentos', 'Hipótese registrada antes do teste, período final lacrado, comparação com o acaso, taxas e ativos que saíram do mercado.', 'Crypto'),
+    ('wave', 'Áudio em tempo real', 'Processamento de sinal, captura de baixa latência, redução de ruído e equalização.', 'Vozen'),
+    ('ciclo', 'Automação e operação', 'Node.js, n8n, WhatsApp, Docker, monitoramento e suporte a quem usa.', 'Columba'),
+],
+'en': [
+    ('janela', 'Systems and Windows', 'Rust, C#/.NET and PowerShell. Windows API, least-privilege elevated helpers and installers that roll back on failure.', 'Kitsura Guard · Kitsura Veil'),
+    ('rede', 'Networks and security', 'WireGuard, encrypted DNS, firewall filters (WFP), exposed ports and secrets encrypted with Windows data protection.', 'Kitsura Veil'),
+    ('camadas', 'Multi-tenant SaaS', 'Next.js, React, Supabase and PostgreSQL with row-level security, tested so one tenant never sees another.', 'Archibuilder'),
+    ('cube', '3D on the web', 'three.js, WebGL and scripted Blender. Geometry in meters, performance budgets and an accessible fallback.', 'Archibuilder · Kitsura'),
+    ('spark', 'Applied AI', 'Parallel agents, local models, measured evaluations, cost per task and human review before merging.', 'Orquestra · Columba'),
+    ('candle', 'Data and experiments', 'Hypotheses registered before testing, a sealed final period, comparison with chance, fees and delisted assets.', 'Crypto'),
+    ('wave', 'Real-time audio', 'Signal processing, low-latency capture, noise suppression and equalization.', 'Vozen'),
+    ('ciclo', 'Automation and operations', 'Node.js, n8n, WhatsApp, Docker, monitoring and user support.', 'Columba'),
+]}
+# cursos preparatórios são cursos, nunca certificações
+CURSOS = {
+'pt': [
+    ('nuvem', 'Nuvem', ['Computação em Nuvem Amazon AWS para Iniciantes', 'Preparatório AWS Cloud Practitioner (CLF-C02)', 'Preparatório AWS Solutions Architect Associate, com Stephane Maarek'], ''),
+    ('spark', 'IA', ['Preparatório AWS AI Practitioner (AIF-C01)', 'Machine Learning A-Z: ML, DL e IA com AWS, Python e R', 'Dify', 'Aplicações de IA com Langflow e LangChain'], ''),
+    ('rede', 'Redes', ['Arquitetura de Redes, com Gabriel Torres'], ''),
+    ('shield', 'Suporte e segurança', ['Preparatório CompTIA A+ Core 1 (220-1201)', 'Preparatório CompTIA Security+ (SY0-801)'], ''),
+],
+'en': [
+    ('nuvem', 'Cloud', ['Amazon AWS Cloud Computing for Beginners', 'AWS Cloud Practitioner exam prep (CLF-C02)', 'AWS Solutions Architect Associate exam prep, by Stephane Maarek'], ''),
+    ('spark', 'AI', ['AWS AI Practitioner exam prep (AIF-C01)', 'Machine Learning A-Z: ML, DL and AI with AWS, Python and R', 'Dify', 'AI applications with Langflow and LangChain'], ''),
+    ('rede', 'Networks', ['Network Architecture, by Gabriel Torres'], ''),
+    ('shield', 'Support and security', ['CompTIA A+ Core 1 exam prep (220-1201)', 'CompTIA Security+ exam prep (SY0-801)'], ''),
+]}
+METODO = {
+'pt': [
+    ('score', 'Entender antes de codar', 'Critério de pronto escrito antes, uma frente por vez, decisões registradas com motivo e caminho de volta.', ''),
+    ('trophy', 'Provar, não prometer', 'Testes, análise estática, medição de desempenho e uso real antes de dizer que está pronto.', ''),
+    ('lock', 'Segurança desde o início', 'Menor privilégio, segredos fora do código e nada destrutivo sem confirmação.', ''),
+    ('chat', 'Comunicação clara', 'Traduzo o técnico para quem decide e levo o que ouço do cliente de volta para o produto.', ''),
+],
+'en': [
+    ('score', 'Understand before coding', '“Done” is defined first, one front at a time, with decisions recorded along with their reason and a way back.', ''),
+    ('trophy', 'Prove, don’t promise', 'Tests, static analysis, performance measurements and real use before calling it ready.', ''),
+    ('lock', 'Security from day one', 'Least privilege, secrets out of the code and nothing destructive without confirmation.', ''),
+    ('chat', 'Clear communication', 'I explain technical trade-offs in plain language and bring what I hear from customers back to the product.', ''),
+]}
+# arquivo do cartão -> problema e decisão técnica
+DENTRO = {
+'pt': [
+    ('card-archibuilder.svg', 'Quem vende projeto precisa mostrar o resultado antes de fechar', 'O domínio 3D é TypeScript puro, sem React nem three.js: quantitativos e plano de corte saem da mesma geometria que aparece na tela'),
+    ('card-kitsura-guard.svg', 'Limpadores apagam primeiro e explicam depois', 'Toda ação tem duas fases: analisar e revisar, depois aplicar. Arquivos vão para a Lixeira e ameaças para a quarentena'),
+    ('card-kitsura-veil.svg', 'Pouca gente sabe quem fala com o próprio PC', 'Se a VPN cai, a internet fecha em vez de expor a conexão. O aplicativo roda sem administrador; só uma ponte pequena é elevada'),
+    ('card-orquestra.svg', 'Vários agentes no mesmo código se atropelam', 'Cada tarefa ganha a própria worktree Git e nada entra na branch principal sem decisão humana'),
+    ('card-crypto.svg', 'Quase todo robô de trading mostra só o resultado bom', 'Cada estratégia enfrenta taxas, dados que nunca viu e o acaso. Só opera capital real a que passar em todos os critérios'),
+    ('card-vozen.svg', 'Voz ruim em jogos e reuniões', 'Motor de áudio em Rust, leve, feito para rodar ao vivo ao lado do jogo'),
+    ('card-columba.svg', 'Atendimento no WhatsApp que não escala', 'Fluxos visuais com IA, em produção, com quem desenvolve também operando'),
+],
+'en': [
+    ('card-archibuilder.svg', 'People who sell projects need to show the result before closing', 'The 3D domain is pure TypeScript, with no React or three.js: quantities and cut plans come from the same geometry shown on screen'),
+    ('card-kitsura-guard.svg', 'Cleaners delete first and explain later', 'Every action has two phases: analyze and review, then apply. Files go to the Recycle Bin and threats to quarantine'),
+    ('card-kitsura-veil.svg', 'Few people know who talks to their own PC', 'If the VPN drops, the internet closes instead of exposing the connection. The app runs without admin rights; only a small bridge is elevated'),
+    ('card-orquestra.svg', 'Several agents in the same code get in each other’s way', 'Each task gets its own Git worktree and nothing reaches the main branch without a human decision'),
+    ('card-crypto.svg', 'Almost every trading bot shows only the good results', 'Each strategy faces fees, data it has never seen and pure chance. Only one that passes every check gets to trade real capital'),
+    ('card-vozen.svg', 'Poor voice quality in games and meetings', 'A lightweight Rust audio engine, built to run live next to the game'),
+    ('card-columba.svg', 'WhatsApp customer service that doesn’t scale', 'Visual flows with AI, in production, run by the person who builds them'),
+]}
+TX = {
+'pt': dict(heads=('problema', 'decisão técnica'), cursos='// cursos concluídos · Udemy', cursos_alt='Cursos concluídos na Udemy', dentro='Cada projeto por dentro', metodo='Como eu trabalho', pratica='Engenharia na prática'),
+'en': dict(heads=('problem', 'technical decision'), cursos='// completed courses · Udemy', cursos_alt='Completed courses on Udemy', dentro='Inside each project', metodo='How I work', pratica='Engineering in practice'),
 }
+def resumo(titulo, items):
+    return titulo + ': ' + ' '.join(f'{h}: {b if isinstance(b, str) else "; ".join(b)}{"" if str(b).endswith(".") else "."}' for _i, h, b, _t in items)
 
 EN_PROSE = """**Germano Staruck**: product engineer and forward deployed engineer focused on AI and automation, based in Porto Alegre, Brazil. I build products end to end, from native desktop apps in **Rust** and **C#** to cloud SaaS with **Next.js** and **Supabase**. My background is infrastructure: I started at the SevenTi NOC and later joined CollaborAI, one of the company's business units. I've worked in applied AI since 2024 and I've won AI hackathons. Reach me by [e-mail](mailto:""" + MAIL + ") or on [LinkedIn](" + LI + ")."
 
@@ -603,18 +703,28 @@ def build(lang):
     stats(L); stats(L, mobile=True)
     w = L['words']
     for i, ((name, title, ic, (col, live), _url, chips), (st, desc, linked, _alt)) in enumerate(zip(CARDS, L['cards'])):
-        card(name, w.get(title, title), ic, (st, col, live), desc, [w.get(c, c) for c in chips], linked, i,
-             dashed=title == '*custom')
+        for f in (card, card_m):
+            f(name, w.get(title, title), ic, (st, col, live), desc, [w.get(c, c) for c in chips], linked, i,
+              dashed=title == '*custom')
     journey(L); stack(L)
+    X = TX[lang]
+    label('label-cursos.svg', X['cursos']); label('label-cursos.svg', X['cursos'], mobile=True)
+    base = {c[0]: (w.get(c[1], c[1]), c[2]) for c in CARDS}
+    for m in (False, True):
+        painel('pratica.svg', resumo(X['pratica'], PRATICA[lang]), PRATICA[lang], m, 1.0)
+        painel('cursos.svg', resumo(X['cursos_alt'], CURSOS[lang]), CURSOS[lang], m, 4.0)
+        painel('metodo.svg', resumo(X['metodo'], METODO[lang]), METODO[lang], m, 2.5)
+        for i, (arq, prob, dec) in enumerate(DENTRO[lang]):
+            por_dentro(arq.replace('card-', 'dentro-'), *base[arq], X['heads'], prob, dec, i, m)
     for i, (name, txt, sub, primary, url, _alt) in enumerate(BUTTONS):
         button(name, txt, sub, primary, i, linked=bool(url))
 
 def readme_block(lang):
-    """Blocos de imagem do README; header, rótulos, impacto e botões trocam para m/ no celular."""
-    L = T[lang]; base = 'assets/' if lang == 'pt' else f'assets/{lang}/'
+    """Blocos de imagem do README; no celular todas trocam para m/."""
+    L = T[lang]; X = TX[lang]; base = 'assets/' if lang == 'pt' else f'assets/{lang}/'
     def pic(f, alt, width='100%'):
         return (f'<picture><source media="(max-width: 600px)" srcset="{base}m/{f}">'
-                f'<img src="{base}{f}" width="{width}" alt="{alt}"/></picture>')
+                f'<img src="{base}{f}"' + (f' width="{width}"' if width else '') + f' alt="{alt}"/></picture>')
     def a(url, inner):
         return f'<a href="{url}">{inner}</a>' if url else inner
     lab = {n: alt for n, _t, _s, alt in L['labels']}
@@ -622,12 +732,19 @@ def readme_block(lang):
            pic('label-impacto.svg', lab['label-impacto.svg']), pic('stats.svg', L['stats_alt']), '',
            pic('label-projetos.svg', lab['label-projetos.svg']), '']
     for (name, _t, _i, _c, url, _ch), (_s, _d, _l, alt) in zip(CARDS, L['cards']):
-        out.append(a(url, f'<img src="{base}{name}" alt="{alt}"/>'))
+        out.append(a(url, pic(name, alt, '')))
     out += ['', pic('label-trajetoria.svg', lab['label-trajetoria.svg']), '',
-            f'<img src="{base}journey.svg" alt="{L["journey_alt"]}"/>',
-            f'<img src="{base}stack.svg" alt="{L["stack_alt"]}"/>', '',
+            pic('journey.svg', L['journey_alt'], ''),
+            pic('stack.svg', L['stack_alt'], ''), '',
             pic('label-engenharia.svg', lab['label-engenharia.svg']), '',
-            '</div>', '', PRATICA[lang], '', '<div align="center">', '',
+            pic('pratica.svg', resumo(X['pratica'], PRATICA[lang])), '',
+            pic('label-cursos.svg', X['cursos_alt']), pic('cursos.svg', resumo(X['cursos_alt'], CURSOS[lang])), '',
+            '</div>', '', '<details>', f'<summary><b>{X["dentro"]}</b></summary>', '', '<br>', '']
+    nome = {c[0]: (c[1], c[4]) for c in CARDS}
+    for arq, prob, dec in DENTRO[lang]:
+        out.append(a(nome[arq][1], pic(arq.replace('card-', 'dentro-'), f'{nome[arq][0]}. {X["heads"][0].capitalize()}: {prob}. {X["heads"][1].capitalize()}: {dec}.')))
+    out += ['', '</details>', '', '<details>', f'<summary><b>{X["metodo"]}</b></summary>', '', '<br>', '',
+            pic('metodo.svg', resumo(X['metodo'], METODO[lang])), '', '</details>', '', '<div align="center">', '',
             pic('label-contato.svg', lab['label-contato.svg']), '']
     for name, _t, _s, _p, url, alt in BUTTONS:
         out.append(a(url, pic(name, alt, '49%')))
