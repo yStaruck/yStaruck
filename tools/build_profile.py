@@ -501,7 +501,7 @@ def pulso(attr, a, b, i, ciclo, n=4):
             f'dur="{ciclo}s" begin="1.8s" repeatCount="indefinite"/>')
 
 def atividade(A, X, lang, mobile=False):
-    W, H = (MW, 590) if mobile else (840, 348)
+    W, H = (MW, 604) if mobile else (840, 348)
     s = Svg(W, H, atividade_alt(A, X, lang))
     partes, ciclo = fatias(A), 10
     cx, cy, r0, larg, passo = (MW / 2, 132, 102, 11, 16) if mobile else (160, 156, 118, 13, 19)
@@ -534,7 +534,11 @@ def atividade(A, X, lang, mobile=False):
             d += f'<path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.200 9.600l6.1-.8z" transform="translate({nx:.0f} {y + 3}) scale(.85)" fill="{VERDES[0]}"/>'
         d += s.t(x, y + 40, txt, 'i4', round(fit(txt, 'i4', 13.5, ew - 10), 1), SUB)
     nota = X['ativ_nota'].format(data_curta(A['ate'], lang))
-    d += s.t(18 if mobile else 28, H - 18, nota, 'i4', round(fit(nota, 'i4', 12.5, W - 36), 1), MU)
+    if mobile:   # em duas linhas, para não encolher
+        meio = nota.index('. ') + 1
+        d += s.t(18, H - 34, nota[:meio], 'i4', 12.5, SUB) + s.t(18, H - 17, nota[meio + 1:], 'i4', 12.5, SUB)
+    else:
+        d += s.t(28, H - 18, nota, 'i4', 12.5, MU)
     s.save(('m/' if mobile else '') + 'atividade.svg', card_bg(s, W, H, 14, sweep=1.5) + d)
 
 def data_curta(iso, lang):
