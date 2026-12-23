@@ -19,7 +19,7 @@
 
 <picture><source media="(max-width: 600px)" srcset="assets/m/label-trajetoria.svg"><img src="assets/label-trajetoria.svg" width="100%" alt="Trajetória e stack"/></picture>
 
-<picture><source media="(max-width: 600px)" srcset="assets/m/journey.svg"><img src="assets/journey.svg" width="100%" alt="Trajetória em forma de estrada: início no NOC da SevenTi; CollaborAI, unidade de negócio da SevenTi; IA aplicada desde 2024; hackathons de IA vencidos; cursos de nuvem e IA; Archibuilder em outubro de 2026; Kitsura Guard, Kitsura Veil, Orquestra, Crypto e Vozen em dezembro de 2026; hoje, Columba em produção e Cam-men em desenvolvimento."/></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/m/journey.svg"><img src="assets/journey.svg" width="100%" alt="Trajetória em forma de estrada: início no NOC da SevenTi; vencedor do hackathon da SevenTi; beta e dev-tester do CollaborAI, unidade da SevenTi; estudos em paralelo de dados, computação, IA e AWS; hackathon Langflow vencido em equipe; operação em posto no início de 2026; prospecção de empresas; Columba desde julho de 2026; hoje, produtos próprios."/></picture>
 
 </div>
 
@@ -33,7 +33,7 @@ Comecei no NOC da SevenTi, com redes, infraestrutura e monitoramento. Essa base 
 <details>
 <summary><b>IA aplicada: desde 2024</b></summary>
 
-Passei pela CollaborAI, venci hackathons de IA e trabalho com engenharia de prompt e agentes. Nos meus projetos, o modelo ajuda e o teste decide.
+Venci o hackathon da SevenTi, fui beta e dev-tester do CollaborAI e, mais tarde, venci o hackathon Langflow em equipe. Trabalho com engenharia de prompt e agentes. Nos meus projetos, o modelo ajuda e o teste decide.
 
 </details>
 
@@ -133,7 +133,7 @@ Hoje desenvolvo e opero o [Columba](https://columba.com.br) e construo o [Archib
 
 <picture><source media="(max-width: 600px)" srcset="assets/en/m/label-trajetoria.svg"><img src="assets/en/label-trajetoria.svg" width="100%" alt="Journey and stack"/></picture>
 
-<picture><source media="(max-width: 600px)" srcset="assets/en/m/journey.svg"><img src="assets/en/journey.svg" width="100%" alt="Journey drawn as a road: start at the SevenTi NOC; CollaborAI, a SevenTi business unit; applied AI since 2024; AI hackathons won; cloud and AI courses; Archibuilder in October 2026; Kitsura Guard, Kitsura Veil, Orquestra, Crypto and Vozen in December 2026; today, Columba in production and Cam-men in development."/></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/en/m/journey.svg"><img src="assets/en/journey.svg" width="100%" alt="Journey drawn as a road: start at the SevenTi NOC; winner of the SevenTi hackathon; beta and dev tester at CollaborAI, a SevenTi unit; parallel studies in data, computing, AI and AWS; Langflow hackathon won with a team; gas station operations in early 2026; business prospecting; Columba since July 2026; today, my own products."/></picture>
 
 </div>
 
@@ -147,7 +147,7 @@ I started at the SevenTi NOC, with networks, infrastructure and monitoring. That
 <details>
 <summary><b>Applied AI: since 2024</b></summary>
 
-I went through CollaborAI, won AI hackathons and work with prompt engineering and agents. In my projects, the model helps and the test decides.
+I won the SevenTi hackathon, was a beta and dev tester at CollaborAI and later won the Langflow hackathon with a team. I work with prompt engineering and agents. In my projects, the model helps and the test decides.
 
 </details>
 
