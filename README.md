@@ -10,7 +10,7 @@
 <a href="https://columba.com.br"><picture><source media="(max-width: 600px)" srcset="assets/m/card-columba.svg"><img src="assets/card-columba.svg" alt="Columba — em produção: automação de atendimento no WhatsApp com fluxos visuais e IA. Desenvolvo e opero a plataforma. Abrir o site."/></picture></a>
 <a href="https://archibuilder.vercel.app"><picture><source media="(max-width: 600px)" srcset="assets/m/card-archibuilder.svg"><img src="assets/card-archibuilder.svg" alt="Archibuilder — no ar: plataforma 3D white-label, do terreno à proposta, com a marca de quem vende o projeto. Abrir o site."/></picture></a>
 <a href="https://github.com/yStaruck/kitsura-guard"><picture><source media="(max-width: 600px)" srcset="assets/m/card-kitsura-guard.svg"><img src="assets/card-kitsura-guard.svg" alt="Kitsura Guard — beta: segurança, limpeza e otimização do Windows, com revisão antes e restauração depois. Gratuito. Abrir o repositório."/></picture></a>
-<a href="https://github.com/yStaruck/vozen"><picture><source media="(max-width: 600px)" srcset="assets/m/card-vozen.svg"><img src="assets/card-vozen.svg" alt="Vozen — em desenvolvimento: áudio de estúdio para o microfone, em Rust. Abrir o repositório."/></picture></a>
+<a href="https://github.com/yStaruck/vozen"><picture><source media="(max-width: 600px)" srcset="assets/m/card-vozen.svg"><img src="assets/card-vozen.svg" alt="Vozen — em desenvolvimento: motor de voz ao vivo para jogos e reuniões, em Rust. Já controla ganho e picos; redução de ruído e equalizador são os próximos passos. Abrir o repositório."/></picture></a>
 <a href="https://github.com/yStaruck/orquestra-vitrine"><picture><source media="(max-width: 600px)" srcset="assets/m/card-orquestra.svg"><img src="assets/card-orquestra.svg" alt="Orquestra — em desenvolvimento: orquestrador de agentes de código que roda tarefas em paralelo, cada uma em seu worktree Git. Rust, Tauri e React. Abrir a página do projeto."/></picture></a>
 <a href="https://github.com/yStaruck/crypto-vitrine"><picture><source media="(max-width: 600px)" srcset="assets/m/card-crypto.svg"><img src="assets/card-crypto.svg" alt="Crypto — em desenvolvimento: plataforma de trading com IA que acompanha cerca de 390 criptomoedas ao vivo, em construção para operar capital real com risco controlado. Abrir a página do projeto."/></picture></a>
 <a href="https://github.com/yStaruck/kitsura-veil"><picture><source media="(max-width: 600px)" srcset="assets/m/card-kitsura-veil.svg"><img src="assets/card-kitsura-veil.svg" alt="Kitsura Veil — beta: mostra quem fala com o seu PC, o que está exposto e protege a conexão com VPN WireGuard. Gratuito. Abrir o repositório."/></picture></a>
@@ -23,7 +23,7 @@
 
 <picture><source media="(max-width: 600px)" srcset="assets/m/label-engenharia.svg"><img src="assets/label-engenharia.svg" width="100%" alt="Engenharia na prática"/></picture>
 
-<picture><source media="(max-width: 600px)" srcset="assets/m/pratica.svg"><img src="assets/pratica.svg" width="100%" alt="Engenharia na prática: Sistemas e Windows: Rust, C#/.NET e PowerShell. API do Windows, serviços elevados com o mínimo de privilégio e instaladores que desfazem tudo se algo falha. Redes e segurança: WireGuard, DNS criptografado, filtros de firewall (WFP), portas expostas e segredos cifrados com a proteção do Windows. SaaS multi-cliente: Next.js, React, Supabase e PostgreSQL com isolamento por linha (RLS), testado para que um cliente nunca veja o outro. 3D na web: three.js, WebGL e Blender por script. Geometria em metros, orçamento de desempenho e alternativa acessível. IA aplicada: Agentes em paralelo, modelos locais, avaliação com tarefas medidas, custo por tarefa e revisão humana antes de mesclar. Dados e experimentos: Hipótese registrada antes do teste, período final lacrado, comparação com o acaso, taxas e ativos que saíram do mercado. Áudio em tempo real: Processamento de sinal, captura de baixa latência, redução de ruído e equalização. Automação e operação: Node.js, n8n, WhatsApp, Docker, monitoramento e suporte a quem usa."/></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/m/pratica.svg"><img src="assets/pratica.svg" width="100%" alt="Engenharia na prática: Sistemas e Windows: Rust, C#/.NET e PowerShell. API do Windows, serviços elevados com o mínimo de privilégio e instaladores que desfazem tudo se algo falha. Redes e segurança: WireGuard, DNS criptografado, filtros de firewall (WFP), portas expostas e segredos cifrados com a proteção do Windows. SaaS multi-cliente: Next.js, React, Supabase e PostgreSQL com isolamento por linha (RLS), testado para que um cliente nunca veja o outro. 3D na web: three.js, WebGL e Blender por script. Geometria em metros, orçamento de desempenho e alternativa acessível. IA aplicada: Agentes em paralelo, modelos locais, avaliação com tarefas medidas, custo por tarefa e revisão humana antes de mesclar. Dados e experimentos: Hipótese registrada antes do teste, período final lacrado, comparação com o acaso, taxas e ativos que saíram do mercado. Áudio em tempo real: Processamento de sinal em Rust, limitador de pico, filtros e um caminho de áudio que não aloca memória enquanto toca. Automação e operação: Node.js, n8n, WhatsApp, Docker, monitoramento e suporte a quem usa."/></picture>
 
 <picture><source media="(max-width: 600px)" srcset="assets/m/label-cursos.svg"><img src="assets/label-cursos.svg" width="100%" alt="Cursos concluídos na Udemy"/></picture>
 <picture><source media="(max-width: 600px)" srcset="assets/m/cursos.svg"><img src="assets/cursos.svg" width="100%" alt="Cursos concluídos na Udemy: Nuvem: Computação em Nuvem Amazon AWS para Iniciantes; Preparatório AWS Cloud Practitioner (CLF-C02); Preparatório AWS Solutions Architect Associate, com Stephane Maarek. IA: Preparatório AWS AI Practitioner (AIF-C01); Machine Learning A-Z: ML, DL e IA com AWS, Python e R; Dify; Aplicações de IA com Langflow e LangChain. Redes: Arquitetura de Redes, com Gabriel Torres. Suporte e segurança: Preparatório CompTIA A+ Core 1 (220-1201); Preparatório CompTIA Security+ (SY0-801)."/></picture>
@@ -56,6 +56,22 @@
 
 <div align="center">
 
+<picture><source media="(max-width: 600px)" srcset="assets/m/label-atividade.svg"><img src="assets/label-atividade.svg" width="100%" alt="Atividade no GitHub"/></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/m/atividade.svg"><img src="assets/atividade.svg" width="100%" alt="Atividade no GitHub: 983 contribuições. Commits 794 (82%), Pull requests 168 (17%), Issues 8 (<1%), Revisões de código 0 (0%). 20 estrelas, 161 PRs mesclados, 20 dias ativos, 13 repositórios. Contribuições em 12 meses, até 22/12/2026. Inclui privados."/></picture>
+
+</div>
+
+<details>
+<summary><b>Ver dia a dia</b></summary>
+
+<br>
+
+<picture><source media="(max-width: 600px)" srcset="assets/m/dias.svg"><img src="assets/dias.svg" width="100%" alt="Últimos 30 dias"/></picture>
+
+</details>
+
+<div align="center">
+
 <picture><source media="(max-width: 600px)" srcset="assets/m/label-contato.svg"><img src="assets/label-contato.svg" width="100%" alt="Contato: aberto a vagas, parcerias e investimento"/></picture>
 
 <a href="mailto:staruckgermano@gmail.com"><picture><source media="(max-width: 600px)" srcset="assets/m/btn-email.svg"><img src="assets/btn-email.svg" width="49%" alt="E-mail: staruckgermano@gmail.com"/></picture></a>
@@ -80,7 +96,7 @@
 <a href="https://columba.com.br"><picture><source media="(max-width: 600px)" srcset="assets/en/m/card-columba.svg"><img src="assets/en/card-columba.svg" alt="Columba — in production: WhatsApp customer-service automation with visual flows and AI. I build and run the platform. Open the site."/></picture></a>
 <a href="https://archibuilder.vercel.app"><picture><source media="(max-width: 600px)" srcset="assets/en/m/card-archibuilder.svg"><img src="assets/en/card-archibuilder.svg" alt="Archibuilder — live: white-label 3D platform, from land plot to proposal, under the seller’s own brand. Open the site."/></picture></a>
 <a href="https://github.com/yStaruck/kitsura-guard"><picture><source media="(max-width: 600px)" srcset="assets/en/m/card-kitsura-guard.svg"><img src="assets/en/card-kitsura-guard.svg" alt="Kitsura Guard — beta: Windows security, cleanup and optimization, reviewed first and restorable later. Free. Open the repository."/></picture></a>
-<a href="https://github.com/yStaruck/vozen"><picture><source media="(max-width: 600px)" srcset="assets/en/m/card-vozen.svg"><img src="assets/en/card-vozen.svg" alt="Vozen — in development: studio-grade microphone audio, in Rust. Open the repository."/></picture></a>
+<a href="https://github.com/yStaruck/vozen"><picture><source media="(max-width: 600px)" srcset="assets/en/m/card-vozen.svg"><img src="assets/en/card-vozen.svg" alt="Vozen — in development: a live voice engine for games and meetings, in Rust. Handles gain and peaks today; noise suppression and EQ come next. Open the repository."/></picture></a>
 <a href="https://github.com/yStaruck/orquestra-vitrine"><picture><source media="(max-width: 600px)" srcset="assets/en/m/card-orquestra.svg"><img src="assets/en/card-orquestra.svg" alt="Orquestra — in development: an orchestrator for coding agents that runs tasks in parallel, each in its own Git worktree. Rust, Tauri and React. Open the project page."/></picture></a>
 <a href="https://github.com/yStaruck/crypto-vitrine"><picture><source media="(max-width: 600px)" srcset="assets/en/m/card-crypto.svg"><img src="assets/en/card-crypto.svg" alt="Crypto — in development: an AI trading platform tracking about 390 cryptocurrencies live, being built to trade real capital with controlled risk. Open the project page."/></picture></a>
 <a href="https://github.com/yStaruck/kitsura-veil"><picture><source media="(max-width: 600px)" srcset="assets/en/m/card-kitsura-veil.svg"><img src="assets/en/card-kitsura-veil.svg" alt="Kitsura Veil — beta: shows who talks to your PC and what is exposed, and protects your connection with a WireGuard VPN. Free. Open the repository."/></picture></a>
@@ -93,7 +109,7 @@
 
 <picture><source media="(max-width: 600px)" srcset="assets/en/m/label-engenharia.svg"><img src="assets/en/label-engenharia.svg" width="100%" alt="Engineering in practice"/></picture>
 
-<picture><source media="(max-width: 600px)" srcset="assets/en/m/pratica.svg"><img src="assets/en/pratica.svg" width="100%" alt="Engineering in practice: Systems and Windows: Rust, C#/.NET and PowerShell. Windows API, least-privilege elevated helpers and installers that roll back on failure. Networks and security: WireGuard, encrypted DNS, firewall filters (WFP), exposed ports and secrets encrypted with Windows data protection. Multi-tenant SaaS: Next.js, React, Supabase and PostgreSQL with row-level security, tested so one tenant never sees another. 3D on the web: three.js, WebGL and scripted Blender. Geometry in meters, performance budgets and an accessible fallback. Applied AI: Parallel agents, local models, measured evaluations, cost per task and human review before merging. Data and experiments: Hypotheses registered before testing, a sealed final period, comparison with chance, fees and delisted assets. Real-time audio: Signal processing, low-latency capture, noise suppression and equalization. Automation and operations: Node.js, n8n, WhatsApp, Docker, monitoring and user support."/></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/en/m/pratica.svg"><img src="assets/en/pratica.svg" width="100%" alt="Engineering in practice: Systems and Windows: Rust, C#/.NET and PowerShell. Windows API, least-privilege elevated helpers and installers that roll back on failure. Networks and security: WireGuard, encrypted DNS, firewall filters (WFP), exposed ports and secrets encrypted with Windows data protection. Multi-tenant SaaS: Next.js, React, Supabase and PostgreSQL with row-level security, tested so one tenant never sees another. 3D on the web: three.js, WebGL and scripted Blender. Geometry in meters, performance budgets and an accessible fallback. Applied AI: Parallel agents, local models, measured evaluations, cost per task and human review before merging. Data and experiments: Hypotheses registered before testing, a sealed final period, comparison with chance, fees and delisted assets. Real-time audio: Signal processing in Rust, a peak limiter, filters and an audio path that allocates no memory while running. Automation and operations: Node.js, n8n, WhatsApp, Docker, monitoring and user support."/></picture>
 
 <picture><source media="(max-width: 600px)" srcset="assets/en/m/label-cursos.svg"><img src="assets/en/label-cursos.svg" width="100%" alt="Completed courses on Udemy"/></picture>
 <picture><source media="(max-width: 600px)" srcset="assets/en/m/cursos.svg"><img src="assets/en/cursos.svg" width="100%" alt="Completed courses on Udemy: Cloud: Amazon AWS Cloud Computing for Beginners; AWS Cloud Practitioner exam prep (CLF-C02); AWS Solutions Architect Associate exam prep, by Stephane Maarek. AI: AWS AI Practitioner exam prep (AIF-C01); Machine Learning A-Z: ML, DL and AI with AWS, Python and R; Dify; AI applications with Langflow and LangChain. Networks: Network Architecture, by Gabriel Torres. Support and security: CompTIA A+ Core 1 exam prep (220-1201); CompTIA Security+ exam prep (SY0-801)."/></picture>
@@ -121,6 +137,22 @@
 <br>
 
 <picture><source media="(max-width: 600px)" srcset="assets/en/m/metodo.svg"><img src="assets/en/metodo.svg" width="100%" alt="How I work: Understand before coding: “Done” is defined first, one front at a time, with decisions recorded along with their reason and a way back. Prove, don’t promise: Tests, static analysis, performance measurements and real use before calling it ready. Security from day one: Least privilege, secrets out of the code and nothing destructive without confirmation. Clear communication: I explain technical trade-offs in plain language and bring what I hear from customers back to the product."/></picture>
+
+</details>
+
+<div align="center">
+
+<picture><source media="(max-width: 600px)" srcset="assets/en/m/label-atividade.svg"><img src="assets/en/label-atividade.svg" width="100%" alt="GitHub activity"/></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/en/m/atividade.svg"><img src="assets/en/atividade.svg" width="100%" alt="GitHub activity: 983 contributions. Commits 794 (82%), Pull requests 168 (17%), Issues 8 (<1%), Code reviews 0 (0%). 20 stars, 161 merged PRs, 20 active days, 13 repositories. Contributions in 12 months, to Dec 22, 2026. Includes private."/></picture>
+
+</div>
+
+<details>
+<summary><b>See day by day</b></summary>
+
+<br>
+
+<picture><source media="(max-width: 600px)" srcset="assets/en/m/dias.svg"><img src="assets/en/dias.svg" width="100%" alt="Last 30 days"/></picture>
 
 </details>
 

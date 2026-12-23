@@ -1,6 +1,6 @@
 """Gera os SVGs animados do perfil yStaruck (direção B · terminal-pro).
 Fontes Inter / JetBrains Mono são embutidas como subconjunto woff2 por SVG."""
-import base64, io, pathlib, sys
+import base64, io, json, math, pathlib, sys
 from collections import defaultdict
 from xml.sax.saxutils import escape as esc
 from fontTools.ttLib import TTFont
@@ -466,6 +466,110 @@ def por_dentro(name, title, ic, heads, prob, dec, idx, mobile=False):
     s.h = H
     s.save(('m/' if mobile else '') + name, card_bg(s, W, H, 14, sweep=idx * 1.1) + f'<g class="in">{d}</g>')
 
+# ---------------------------------------------------------------- atividade no GitHub
+VERDES = ('#3FB950', '#7EE787', '#2A9D5C', '#B4F1C4')
+
+def numero(n, lang):
+    return f'{n:,}'.replace(',', '.') if lang == 'pt' else f'{n:,}'
+
+def fatias(A):
+    """Parte de cada tipo no total, em %. Abaixo de 1% aparece como <1%, nunca arredondado para zero."""
+    ns = [A['commits'], A['prs'], A['issues'], A['reviews']]
+    t = max(sum(ns), 1)
+    return [(n, n / t, '<1%' if 0 < n / t < .01 else f'{n / t * 100:.0f}%') for n in ns]
+
+def aneis(s, cx, cy, r0, larg, passo, partes, ciclo):
+    """Um anel por tipo. O arco se desenha na carga e cada anel engrossa na sua vez."""
+    out = []
+    for i, (n, f, _p) in enumerate(partes):
+        r = r0 - i * passo
+        c = 2 * math.pi * r
+        arco = max(f * c, .1 if n else 0)
+        out.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{VERDES[i]}" stroke-opacity=".13" stroke-width="{larg}"/>')
+        if n:
+            out.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{VERDES[i]}" stroke-width="{larg}" stroke-linecap="round" '
+                       f'stroke-dasharray="{arco:.1f} {c:.1f}" transform="rotate(-90 {cx} {cy})">'
+                       f'<animate attributeName="stroke-dasharray" values="0 {c:.1f};{arco:.1f} {c:.1f}" keyTimes="0;1" calcMode="spline" keySplines=".2 .7 .2 1" dur="{1.3 + i * .2}s"/>'
+                       + pulso('stroke-width', larg, larg + 4, i, ciclo) + '</circle>')
+    return ''.join(out)
+
+def pulso(attr, a, b, i, ciclo, n=4):
+    """Valor sobe de a para b só na vez do item i, em laço."""
+    ini, fim = i / n, (i + 1) / n
+    k = [0, max(ini, .0001), ini + .03, fim - .03, min(fim, .9999), 1]
+    return (f'<animate attributeName="{attr}" values="{a};{a};{b};{b};{a};{a}" keyTimes="{";".join(f"{q:.4f}" for q in k)}" '
+            f'dur="{ciclo}s" begin="1.8s" repeatCount="indefinite"/>')
+
+def atividade(A, X, lang, mobile=False):
+    W, H = (MW, 590) if mobile else (840, 348)
+    s = Svg(W, H, atividade_alt(A, X, lang))
+    partes, ciclo = fatias(A), 10
+    cx, cy, r0, larg, passo = (MW / 2, 132, 102, 11, 16) if mobile else (160, 156, 118, 13, 19)
+    d = aneis(s, cx, cy, r0, larg, passo, partes, ciclo)
+    tot = numero(A['total'], lang)
+    d += (s.t(cx, cy + 4, tot, 'i7', 25 if mobile else 30, FG, ls=-.8, anchor='middle')
+          + s.t(cx, cy + 20 if mobile else cy + 23, X['ativ_ano'], 'i5', 11.5 if mobile else 12, SUB, anchor='middle'))
+    # legenda
+    x0, x1, y0, dy = (18, MW - 18, 278, 38) if mobile else (322, W - 28, 48, 42)
+    for i, ((n, f, pc), nome) in enumerate(zip(partes, X['ativ_tipos'])):
+        y = y0 + i * dy
+        d += (f'<rect x="{x0 - 8}" y="{y - 20}" width="{x1 - x0 + 16}" height="{dy - 3}" rx="8" fill="{VERDES[0]}" opacity="0">{pulso("opacity", 0, .1, i, ciclo)}</rect>'
+              f'<circle cx="{x0 + 5}" cy="{y - 5}" r="4.5" fill="{VERDES[i]}"/>'
+              + s.t(x0 + 19, y, nome, 'i5', 15, '#E2E2E2')
+              + s.t(x1 - 52, y, numero(n, lang), 'm5', 13.5, SUB, anchor='end') + s.t(x1, y, pc, 'i6', 15, FG, anchor='end'))
+        w = x1 - x0
+        d += (f'<rect x="{x0}" y="{y + 8}" width="{w}" height="3" rx="1.5" fill="{VERDES[i]}" opacity=".13"/>'
+              f'<rect x="{x0}" y="{y + 8}" width="{max(f * w, 3 if n else 0):.1f}" height="3" rx="1.5" fill="{VERDES[i]}">'
+              f'<animate attributeName="width" values="0;{max(f * w, 3 if n else 0):.1f}" dur="1.4s" calcMode="spline" keyTimes="0;1" keySplines=".2 .7 .2 1"/></rect>')
+    # pontos adicionais
+    extras = list(zip((A['estrelas'], A['mesclados'], A['ativos'], A['repos']), X['ativ_extras']))
+    cols = 2 if mobile else 4
+    ex, ey, ew = (18, 440, (MW - 36) / 2) if mobile else (322, 228, (x1 - 322) / 4)
+    d += f'<rect x="{x0}" y="{ey - 18}" width="{x1 - x0}" height="1" fill="#1E1E1E"/>'
+    for i, (n, txt) in enumerate(extras):
+        x, y = ex + (i % cols) * ew, ey + (i // cols) * 54
+        d += s.t(x, y + 22, numero(n, lang), 'i6', 25, FG, ls=-.6)
+        if i == 0:
+            nx = x + tw(numero(n, lang), 'i6', 25) + 6
+            d += f'<path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.200 9.600l6.1-.8z" transform="translate({nx:.0f} {y + 3}) scale(.85)" fill="{VERDES[0]}"/>'
+        d += s.t(x, y + 40, txt, 'i4', round(fit(txt, 'i4', 13.5, ew - 10), 1), SUB)
+    nota = X['ativ_nota'].format(data_curta(A['ate'], lang))
+    d += s.t(18 if mobile else 28, H - 18, nota, 'i4', round(fit(nota, 'i4', 12.5, W - 36), 1), MU)
+    s.save(('m/' if mobile else '') + 'atividade.svg', card_bg(s, W, H, 14, sweep=1.5) + d)
+
+def data_curta(iso, lang):
+    a, m, d = iso.split('-')
+    return f'{d}/{m}/{a}' if lang == 'pt' else f'{("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec")[int(m) - 1]} {int(d)}, {a}'
+
+def atividade_alt(A, X, lang):
+    p = ', '.join(f'{n} {numero(q, lang)} ({pc})' for n, (q, _f, pc) in zip(X['ativ_tipos'], fatias(A)))
+    e = ', '.join(f'{numero(n, lang)} {t}' for n, t in zip((A['estrelas'], A['mesclados'], A['ativos'], A['repos']), X['ativ_extras']))
+    return f'{X["ativ"]}: {numero(A["total"], lang)} {X["ativ_ano"]}. {p}. {e}. ' + X['ativ_nota'].format(data_curta(A['ate'], lang))
+
+def dias30(A, X, lang, mobile=False):
+    """Contribuições dia a dia. A escala é de raiz quadrada, para um dia forte não esconder os outros."""
+    W, H = (MW, 214) if mobile else (840, 220)
+    s = Svg(W, H, X['ativ_dias'] + ': ' + ', '.join(f'{data_curta(d, lang)} {n}' for d, n in A['dias'] if n))
+    pad, base, alt = (18, 160, 100) if mobile else (28, 164, 104)
+    mx = max(max(n for _d, n in A['dias']), 1)
+    passo = (W - 2 * pad) / len(A['dias']); bw = passo * .62
+    pico = max(range(len(A['dias'])), key=lambda i: A['dias'][i][1])
+    d = s.t(pad, 32, X['ativ_dias'], 'i6', 15, FG)
+    for i, (dia, n) in enumerate(A['dias']):
+        h = max(math.sqrt(n / mx) * alt, 2)
+        x = pad + i * passo + (passo - bw) / 2
+        d += (f'<rect x="{x:.1f}" y="{base - h:.1f}" width="{bw:.1f}" height="{h:.1f}" rx="{min(2.5, h / 2):.1f}" fill="{VERDES[1] if i == pico else VERDES[0] if n else "#262626"}">'
+              + (f'<animate attributeName="height" values="0;0;{h:.1f}" keyTimes="0;{i / 60 + .01:.3f};1" dur="1.6s"/><animate attributeName="y" values="{base};{base};{base - h:.1f}" keyTimes="0;{i / 60 + .01:.3f};1" dur="1.6s"/>' if n else '') + '</rect>')
+        if not mobile and n and passo > 20:
+            d += s.t(x + bw / 2, base - h - 6, str(n), 'm5', 10.5, SUB, anchor='middle')
+        elif mobile and i == pico:
+            d += s.t(x + bw / 2, base - h - 6, str(n), 'm5', 12, FG, anchor='middle')
+    a, b = A['dias'][0][0], A['dias'][-1][0]
+    d += (f'<rect x="{pad}" y="{base + 4}" width="{W - 2 * pad}" height="1" fill="#242424"/>'
+          + s.t(pad, base + 24, data_curta(a, lang), 'i4', 12.5, SUB) + s.t(W - pad, base + 24, data_curta(b, lang), 'i4', 12.5, SUB, anchor='end')
+          + s.t(pad, base + 42, X['ativ_escala'], 'i4', round(fit(X['ativ_escala'], 'i4', 12, W - 2 * pad), 1), MU))
+    s.save(('m/' if mobile else '') + 'dias.svg', card_bg(s, W, H, 14, sweep=3.5) + d)
+
 # ---------------------------------------------------------------- botões de contato
 def button(name, txt, sub, primary, idx, linked=True):
     W, H = 410, 52
@@ -534,7 +638,7 @@ T = {
          'Archibuilder — no ar: plataforma 3D white-label, do terreno à proposta, com a marca de quem vende o projeto. Abrir o site.'),
         ('beta', 'Segurança, limpeza e otimização do Windows. Você revisa tudo antes e pode restaurar.', 'repo ↗',
          'Kitsura Guard — beta: segurança, limpeza e otimização do Windows, com revisão antes e restauração depois. Gratuito. Abrir o repositório.'),
-        ('em dev', 'Motor de voz ao vivo para jogos e reuniões, leve e sem estalos. Já controla ganho e picos.', 'repo ↗',
+        ('em dev', 'Motor de voz ao vivo para jogos e reuniões. Já controla ganho e picos, sem estalos.', 'repo ↗',
          'Vozen — em desenvolvimento: motor de voz ao vivo para jogos e reuniões, em Rust. Já controla ganho e picos; redução de ruído e equalizador são os próximos passos. Abrir o repositório.'),
         ('em dev', 'Estúdio onde agentes de código trabalham em paralelo e você decide o que entra.', 'repo ↗',
          'Orquestra — em desenvolvimento: orquestrador de agentes de código que roda tarefas em paralelo, cada uma em seu worktree Git. Rust, Tauri e React. Abrir a página do projeto.'),
@@ -585,7 +689,7 @@ T = {
          'Archibuilder — live: white-label 3D platform, from land plot to proposal, under the seller’s own brand. Open the site.'),
         ('beta', 'Windows security, cleanup and optimization. You review everything first and can restore.', 'repo ↗',
          'Kitsura Guard — beta: Windows security, cleanup and optimization, reviewed first and restorable later. Free. Open the repository.'),
-        ('in dev', 'Live voice engine for games and meetings, light and click-free. Handles gain and peaks today.', 'repo ↗',
+        ('in dev', 'Live voice engine for games and meetings. Handles gain and peaks today, click-free.', 'repo ↗',
          'Vozen — in development: a live voice engine for games and meetings, in Rust. Handles gain and peaks today; noise suppression and EQ come next. Open the repository.'),
         ('in dev', 'A studio where coding agents work in parallel and you decide what gets merged.', 'repo ↗',
          'Orquestra — in development: an orchestrator for coding agents that runs tasks in parallel, each in its own Git worktree. Rust, Tauri and React. Open the project page.'),
@@ -686,9 +790,17 @@ DENTRO = {
     ('card-columba.svg', 'WhatsApp customer service that doesn’t scale', 'Visual flows with AI, in production, run by the person who builds them'),
 ]}
 TX = {
-'pt': dict(heads=('problema', 'decisão técnica'), cursos='// cursos concluídos · Udemy', cursos_alt='Cursos concluídos na Udemy', dentro='Cada projeto por dentro', metodo='Como eu trabalho', pratica='Engenharia na prática'),
-'en': dict(heads=('problem', 'technical decision'), cursos='// completed courses · Udemy', cursos_alt='Completed courses on Udemy', dentro='Inside each project', metodo='How I work', pratica='Engineering in practice'),
+'pt': dict(heads=('problema', 'decisão técnica'), cursos='// cursos concluídos · Udemy', cursos_alt='Cursos concluídos na Udemy', dentro='Cada projeto por dentro', metodo='Como eu trabalho', pratica='Engenharia na prática',
+           ativ='Atividade no GitHub', ativ_label='// atividade no github', ativ_ano='contribuições', ativ_tipos=('Commits', 'Pull requests', 'Issues', 'Revisões de código'),
+           ativ_extras=('estrelas', 'PRs mesclados', 'dias ativos', 'repositórios'), ativ_nota='Contribuições em 12 meses, até {}. Inclui privados.',
+           ativ_dias='Últimos 30 dias', ativ_escala='Altura em escala de raiz quadrada.', ativ_abrir='Ver dia a dia'),
+'en': dict(heads=('problem', 'technical decision'), cursos='// completed courses · Udemy', cursos_alt='Completed courses on Udemy', dentro='Inside each project', metodo='How I work', pratica='Engineering in practice',
+           ativ='GitHub activity', ativ_label='// github activity', ativ_ano='contributions', ativ_tipos=('Commits', 'Pull requests', 'Issues', 'Code reviews'),
+           ativ_extras=('stars', 'merged PRs', 'active days', 'repositories'), ativ_nota='Contributions in 12 months, to {}. Includes private.',
+           ativ_dias='Last 30 days', ativ_escala='Bar height uses a square-root scale.', ativ_abrir='See day by day'),
 }
+ATIV = json.loads((HERE / 'atividade.json').read_text(encoding='utf-8'))   # gerado por atividade.py
+
 def resumo(titulo, items):
     return titulo + ': ' + ' '.join(f'{h}: {b if isinstance(b, str) else "; ".join(b)}{"" if str(b).endswith(".") else "."}' for _i, h, b, _t in items)
 
@@ -710,7 +822,9 @@ def build(lang):
     X = TX[lang]
     label('label-cursos.svg', X['cursos']); label('label-cursos.svg', X['cursos'], mobile=True)
     base = {c[0]: (w.get(c[1], c[1]), c[2]) for c in CARDS}
+    label('label-atividade.svg', X['ativ_label']); label('label-atividade.svg', X['ativ_label'], mobile=True)
     for m in (False, True):
+        atividade(ATIV, X, lang, m); dias30(ATIV, X, lang, m)
         painel('pratica.svg', resumo(X['pratica'], PRATICA[lang]), PRATICA[lang], m, 1.0)
         painel('cursos.svg', resumo(X['cursos_alt'], CURSOS[lang]), CURSOS[lang], m, 4.0)
         painel('metodo.svg', resumo(X['metodo'], METODO[lang]), METODO[lang], m, 2.5)
@@ -745,6 +859,8 @@ def readme_block(lang):
         out.append(a(nome[arq][1], pic(arq.replace('card-', 'dentro-'), f'{nome[arq][0]}. {X["heads"][0].capitalize()}: {prob}. {X["heads"][1].capitalize()}: {dec}.')))
     out += ['', '</details>', '', '<details>', f'<summary><b>{X["metodo"]}</b></summary>', '', '<br>', '',
             pic('metodo.svg', resumo(X['metodo'], METODO[lang])), '', '</details>', '', '<div align="center">', '',
+            pic('label-atividade.svg', X['ativ']), pic('atividade.svg', atividade_alt(ATIV, X, lang)), '', '</div>', '',
+            '<details>', f'<summary><b>{X["ativ_abrir"]}</b></summary>', '', '<br>', '', pic('dias.svg', X['ativ_dias']), '', '</details>', '', '<div align="center">', '',
             pic('label-contato.svg', lab['label-contato.svg']), '']
     for name, _t, _s, _p, url, alt in BUTTONS:
         out.append(a(url, pic(name, alt, '49%')))
