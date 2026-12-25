@@ -3,7 +3,7 @@
 <picture><source media="(max-width: 600px)" srcset="assets/m/header.svg"><img src="assets/header.svg" width="100%" alt="Germano Staruck — Product Engineer · Forward Deployed Engineer · IA & Automação · Desenvolvedor e operador do Columba · Porto Alegre, RS · Disponível para projetos"/></picture>
 
 <picture><source media="(max-width: 600px)" srcset="assets/m/label-impacto.svg"><img src="assets/label-impacto.svg" width="100%" alt="Impacto"/></picture>
-<picture><source media="(max-width: 600px)" srcset="assets/m/stats.svg"><img src="assets/stats.svg" width="100%" alt="7 produtos no ar, sendo 2 em produção e 5 em beta · 1.900+ testes automatizados · Lighthouse 97 · no mercado de IA desde 2024"/></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/m/stats.svg"><img src="assets/stats.svg" width="100%" alt="7 produtos no ar, sendo 2 em produção e 5 em beta · 2.000+ testes automatizados · Lighthouse 97 · no mercado de IA desde 2024"/></picture>
 
 <picture><source media="(max-width: 600px)" srcset="assets/m/label-projetos.svg"><img src="assets/label-projetos.svg" width="100%" alt="Projetos"/></picture>
 
@@ -85,7 +85,7 @@ Hoje desenvolvo e opero o [Columba](https://columba.com.br) e construo o [Archib
 <div align="center">
 
 <picture><source media="(max-width: 600px)" srcset="assets/m/label-atividade.svg"><img src="assets/label-atividade.svg" width="100%" alt="Atividade no GitHub"/></picture>
-<picture><source media="(max-width: 600px)" srcset="assets/m/atividade.svg"><img src="assets/atividade.svg" width="100%" alt="Atividade no GitHub: 1.178 contribuições. Commits 942 (81%), Pull requests 213 (18%), Issues 8 (<1%), Revisões de código 0 (0%). 25 estrelas, 206 PRs mesclados, 22 dias ativos, 15 repositórios. Contribuições em 12 meses, até 24/12/2026. Inclui privados."/></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/m/atividade.svg"><img src="assets/atividade.svg" width="100%" alt="Atividade no GitHub: 1.230 contribuições. Commits 986 (81%), Pull requests 221 (18%), Issues 8 (<1%), Revisões de código 0 (0%). 25 estrelas, 213 PRs mesclados, 22 dias ativos, 15 repositórios. Contribuições em 12 meses, até 24/12/2026. Inclui privados."/></picture>
 
 </div>
 
@@ -117,7 +117,7 @@ Hoje desenvolvo e opero o [Columba](https://columba.com.br) e construo o [Archib
 <picture><source media="(max-width: 600px)" srcset="assets/en/m/header.svg"><img src="assets/en/header.svg" width="100%" alt="Germano Staruck — Product Engineer · Forward Deployed Engineer · AI & Automation · Developer and operator of Columba · Porto Alegre, Brazil · Open to projects"/></picture>
 
 <picture><source media="(max-width: 600px)" srcset="assets/en/m/label-impacto.svg"><img src="assets/en/label-impacto.svg" width="100%" alt="Impact"/></picture>
-<picture><source media="(max-width: 600px)" srcset="assets/en/m/stats.svg"><img src="assets/en/stats.svg" width="100%" alt="7 live products, 2 in production and 5 in beta · 1,900+ automated tests · Lighthouse 97 · in the AI market since 2024"/></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/en/m/stats.svg"><img src="assets/en/stats.svg" width="100%" alt="7 live products, 2 in production and 5 in beta · 2,000+ automated tests · Lighthouse 97 · in the AI market since 2024"/></picture>
 
 <picture><source media="(max-width: 600px)" srcset="assets/en/m/label-projetos.svg"><img src="assets/en/label-projetos.svg" width="100%" alt="Projects"/></picture>
 
@@ -199,7 +199,7 @@ Today I build and run [Columba](https://columba.com.br) and build [Archibuilder]
 <div align="center">
 
 <picture><source media="(max-width: 600px)" srcset="assets/en/m/label-atividade.svg"><img src="assets/en/label-atividade.svg" width="100%" alt="GitHub activity"/></picture>
-<picture><source media="(max-width: 600px)" srcset="assets/en/m/atividade.svg"><img src="assets/en/atividade.svg" width="100%" alt="GitHub activity: 1,178 contributions. Commits 942 (81%), Pull requests 213 (18%), Issues 8 (<1%), Code reviews 0 (0%). 25 stars, 206 merged PRs, 22 active days, 15 repositories. Contributions in 12 months, to Dec 24, 2026. Includes private."/></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/en/m/atividade.svg"><img src="assets/en/atividade.svg" width="100%" alt="GitHub activity: 1,230 contributions. Commits 986 (81%), Pull requests 221 (18%), Issues 8 (<1%), Code reviews 0 (0%). 25 stars, 213 merged PRs, 22 active days, 15 repositories. Contributions in 12 months, to Dec 24, 2026. Includes private."/></picture>
 
 </div>
 
